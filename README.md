@@ -56,9 +56,16 @@ Target **WCAG 2.2 Level AA**. Use the DOJ’s ADA web guidance for context. Conf
 
 This roadmap assumes a U.S. bank evaluating a fraud-model update. Review jurisdiction, deployment, and intended use before any pilot. The demo evidence supports that review. It does not certify accessibility, regulatory compliance, or production readiness.
 
-## Team workflow
+## Team responsibilities
 
-Keep proposals in OpenSpec and assign one workstream per pull request. One partner owns the UI and verification flow. The other owns the scoring cases, decision rules, and report. Review each other’s changes. Put **Goal, Changed, Verified, and Next** in [the handoff notes](notes/Handoff.md). Include the test command and result.
+| Month | Paul · UI and verification lead | Partner · scoring and approval lead |
+| --- | --- | --- |
+| **1 · Dec 15–Jan 14** | Draft the OpenSpec proposal and wireframe. Define keyboard order, focus behavior, and how the UI shows verification and approval separately. | Define the synthetic cases, baseline, missed-fraud limit, and report fields. Review the wireframe against the three demo cases. |
+| **2 · Jan 15–Feb 14** | Build the Flask screens and simulated verifier. Test that a wrong version withholds scores and skips evaluation. | Build the two classifiers, baseline comparison, and approve, block, and review rules. Test threshold failures and missing baselines. |
+| **3 · Feb 15–Mar 14** | Run keyboard, zoom, contrast, and screen-reader checks. Try the smallest real-proof example and document the results. | Build the exportable report. Check that default exports omit raw records and scores. Run dependency and static checks and review the proof test evidence. |
+| **4 · Mar 15–Apr 15** | Fix UI and accessibility findings, verify the three demo paths, and lead the walkthrough. | Verify that a fresh clone runs, assemble the test and report evidence, and present why a verified update can still fail approval. |
+
+Review each other's pull requests. Paul checks that scoring and reports handle blocked results correctly. The partner checks that the UI and verifier preserve the distinction between verification and approval. Keep one workstream per PR. Record **Goal, Changed, Verified, and Next** in [the handoff notes](notes/Handoff.md), with the test command and result.
 
 ## Research basis
 
