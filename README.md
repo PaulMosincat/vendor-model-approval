@@ -1,42 +1,65 @@
 # Vendor Model Approval
 
-A local Flask demo that shows how a bank could evaluate a vendor’s fraud-model update on private test cases before approving it.
+A bank needs to know **which vendor model ran** and **whether that update should ship**. This project makes those two checks visible and records the decision.
 
-## The problem
+## Scope
 
-A bank needs to answer two questions before deploying a vendor update. Did the vendor run the version submitted for approval? Does that version meet the bank’s fraud-detection requirements? The first question is about verification. The second is about performance.
+The first release is a local Python and Flask demo with HTML, CSS, synthetic fraud cases, and two versions of a small classifier. It runs the approval rules on actual demo predictions. The interface and report label the version check **Simulated verification**. Real encrypted inference and proof verification are a separate feasibility milestone. Use synthetic records throughout this roadmap.
 
-## What we’re building
+## How it works
 
-The demo uses synthetic fraud cases, two versions of a small classifier, and a simulated verifier. The verifier models the pass-or-reject decision of a future proof system. The approval logic computes real metrics from the synthetic predictions and applies a configurable threshold. The UI and exported report label verification as **simulated**.
+| Step | Demo | Research target |
+| --- | --- | --- |
+| Prepare the test | Select a fixed synthetic batch, the expected model version, and the maximum missed-fraud count. | Encrypt the inputs locally. The bank retains the decryption key, labels, and acceptance rules. |
+| Run the model | Produce predictions from a versioned classifier. | The vendor runs the model on encrypted inputs and returns encrypted predictions with a proof. |
+| Verify the response | Compare the expected and reported versions. Withhold scores and skip evaluation on failure. | Verify that the proof binds the approved model, submitted encrypted batch, and returned ciphertext before decrypting. |
+| Decide and record | Compare results with the baseline on the same cases. Return **Approve**, **Block**, or **Review** with a reason. | Use the same decision rules after successful cryptographic verification. |
 
-| Step | What the demo does |
+Use **Review** when verification passes but the evidence is incomplete, such as a missing baseline. The report records the batch reference, expected and reported versions, verification type and outcome, threshold, result, and reason. Omit raw records and scores from the default export.
+
+## Presentation
+
+| Feature | What to show |
 | --- | --- |
-| Select a case | Load synthetic predictions, expected labels, the requested model version, and the approval threshold. |
-| Check the model version | Run the simulated verification check. If it fails, block the response before scores are shown or evaluated. |
-| Evaluate the result | If verification passes, compare the predictions with the expected labels and count missed fraud cases. |
-| Record the decision | Display the verification result, approval outcome, and reason. Export a report with the model version and threshold outcome. |
+| **Run a bank-controlled test** | Use a fixed batch and show which model version and fraud threshold the bank selected. |
+| **Block a mismatched version** | The version check fails. The UI and report withhold the scores and evaluation metrics. |
+| **Block a verified regression** | The expected version passes verification, but the model exceeds the missed-fraud limit. Show the failed threshold beside the valid control run. |
 
-## What we’ll show
+## Four-month roadmap
 
-| Demo case | Expected result |
+Dates assume a December 15, 2026 start and a two-person team.
+
+| Month | Product work | Accessibility and risk work | Exit check |
+| --- | --- | --- | --- |
+| **1 · Dec 15–Jan 14** | Write the OpenSpec proposal. Build a wireframe for all three presentation cases. Agree on batch, model version, score and decision fields. | Set WCAG 2.2 AA as the design target. Define client/vendor boundaries, synthetic-data rules, and which fields may appear in reports. | Both partners can walk through the wireframe by keyboard in an interactive prototype or review keyboard order in the annotated design. The acceptance cases are in the proposal. |
+| **2 · Jan 15–Feb 14** | Build the Flask demo, two versioned classifiers, fixed test batch, baseline comparison, and simulated verifier. | Use semantic headings and controls. Show statuses in text. Add pytest coverage for withheld scores, the regression case and missing baseline. | One command launches the demo. Tests cover approve, wrong-version block, threshold block and review. |
+| **3 · Feb 15–Mar 14** | Add an exportable decision report. In a separate branch, attempt the smallest supported Verifiable CryptoNets example and assess a small tabular model. Record prove time, verify time, and memory if it runs. | Check keyboard navigation, focus, zoom, contrast and screen-reader output. Run dependency and static checks. Test that an altered result or wrong model cannot reach decryption if real proof integration is available. | The simulated demo is reproducible. Document the proof experiment and whether model, input and output binding were demonstrated. |
+| **4 · Mar 15–Apr 15** | Refine the UI. Rehearse the three demo cases. Package launch steps, sample reports and test evidence. Integrate real proofs only if the feasibility checks pass. | Fix accessibility defects and repeat manual checks. Review audit fields and vendor risks. Document gaps before any pilot. | A partner can clone, launch, and present the demo. The final report states which checks are simulated and which were verified with real proofs. |
+
+## Accessibility acceptance checks
+
+Target **WCAG 2.2 Level AA**. Use the DOJ’s ADA web guidance for context. Confirm the applicable ADA obligations for the actual deployment with the bank’s accessibility and legal teams. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [DOJ ADA web guidance](https://www.ada.gov/resources/web-guidance/)
+
+- Complete every demo case using a keyboard. Keep focus visible, unobscured, and in a predictable order.
+- Use semantic headings, named controls, clear errors, and text labels for Passed, Failed, Approved, Blocked, and Review.
+- Meet text contrast targets of 4.5:1 for normal text and 3:1 for large text. Check reflow at 320 CSS pixels and text resizing to 200%.
+- Check the decision and error flows with a screen reader, such as NVDA. Announce dynamic results when the UI updates without navigating.
+- Run an automated accessibility scan and record manual results. If a PDF export is added, check reading order and tagging, and keep an accessible HTML report available.
+
+## U.S. banking review before a pilot
+
+| Area | What this project can prepare |
 | --- | --- |
-| Correct model meets the threshold | Verification passes and the update is approved. |
-| Response has the wrong model version | Verification fails and the app withholds the scores. |
-| Correct model misses too many fraud cases | Verification passes and the update is blocked. The report identifies the failed threshold. |
+| **Model risk** | Record the model version, fixed test batch, baseline, thresholds, decision reasons, and known limitations. Have the bank decide what independent validation and monitoring the use case needs. [Federal Reserve SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm) |
+| **Third-party risk** | Document vendor responsibilities, the client/vendor boundary, what evidence the bank receives, and how the bank handles failed checks or changes to the service. [FDIC interagency third-party guidance](https://archive.fdic.gov/view/fdic/15465) |
+| **Customer information safeguards** | Keep the demo synthetic. Before using customer information, have the bank confirm applicable GLBA safeguards and regulator-specific standards. Define access, key ownership, retention, incident handling, and oversight. [OCC information security standards](https://www.occ.gov/static/ots/transmittal-letters/ots-tl-246.pdf) |
 
-The third case is the presentation highlight. Knowing which model ran and deciding whether to deploy it are two separate checks.
+This roadmap assumes a U.S. bank evaluating a fraud-model update. Review jurisdiction, deployment, and intended use before any pilot. The demo evidence supports that review. It does not certify accessibility, regulatory compliance, or production readiness.
 
-## Build plan
+## Team workflow
 
-| Workstream | Deliverable |
-| --- | --- |
-| Demo runner and verification | A local Flask app with HTML and CSS, a replaceable simulated verifier, and a test that confirms rejected results never expose scores. |
-| Scoring and approval | Synthetic cases and predictions, a missed-fraud threshold, an approval report, and tests for both approval and rejection. |
-| Integration | One local launch command and a pytest suite that covers all three demo cases. |
+Keep proposals in OpenSpec and assign one workstream per pull request. One partner owns the UI and verification flow. The other owns the scoring cases, decision rules, and report. Review each other’s changes. Put **Goal, Changed, Verified, and Next** in [the handoff notes](notes/Handoff.md). Include the test command and result.
 
-Open one GitHub issue per workstream and use a branch for each change. Put the acceptance check in the issue. Include the command and test result in the pull request so either collaborator can reproduce it.
+## Research basis
 
-## Research inspiration
-
-[Verifiable CryptoNets](https://arxiv.org/html/2612.12546v1) demonstrates cryptographic proofs for inference on encrypted data. Our prototype focuses on the approval decision around a vendor model update. Integrating real encrypted inference and proof verification is a follow-on milestone.
+Verifiable CryptoNets demonstrated encrypted image inference in batches of 2,048. In one CIFAR-10 configuration, inference took about 19 seconds, proof generation about 27 seconds on four threads, and verification 0.72 seconds. These are paper benchmarks on image models. Measure our tabular workload separately. [Verifiable CryptoNets, Section 7](https://arxiv.org/html/2612.12546v1#S7)
