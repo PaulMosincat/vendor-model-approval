@@ -1,6 +1,27 @@
 # Vendor Model Approval
 
-A bank needs to know **which vendor model ran** and **whether that update should ship**. This project makes those two checks visible and records the decision.
+A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
+
+## The problem
+
+A vendor says its new fraud model catches more fraud. Before approving the update, the bank needs to test it on its own cases and answer two questions.
+
+1. **Did the vendor run the exact model version the bank asked to test?**
+2. **Did that version meet the bank's fraud-detection requirements?**
+
+Approving the wrong version or a weaker update can let more fraudulent transactions slip through. The bank also needs a record of what it tested and why it made the decision.
+
+## What we are building
+
+A risk reviewer opens the app in a browser, chooses a demo case, and sees the model-version check and the approval decision separately. When verification passes, the app compares predictions with the baseline on the same cases and checks the bank's missed-fraud limit. It recommends **Approve**, **Block**, or **Review** and explains why.
+
+For example, the proposed model can pass the version check and still be blocked because it missed more fraud cases than the bank allows. The reviewer can export the decision and its reason.
+
+## Where AI fits
+
+Two small fraud classifiers stand in for the vendor's current model and proposed update. They score synthetic transactions. The web app applies a defined approval rule to those results. Codex and Claude help build and review the app. The demo runs without an LLM account or API.
+
+The demo compares model version strings and labels that step **Simulated verification**. The research goal is to use Verifiable CryptoNets to check a real proof before opening results from encrypted test records.
 
 ## Scope
 
