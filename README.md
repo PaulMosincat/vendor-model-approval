@@ -27,14 +27,47 @@ Use **Review** when verification passes but the evidence is incomplete, such as 
 
 ## Four-month roadmap
 
-Dates assume a December 15, 2026 start and a two-person team.
+Work through 16 steps in order. Each step should fit about a week. Use any extra days in each four-week phase for review or catch-up. The original milestone windows ran from December 15, 2026, to April 15, 2027. Start at the first week whose finish check is still open.
 
-| Month | Product work | Accessibility and risk work | Exit check |
+Paul leads the interface and verification flow. Mustafa leads scoring, approval rules, and reporting. Each person reviews the other's work before it merges.
+
+### Month 1 · Agree on what to build
+
+| Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **1 · Dec 15–Jan 14** | Write the OpenSpec proposal. Build a wireframe for all three presentation cases. Agree on batch, model version, score and decision fields. | Set WCAG 2.2 AA as the design target. Define client/vendor boundaries, synthetic-data rules, and which fields may appear in reports. | Both partners can walk through the wireframe by keyboard in an interactive prototype or review keyboard order in the annotated design. The acceptance cases are in the proposal. |
-| **2 · Jan 15–Feb 14** | Build the Flask demo, two versioned classifiers, fixed test batch, baseline comparison, and simulated verifier. | Use semantic headings and controls. Show statuses in text. Add pytest coverage for withheld scores, the regression case and missing baseline. | One command launches the demo. Tests cover approve, wrong-version block, threshold block and review. |
-| **3 · Feb 15–Mar 14** | Add an exportable decision report. In a separate branch, attempt the smallest supported Verifiable CryptoNets example and assess a small tabular model. Record prove time, verify time, and memory if it runs. | Check keyboard navigation, focus, zoom, contrast and screen-reader output. Run dependency and static checks. Test that an altered result or wrong model cannot reach decryption if real proof integration is available. | The simulated demo is reproducible. Document the proof experiment and whether model, input and output binding were demonstrated. |
-| **4 · Mar 15–Apr 15** | Refine the UI. Rehearse the three demo cases. Package launch steps, sample reports and test evidence. Integrate real proofs only if the feasibility checks pass. | Fix accessibility defects and repeat manual checks. Review audit fields and vendor risks. Document gaps before any pilot. | A partner can clone, launch, and present the demo. The final report states which checks are simulated and which were verified with real proofs. |
+| **1 · Write down the decision** | Draft the OpenSpec proposal. Describe the separate verification and approval checks. | Define the synthetic fraud label, what counts as a missed fraud case, and who sets the limit. | One issue explains what the demo does and when it should approve, block, or ask for review. |
+| **2 · Create the test cases** | Agree on what information the demo can show before and after verification. | Draft a small fixed batch, expected labels, model versions, and expected results. Calculate one example by hand. | Both partners can explain which scores are withheld and why each case has its expected result. |
+| **3 · Sketch the screens** | Wireframe scenario selection, verification status, decision, and report. Annotate keyboard order and focus. | Walk through the cases with the wireframe. Check that a reviewer can find the baseline, threshold, and decision reason. | The wireframe shows all three presentation cases. A missing baseline has a clear review state. |
+| **4 · Agree on the handoff** | Define the fields the UI receives and what a failed verification response contains. | Confirm the fields for predictions, the baseline, and the report. Turn expected outcomes into test cases. | The proposal records agreed fields and acceptance checks. Both workstreams can start independently. |
+
+### Month 2 · Build the local demo
+
+| Week | Paul | Mustafa | Finish check |
+| --- | --- | --- | --- |
+| **5 · Build separately** | Create the local Flask screen and accessible scenario controls. | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. | The page opens locally, and a test confirms the same inputs produce the same scores. |
+| **6 · Connect the checks** | Add the simulated version check before rendering scores or invoking approval rules. | Count missed fraud cases and compare the candidate with the baseline on the same batch. | A matching response reaches evaluation. A mismatched response exposes neither scores nor evaluation metrics. |
+| **7 · Show the decisions** | Display verification status and release decision separately with text labels and a reason. | Implement approve and threshold block. Return review when the expected baseline is missing. | Tests cover each decision, including a score exactly at the configured limit. |
+| **8 · Run the complete workflow** | Connect the screen to the final decision output. Check keyboard operation and error states. | Review the integrated results against the hand-calculated examples and run the test suite. | One launch command starts the demo, and tests cover approve, version block, threshold block, and review. |
+
+### Month 3 · Add evidence and test feasibility
+
+| Week | Paul | Mustafa | Finish check |
+| --- | --- | --- | --- |
+| **9 · Define the report** | Add a labeled export action and make it reachable by keyboard. | Export the batch reference, model versions, verification type and result, threshold, decision, and reason. | A teammate can explain the decision from the report. Default exports omit raw records and scores. |
+| **10 · Check accessibility** | Test keyboard order, visible focus, contrast, 200% text resize, and narrow-screen reflow. | Check a screen-reader walkthrough and record issues with their scenario and reproduction steps. | The team has a WCAG 2.2 AA checklist with observed results and an owner for each fix. |
+| **11 · Run the research example** | On a separate branch, attempt the smallest supported upstream encrypted-inference example on synthetic or public inputs. | Record the revision, command, machine, result, and any setup blocker. Review dependencies and the client/vendor data boundary. | The team has reproducible evidence of a working example or a specific feasibility blocker. |
+| **12 · Make the proof decision** | If the example runs, check model, batch, and result binding and record inference, proving, verification, and memory measurements. | Review the evidence and check that report fields clearly identify the verification method. | Decide whether real proof integration is feasible. Keep simulated verification as the demo path if evidence is incomplete. |
+
+### Month 4 · Make the demo ready to share
+
+| Week | Paul | Mustafa | Finish check |
+| --- | --- | --- | --- |
+| **13 · Fix what review found** | Fix accessibility and usability issues. Integrate real proofs only if Week 12 supports it. | Fix scoring or report issues and rerun the tests. Review audit fields and vendor responsibilities against the pilot checklist below. | The core cases work after the fixes. The UI and report identify the verification mode. |
+| **14 · Test from a fresh clone** | Follow the launch instructions on a clean checkout and fix missing steps. | Independently run tests and check exported reports for each scenario. | Either teammate can launch the demo and reproduce the same decisions. |
+| **15 · Rehearse the presentation** | Walk through the approval and wrong-version cases, then hand off to Mustafa. | Present the verified regression. Explain the missed-fraud limit and show the decision report. | A reviewer can explain why a model can pass verification and still be blocked. |
+| **16 · Package the final demo** | Repeat the manual accessibility checks and prepare the final walkthrough. | Collect launch steps, sample reports, test results, and notes on remaining pilot work. | A fresh clone runs locally, all demo checks pass, and the team can show the three scenarios with evidence. |
+
+For each week, link the pull request in [the handoff notes](notes/Handoff.md). Record what changed, the command or walkthrough used to verify it, and the next step.
 
 ## Accessibility acceptance checks
 
@@ -58,14 +91,7 @@ This roadmap assumes a U.S. bank evaluating a fraud-model update. Review jurisdi
 
 ## Team responsibilities
 
-| Month | Paul · UI and verification lead | Partner · scoring and approval lead |
-| --- | --- | --- |
-| **1 · Dec 15–Jan 14** | Draft the OpenSpec proposal and wireframe. Define keyboard order, focus behavior, and how the UI shows verification and approval separately. | Define the synthetic cases, baseline, missed-fraud limit, and report fields. Review the wireframe against the three demo cases. |
-| **2 · Jan 15–Feb 14** | Build the Flask screens and simulated verifier. Test that a wrong version withholds scores and skips evaluation. | Build the two classifiers, baseline comparison, and approve, block, and review rules. Test threshold failures and missing baselines. |
-| **3 · Feb 15–Mar 14** | Run keyboard, zoom, contrast, and screen-reader checks. Try the smallest real-proof example and document the results. | Build the exportable report. Check that default exports omit raw records and scores. Run dependency and static checks and review the proof test evidence. |
-| **4 · Mar 15–Apr 15** | Fix UI and accessibility findings, verify the three demo paths, and lead the walkthrough. | Verify that a fresh clone runs, assemble the test and report evidence, and present why a verified update can still fail approval. |
-
-Review each other's pull requests. Paul checks that scoring and reports handle blocked results correctly. The partner checks that the UI and verifier preserve the distinction between verification and approval. Keep one workstream per PR. Record **Goal, Changed, Verified, and Next** in [the handoff notes](notes/Handoff.md), with the test command and result.
+Use the weekly roadmap for ownership. Review each other's pull requests and keep one workstream per pull request.
 
 ## Research basis
 
