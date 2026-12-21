@@ -12,3 +12,7 @@ Use notes/Handoff.md for short partner updates. Include the goal, what changed, 
 
 ## Graphify and Caveman
 Use Graphify on demand for questions that span several files. Treat the graph as a navigation aid and verify decisions against the source. Use the Caveman skill when a concise summary would help. Keep partner-facing updates readable and retain the details needed to reproduce results.
+
+## Optional local tools
+
+Read notes/Tools.md when a task needs captions or a local coding fallback. The upstream sources are pinned in tools/whisper and tools/opencode. Load only the submodule needed for the task and use existing local installations when available. Run Whisper locally for captions. Use OpenCode with a local Ollama model for a separate coding session, then review its diff and run the relevant tests. A Codex usage limit requires starting that separate session. Keep upstream tool source changes out of ordinary project work.

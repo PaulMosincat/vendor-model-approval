@@ -1,0 +1,6 @@
+[submodule "tools/opencode"]
+	path = tools/opencode
+	url = https://github.com/anomalyco/opencode.git
+[submodule "tools/whisper"]
+	path = tools/whisper
+	url = https://github.com/openai/whisper.git

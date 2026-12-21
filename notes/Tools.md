@@ -48,3 +48,14 @@ Install **one** coding tool with Ollama when you need it. Choose a model downloa
 - **Cline** for editor work. Open the repo in your editor and select Ollama as the provider. [Cline and Ollama setup](https://docs.cline.bot/provider-config/ollama)
 
 Try a small issue first. Give it the relevant file and the passing test you expect. Review the diff, then run the test locally before committing.
+
+## Upstream source folders
+
+Git pins the source for [OpenCode](../tools/opencode) and [Whisper](../tools/whisper) as submodules. Pull the project first, then fetch the tool you need.
+
+```powershell
+git submodule update --init --depth 1 -- tools/opencode
+git submodule update --init --depth 1 -- tools/whisper
+```
+
+Each command is independent. The checkout gives you the source and upstream instructions. Use the local installation instructions above to run the tool. OpenCode also needs Ollama and a local model. If Codex is out of quota, start OpenCode yourself from the project root and give it the relevant issue. Git shares the setup with your partner, while each person runs the tool on their own machine.
