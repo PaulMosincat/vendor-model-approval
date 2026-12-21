@@ -91,6 +91,8 @@ This roadmap assumes a U.S. bank evaluating a fraud-model update. Review jurisdi
 
 ## Team responsibilities
 
+See the [project tools guide](notes/Tools.md) for local setup, shared notes, and presentation tools.
+
 Use the weekly roadmap for ownership. Review each other's pull requests and keep one workstream per pull request.
 
 ## Research basis
