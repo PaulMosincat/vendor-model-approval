@@ -59,3 +59,12 @@ git submodule update --init --depth 1 -- tools/whisper
 ```
 
 Each command is independent. The checkout gives you the source and upstream instructions. Use the local installation instructions above to run the tool. OpenCode also needs Ollama and a local model. If Codex is out of quota, start OpenCode yourself from the project root and give it the relevant issue. Git shares the setup with your partner, while each person runs the tool on their own machine.
+
+## Design and handoff skills
+
+- **Impeccable:** Use `$impeccable critique` in Codex or `/impeccable critique` in Claude Code to review the wireframe. Check whether the screen clearly separates simulated verification from the approval decision.
+- **Caveman:** Use `$caveman` in Codex or `/caveman` in Claude Code for short handoffs. Keep exact commands, test outcomes, and blockers.
+- **Graphify:** Use the existing Codex skill for questions that span files. Install the local Graphify CLI before building or querying a graph.
+- **Mermaid:** Put workflow diagrams in Markdown Mermaid blocks for GitHub to render.
+
+Impeccable is checked in from upstream revision ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f. The skills are shared through Git. Open the repo in Codex or Claude Code after pulling.
