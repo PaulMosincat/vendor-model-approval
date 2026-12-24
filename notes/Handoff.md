@@ -7,8 +7,8 @@
 [Pull request #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2) · Review requested from Paul.
 
 - **Goal** — Define what counts as missed fraud and who sets the limit.
-- **Changed** — Added the proposed rules and three synthetic transactions to the [Week 1 proposal](../openspec/changes/vendor-approval-workflow/proposal.md#week-1-fraud-rules-proposed-by-mustafa).
-- **Verified** — Counted by hand. Only B is missed. The baseline misses zero and the update misses one, so a zero limit blocks it. C is a false alarm. `python -m pytest -q` could not start because Windows could not access python.exe.
+- **Changed** — Added the [counting diagram and worked example](../openspec/changes/vendor-approval-workflow/fraud-rules.md) for T03 alongside T01 and T05.
+- **Verified** — T03 arithmetic checked by hand. The current model misses 20 − 19 = 1. The update misses 20 − 16 = 4, two above the proposed limit. Wireframe tests remain pending. `python -m pytest -q` could not start because Windows could not access python.exe.
 - **Next** — Paul and Mustafa should confirm the example limit and decide whether a worse result within the limit needs a separate rule. Record agreement in the shared issue.
 
 ### Previous update
