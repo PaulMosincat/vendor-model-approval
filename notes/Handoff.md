@@ -2,6 +2,14 @@
 
 **Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)
 
+## Week 2 · Independent review
+
+[Case library](Development/Week-02/README.md) · [Banking sources](Development/Week-02/Sources.md) · [Visibility rules](Development/Week-02/Paul/Test-Cases.md)
+
+Paul’s draft covers T01–T11 with T08 split into two checks. T09 requires the future browser. Mustafa prepares an independent batch and hand calculation. Both partners reconcile differences and decide how to treat duplicate IDs and a vendor-supplied limit before marking the week complete.
+
+**Checks** — `python notes/Development/Week-02/Paul/check_cases.py` passed three groups covering 11 input combinations. `python notes/Development/Week-01/Paul/check_proposal.py` passed four groups. `python -m pytest -q` stopped at five optional Whisper collection errors. Browser, export and logging checks remain pending.
+
 ## Week 1 · Joint review
 
 **Week 1 complete.** Paul confirmed both partners agreed on the demo rules. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) Block above the missed-fraud limit. Otherwise require manual Review if either misses or false alarms increase relative to the baseline. Approve only when neither increases.

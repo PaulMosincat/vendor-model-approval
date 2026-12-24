@@ -9,7 +9,7 @@
 | Week | Paul | Mustafa | Evidence still needed |
 | --- | --- | --- | --- |
 | 1 · Complete | Decision flow | Fraud definitions | [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) · both Review triggers approved |
-| 2 · Fixtures pending | Mark fields hidden on failure | Prepare fixed batches, labels and predictions | Hand calculations for [T01–T11](Development/Week%201.md), including both T08 variants |
+| [2 · Draft cases](Development/Week-02/README.md) | Mark fields hidden on failure | Prepare fixed batches, labels and predictions | Hand calculations for [T01–T11](Development/Week%201.md), including both T08 variants |
 | 3 · Wireframes pending | Sketch W1–W4 with keyboard order | Walk through each scenario | Linked sketches and recorded observations |
 | 4 · Interface pending | Define safe response fields for each outcome | Confirm counts, evidence and export fields | One agreed field list and example responses for each outcome |
 

@@ -1,13 +1,12 @@
-# Paul · Week 02 · Create the test cases
+# Paul · Week 2 verification and visibility
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared case library](../README.md) · [Banking sources](../Sources.md) · [All weeks](../../README.md)
 
-Agree on what information the demo can show before and after verification.
+**Question** — What can a reviewer see before verification, after failure, and after a complete comparison?
 
-[Scenario IDs and screen mapping](../../Week%201.md) · [Test template](../../../Testing/Test%20run%20template.md)
+[Visibility rules and security tests](Test-Cases.md) cover the screen, report, logs and keyboard workflow. [Reference script](check_cases.py) checks the decision examples against the Week 1 rule with fixed synthetic predictions.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [x] Define the four visibility states and expected corrective actions.
+- [x] Separate reference calculations from future interface tests.
+- [ ] Compare with Mustafa’s independent examples and agree on S05.
+- [ ] Capture the future browser and report results with the [test template](../../../Testing/Test%20run%20template.md).
