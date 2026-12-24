@@ -1,19 +1,20 @@
-# Mustafa · Week 01 · Write down the decision
+# Mustafa · Week 01 · How the bank counts missed fraud
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Paul’s proposal](../Paul/Proposal.md) · [All weeks](../../README.md)
 
-Define the synthetic fraud label, what counts as a missed fraud case, and who sets the limit.
+## [M01 · Six transactions, three pairs](Fraud%20rules.md)
 
-[Review the combined draft](../../Week%201.md) · [Fraud definitions in PR #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2)
+Two gift cards, two transfers and two transit fares. Each pair has the same price, but only one transaction was authorized. Follow the [counting diagram](Fraud%20rules.md#what-counts-as-a-miss) to see which cases each model missed.
 
-## Week 1 deliverables
+| Bank rule for M01 | Current model | Proposed update | Recommendation |
+| --- | --- | --- | --- |
+| At most 1 miss | 2 misses | 1 miss | **Approve** at the limit |
 
-[Fraud rules and diagram](Fraud%20rules.md) · [Earlier three cases](Three%20cases.md)
+M01 is a separate worked example. It leaves the shared T03 scenario and its two-miss limit unchanged.
 
-Submission snapshot from [d22d355](https://github.com/PaulMosincat/vendor-model-approval/commit/d22d355). Use the [combined proposal](../../../../openspec/changes/vendor-approval-workflow/proposal.md) for future changes.
+## Review with Paul
 
-## Progress
+- [x] Check all six predictions per model against the bank labels. The update misses C1. A2 is a false alarm.
+- [ ] Confirm the example limit and discuss whether worsening within a limit should trigger Review.
 
-- [x] Deliverable linked above.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+[Earlier zero-limit example](Three%20cases.md) · [Original submission](https://github.com/PaulMosincat/vendor-model-approval/pull/2) · [Combined review](../../Week%201.md)

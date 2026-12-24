@@ -1,10 +1,27 @@
-# Week 1 · How does the bank count missed fraud?
+# Week 1 · Which fraud cases did the update miss?
 
-**Mustafa Hasan** · Proposed for review with Paul · [Decision tree](https://github.com/PaulMosincat/vendor-model-approval/blob/4491edb/openspec/changes/vendor-approval-workflow/proposal.md#decision-tree) · [Wireframe tests](https://github.com/PaulMosincat/vendor-model-approval/blob/4491edb/openspec/changes/vendor-approval-workflow/proposal.md#wireframe-tests)
+**Mustafa Hasan** · [Week 1](README.md) · [Paul’s decision tree](../Paul/Proposal.md#decision-tree)
 
-> **T03 · Version check passed. Update blocked.**
+> **Two $48 purchases. Only one was fraud.**
 >
-> The bank asked for `fraud-v2` and the vendor reported `fraud-v2`. The update missed **4** fraud cases. The bank allowed **2**. The current model missed **1** on the same transactions.
+> A thief used stolen card details to buy a gift card. The cardholder bought another gift card for a birthday. The update flagged both. It caught one fraud case and raised one false alarm.
+
+## Six transactions, three pairs
+
+The bank’s risk team sets the maximum before testing. For this fictional batch, **M01**, the bank allows **one missed fraud case**. The vendor cannot change that limit.
+
+Assume **Simulated verification** passes. The bank requested `fraud-v2` and the response reports `fraud-v2`. Both models have a prediction for every case below. These are hand-written examples for discussion, not measured model results.
+
+| ID | What happened | Bank label | Current · v1 | Update · v2 |
+| --- | --- | --- | --- | --- |
+| A1 | A thief bought a $48 gift card with stolen card details. | 1 | Clear | Flag |
+| A2 | The cardholder bought a $48 birthday gift card. | 0 | Clear | Flag |
+| B1 | Someone took over an account and sent $620 to a new recipient. | 1 | Flag | Flag |
+| B2 | The account holder sent a $620 rent payment to a new landlord. | 0 | Flag | Clear |
+| C1 | Someone used a stolen wallet to pay a $12 transit fare. | 1 | Clear | Clear |
+| C2 | The cardholder paid a $12 fare on the usual commute. | 0 | Clear | Clear |
+
+**Reading the table** · Flag means the model predicts fraud. Clear means it predicts a legitimate transaction. The stories explain the bank’s labels to the reviewer. They are kept out of the model inputs.
 
 ## What counts as a miss?
 
@@ -27,34 +44,26 @@ flowchart TD
 
 A false alarm can inconvenience a customer, but it adds **zero** to the missed-fraud count. The demo tracks missed fraud as its approval rule.
 
-## Who sets the limit?
+## Did the update meet the limit?
 
-The bank’s risk team sets the maximum for the batch before testing. The vendor cannot change it. For this example, the proposed maximum is **2 misses**. Exactly 2 meets the limit. The third miss puts the update over it.
+Start with the three rows labeled fraud. Cross out every case the model flagged. The remaining IDs are its misses.
 
-Count only after **Simulated verification** passes and both models have predictions for the same labeled transactions. A version mismatch means **Block** and no scores are shown. Missing evidence, such as a baseline or limit, means **Review** after a match. A skipped count is never zero.
+| Measure | Current · v1 | Update · v2 |
+| --- | --- | --- |
+| Fraud caught | B1 | A1, B1 |
+| Fraud missed | A1, C1 · **2** | C1 · **1** |
+| False alarms | B2 · **1** | A2 · **1** |
 
-## T03 · Where did the four misses come from?
+> **Approve under the proposed rule** · The update missed one case, exactly the maximum allowed. It caught the unauthorized gift card purchase that the current model missed. Both models still missed the stolen-wallet fare.
 
-Of the 100 synthetic transactions in `SYN-100`, the bank labeled 20 as fraud. Start with those 20 and subtract the number each model caught.
+**What the totals hide** · Each model raised one false alarm, but different people would have been affected. The update cleared the rent payment and flagged the birthday gift. The missed-fraud limit alone cannot show that change.
 
-| On the same 20 fraud cases | Current · fraud-v1 | Update · fraud-v2 |
-| --- | ---: | ---: |
-| Fraud caught | 19 | 16 |
-| Fraud missed | 20 − 19 = **1** | 20 − 16 = **4** |
-| Share of fraud caught (recall) | 95% | 80% |
+## When should the reviewer stop?
 
-**Why block?** The update missed **3 more** cases than the current model and **2 more** than the bank allows. The second comparison determines the recommendation under the proposed rule.
+- **Block** if the reported version is missing or different. Withhold scores and skip the comparison.
+- **Review** if the versions match but a prediction, label, baseline or limit is missing, or the case IDs differ. A missing prediction is never a Clear.
+- **Block** if a complete comparison shows more than one miss for this batch. The one-miss limit belongs to M01 only.
 
-These figures are a worked example for the wireframe. The team still needs to run the classifiers on synthetic test data.
+The default report should explain the decision without including these stories, labels or individual scores.
 
-## What happens at the limit?
-
-Assume matching versions, complete evidence and a maximum of two misses.
-
-| Scenario | Current misses | Update misses | Recommendation |
-| --- | ---: | ---: | --- |
-| T01 · Passing control | 1 | 0 | **Approve** · Below the limit |
-| T05 · Exact boundary | 2 | 2 | **Approve** · Meets the limit |
-| T03 · Regression | 1 | 4 | **Block** · Two over the limit |
-
-**For joint review** · What if the current model misses **1** and the update misses **2**? The draft rule would approve the update because it meets the limit. Paul and Mustafa still need to decide whether the increase alone should trigger **Review**.
+[Earlier zero-limit example](Three%20cases.md) · [Shared acceptance scenarios](../../../../openspec/changes/vendor-approval-workflow/specs/approval-workflow/spec.md)

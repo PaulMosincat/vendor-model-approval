@@ -1,6 +1,6 @@
 # Earlier example · Zero limit
 
-[Current T03 example](Fraud%20rules.md)
+[Current M01 example](Fraud%20rules.md)
 
 
 **Synthetic fraud label.** The bank assigns each fictional transaction a known answer before testing. A label of `1` means fraud and `0` means legitimate. The bank keeps these answers separate from the inputs the models see.

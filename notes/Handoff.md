@@ -10,6 +10,14 @@ Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/dev
 
 ## Combined planning review
 
+### Week 1 · Mustafa · M01
+
+- **Changed** — Added [six synthetic transactions](Development/Week-01/Mustafa/Fraud%20rules.md) to illustrate the [inclusive limit](../openspec/changes/vendor-approval-workflow/specs/approval-workflow/spec.md). T03 remains separate.
+- **Checked** — Filter rows labeled 1 for Clear in each prediction column. The current model misses A1 and C1. The update misses C1 and meets the example limit of one. Each model flags one legitimate transaction. `python -m pytest -q` could not start because Windows could not access python.exe.
+- **Next** — Review M01 with Paul and confirm the proposed limit.
+
+### Earlier planning review
+
 - **Goal** — Review the expanded workflow and proposed fraud rules together before starting the test fixtures.
 - **Changed** — `integration/month-1-planning` combines Paul's 16 sections and nine scenarios with Mustafa's [PR #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2). The original proposal entered main through [PR #1](https://github.com/PaulMosincat/vendor-model-approval/pull/1).
 - **Verified** — In the three-case example B is the only miss. The false alarm on C adds no misses. In T03 the update misses four against a limit of two. Both examples block for performance.
