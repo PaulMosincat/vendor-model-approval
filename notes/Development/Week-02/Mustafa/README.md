@@ -85,4 +85,4 @@ python -B notes/Development/Week-02/Mustafa/check_cases.py
 
 - **Passed** · Three groups checked complete comparisons, stopped comparisons and the two T09 decisions. The four Week 1 reference groups also passed using Python 3.12.14.
 - **Environment** · `python -m pytest -q` could not start through the Windows Python alias. The available standalone Python lacked pytest. The checks above ran directly.
-- **Pending** · T09 still needs a browser and an exported report. Joint review with Paul remains open. No live classifier or interface was tested.
+- **Pending** · T09 still needs a browser and an exported report. Both partners approved the Week 2 test plan. No live classifier or interface was tested.

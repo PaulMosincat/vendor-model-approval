@@ -17,7 +17,42 @@ def batch(prefix, old, new, size=6, fraud=3):
                 baseline=predictions(old), update=predictions(new), limit=2)
 
 
+def evaluate_response(bank, response):
+    """Single-batch planning reference. Only the bank supplies policy fields."""
+    version = response.get("version")
+    if not bank["expected"] or version != bank["expected"]:
+        return "Block", None
+    predictions = {}
+    for key, flag in response.get("rows", []):
+        if not key or key in predictions:
+            return "Review", None
+        predictions[key] = flag
+    return decide(bank["expected"], version, bank["labels"], bank["baseline"],
+                  predictions, bank["limit"])
+
+
 class WeekTwo(unittest.TestCase):
+    def test_duplicate_ids_stop_before_counting(self):
+        bank = batch("S05", 1, 0)
+        rows = list(bank["update"].items())
+        self.assertEqual(evaluate_response(bank, dict(version="fraud-v2", rows=rows)),
+                         ("Approve", (1, 0)))
+        for repeated in (rows[0], (rows[0][0], 0)):
+            response = dict(version="fraud-v2", rows=rows + [repeated])
+            self.assertEqual(evaluate_response(bank, response), ("Review", None))
+            response["version"] = "fraud-v1"
+            self.assertEqual(evaluate_response(bank, response), ("Block", None))
+
+    def test_only_bank_controls_limit(self):
+        bank = batch("SYN-100", 1, 4, 100, 20)
+        response = dict(version="fraud-v2", rows=list(bank["update"].items()), limit=99)
+        self.assertEqual(evaluate_response(bank, response), ("Block", (1, 4)))
+        bank["limit"] = None
+        self.assertEqual(evaluate_response(bank, response), ("Review", None))
+        bank = batch("T05", 2, 2)
+        response.update(rows=list(bank["update"].items()), limit=0)
+        self.assertEqual(evaluate_response(bank, response), ("Approve", (2, 2)))
+
     def check_complete(self, case, decision, misses, alarms):
         self.assertEqual(decide(**case), (decision, misses))
         actual = tuple(sum(label == 0 and case[model][key] == 1

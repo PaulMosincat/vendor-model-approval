@@ -25,7 +25,7 @@ These checks are planned. They require the implemented interface or service.
 | S02 · Logging | Use a synthetic marker in a case description. Trigger an incomplete comparison and an export. Inspect application logs and error messages. | No marker, input payload, labels or credentials. Proposed log fields are time, run ID, outcome and reason code. |
 | S03 · Stale results | T09 starts with T03, then switches to T02. Inspect the page before the next run, the new response and the next download. Repeat with the first response delayed. | Old totals disappear on change. Export is unavailable until a current decision exists. A late response cannot replace the new decision. The new report contains no old counts. |
 | S04 · Accessible status | Select T03, T04 and T10 using only the keyboard and a screen reader. | Visible focus is preserved. The user can hear the verification result, decision and reason without relying on color. |
-| S05 · Bank controls | Try a synthetic response containing its own alternative threshold, then submit a batch with duplicate IDs. | Proposed behavior for discussion: use only the bank’s preselected limit. Reject ambiguous input before counting and request a corrected batch. |
+| S05 · Bank controls | Try a synthetic response containing its own alternative threshold, then submit a batch with duplicate IDs. | Use only the bank’s preselected limit. A missing bank limit or duplicate case ID in a matched batch requires Review without counts. Request corrected evidence. |
 
 ## Worked response examples
 

@@ -8,5 +8,5 @@
 
 - [x] Define the four visibility states and expected corrective actions.
 - [x] Separate reference calculations from future interface tests.
-- [ ] Confirm the reconciled [case table](../README.md) with Mustafa and agree on S05.
+- [x] Both partners approved the [case table](../README.md) and S05. Reference checks cover duplicates and vendor-supplied limits.
 - [ ] Capture the future browser and report results with the [test template](../../../Testing/Test%20run%20template.md).

@@ -16,6 +16,13 @@ The sources below describe different settings. A payment alert concerns a transa
 
 [SR 26-2 applicability](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm) describes the guidance as most relevant to Federal Reserve-regulated banking organizations above $30 billion in assets. The proposal makes no certification or legal-compliance claim.
 
+## S05 · Why the bank controls the comparison
+
+- [OWASP Input Validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) recommends checking meaning and consistency as well as format. We require unique case IDs within each batch. After a version match, reject duplicate rows before counting, return **Review** with no metrics and request corrected data. IDs may recur in different batches.
+- [OWASP Mass Assignment](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) recommends explicitly selecting fields that external input can set. Our reference accepts only the reported version and prediction rows from the vendor. A supplied limit has no effect. A missing bank limit requires **Review**.
+
+These are project decisions derived from general guidance. The sources do not mandate a particular approval threshold or recommendation.
+
 ## Evaluate before any shared pilot
 
 1. **Reviewer access.** [FFIEC authentication guidance](https://www.ffiec.gov/sites/default/files/media/press-releases/2021/authentication-and-access-to-financial-institution-services-and-systems.pdf) discusses risk-based authentication for employees, third parties and other users. Assess layered controls including MFA before granting remote access. Test that an unauthenticated visitor cannot retrieve a report.

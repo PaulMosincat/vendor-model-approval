@@ -2,13 +2,13 @@
 
 **Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)
 
-## Week 2 · Independent review
+## Week 2 · Test plan approved
 
 [Case library](Development/Week-02/README.md) · [Banking sources](Development/Week-02/Sources.md) · [Visibility rules](Development/Week-02/Paul/Test-Cases.md)
 
-Paul’s draft covers T01–T11 with T08 split into two checks. T09 requires the future browser. Mustafa contributed [five batches and the T10 calculation](Development/Week-02/Mustafa/README.md). Use CSV counts in the shared table. Both partners should confirm S05 and the visibility rules before marking the week complete.
+Paul’s draft covers T01–T11 with T08 split into two checks. T09 requires the future browser. Mustafa contributed [five batches and the T10 calculation](Development/Week-02/Mustafa/README.md). Use CSV counts in the shared table. Paul confirmed both partners agree. The visibility rules and S05 are approved for the demo. Next, sketch the four views and include the manual Review and withheld-count states.
 
-**Checks** — `python notes/Development/Week-02/Paul/check_cases.py` passed three groups covering 11 input combinations. `python -B notes/Development/Week-02/Mustafa/check_cases.py` checks the fixed batches and T09 decision sequence. `python notes/Development/Week-01/Paul/check_proposal.py` passed four groups. `python -m pytest -q` stopped at five optional Whisper collection errors. Browser, export and logging checks remain pending.
+**Checks** — `python notes/Development/Week-02/Paul/check_cases.py` passed five groups including S05 duplicate IDs and bank-only limits. `python -B notes/Development/Week-02/Mustafa/check_cases.py` passed three groups covering the fixed batches and T09 decision sequence. Strict OpenSpec validation passed. `python notes/Development/Week-01/Paul/check_proposal.py` passed four groups. `python -m pytest -q` stopped at five optional Whisper collection errors. Browser, export and logging checks remain pending.
 
 ## Week 1 · Joint review
 

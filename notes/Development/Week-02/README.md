@@ -4,7 +4,7 @@
 
 **Finding.** Two updates can both receive **Block** and require different responses. If the vendor reports the wrong version, the reviewer needs a corrected run and should see no performance figures. If the right version misses four fraud cases against a limit of two, the reviewer needs those figures to explain why the update failed.
 
-**Status.** Both submissions are ready for joint review. The team tested the decision rules with synthetic predictions. The application, browser and export checks are still pending.
+**Status.** Week 2 planning complete. Paul confirmed joint approval of the case table, visibility rules and S05 safeguards. The team tested the decision rules with synthetic predictions. The application, browser and export checks are still pending.
 
 ## How the two assignments fit together
 
@@ -30,12 +30,14 @@ Counts run from current model → update. The missed-fraud limit is two except f
 
 ## Evidence and limits
 
-[Paul’s reference checks](Paul/check_cases.py) and [Mustafa’s CSV checks](Mustafa/check_cases.py) passed all six test groups. Both use the same Week 1 decision function. Paul’s examples use zero false alarms per model in T01, T05 and T10. Mustafa’s use one per model. The count stays unchanged in both sets, so the recommendations agree. The table and wireframes use the CSV values.
+[Paul’s reference checks](Paul/check_cases.py) and [Mustafa’s CSV checks](Mustafa/check_cases.py) passed all eight Week 2 reference test groups. Both use the same Week 1 decision function. Paul’s examples use zero false alarms per model in T01, T05 and T10. Mustafa’s use one per model. The count stays unchanged in both sets, so the recommendations agree. The table and wireframes use the CSV values.
 
 [Banking guidance and security sources](Sources.md) explain the rationale for vendor validation, manual review and restricted logging. The thresholds come from the team’s [Week 1 agreement](https://github.com/PaulMosincat/vendor-model-approval/issues/5). **Simulated verification** compares version names and cannot prove which model ran.
 
-## Before Week 3
+## Approved safeguards and Week 3 handoff
 
-- Confirm the shared counts and agree on S05, which proposes rejecting duplicate case IDs and ignoring vendor attempts to replace the bank’s limit.
+[S05 evidence](Sources.md) · After a version match, duplicate IDs within one batch require **Review** without counts. A wrong version still blocks first. The bank alone supplies the limit. In the reference checks, four misses still **Block** against the bank’s limit of two when the vendor submits 99. With no bank limit, the same response requires **Review**.
+
+- Use the shared CSV values for the wireframes.
 - Use the [wireframes](../Week-03/README.md) to show setup, verification, the decision and the report. Show aggregate counts only for complete comparisons. Keep raw records, labels and individual scores out of the report.
-- Record joint approval in the [handoff](../../Handoff.md). Leave browser, export, logging and accessibility checks open until implementation.
+- See the [approval record](../../Handoff.md). Leave browser, export, logging and accessibility checks open until implementation.
