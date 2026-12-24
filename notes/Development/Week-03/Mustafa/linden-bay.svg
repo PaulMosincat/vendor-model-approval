@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 64" role="img" aria-labelledby="title">
+<title id="title">Linden Bay Bank</title>
+<rect x="2" y="2" width="60" height="60" rx="17" fill="#0c463e"/>
+<circle cx="32" cy="22" r="10" fill="#fac775"/>
+<path d="M11 33Q21 27 32 33T53 33M13 41Q21 35 32 41T51 41M19 48Q24 44 32 48T45 49" fill="none" stroke="#b3ebd1" stroke-width="3.4" stroke-linecap="round"/>
+<text x="76" y="42" fill="#103e36" font-family="Georgia,serif" font-size="29" font-weight="bold" letter-spacing="-.8">Linden Bay Bank</text>
+</svg>
