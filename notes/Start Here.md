@@ -79,3 +79,5 @@ Use this folder as an Obsidian vault. The project goal and demo scenarios are in
 Pull before editing shared notes. Commit and push the Markdown updates to share them. Obsidian opens these local files. Git handles synchronization.
 
 See [[Tools]] for setup steps when you reach each milestone.
+
+[Open the team notebook](Home.md) for documentation templates.
