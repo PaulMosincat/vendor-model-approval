@@ -1,5 +1,7 @@
 # Handoff
 
+**Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)
+
 ## Shared workspace
 
 Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/development) for current work. Open [weekly assignments](Development/README.md) and select your name. The combined review below records the earlier planning branch.
@@ -25,7 +27,7 @@ Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/dev
 [Home](Home.md) · [Branch guide](Branches.md) · [Week 1 checklist](Development/Week%201.md)
 
 - **Goal** — Agree on the fraud rules before sketching the screens.
-- **Branch** — `proposal/approval-workflow` · Paul drafts, Mustafa reviews. [Compare with main](https://github.com/PaulMosincat/vendor-model-approval/compare/main...proposal/approval-workflow).
+- **Branch** — `proposal/approval-workflow` · Paul drafts, Mustafa reviews. [Compare with main](https://github.com/PaulMosincat/vendor-model-approval/compare/main...development).
 - **Changed** — PR #1 merged the first draft. The follow-up adds a decision tree, four views, nine proposed test cases and this notebook guide.
 - **Checked** — Local Markdown link targets checked. `python -m pytest -q` stopped during collection with five errors under `tools/whisper/tests`. Wireframe tests remain pending.
 - **Mustafa next** — Confirm the counting rule and limit owner. Review whether a worse model at the limit should pass.
@@ -38,8 +40,8 @@ Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/dev
 [Pull request #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2) · Review requested from Paul.
 
 - **Goal** — Define what counts as missed fraud and who sets the limit.
-- **Changed** — Added the proposed rules and three synthetic transactions to the [Week 1 proposal](../openspec/changes/vendor-approval-workflow/proposal.md#week-1-fraud-rules-proposed-by-mustafa).
-- **Verified** — Counted by hand. Only B is missed. The baseline misses zero and the update misses one, so a zero limit blocks it. C is a false alarm. `python -m pytest -q` could not start because Windows could not access python.exe.
+- **Changed** — Added the [counting diagram and worked example](../openspec/changes/vendor-approval-workflow/fraud-rules.md) for T03 alongside T01 and T05.
+- **Verified** — T03 arithmetic checked by hand. The current model misses 20 − 19 = 1. The update misses 20 − 16 = 4, two above the proposed limit. Wireframe tests remain pending. `python -m pytest -q` could not start because Windows could not access python.exe.
 - **Next** — Paul and Mustafa should confirm the example limit and decide whether a worse result within the limit needs a separate rule. Record agreement in the shared issue.
 
 ## Update format

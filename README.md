@@ -1,5 +1,7 @@
 # Vendor Model Approval
 
+**Week 1** · [Paul’s proposal](notes/Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](notes/Development/Week-01/Mustafa/Fraud%20rules.md)
+
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
 **[All 16 weeks](notes/Development/README.md)** · [Paul · Week 1](notes/Development/Week-01/Paul/README.md) · [Mustafa · Week 1](notes/Development/Week-01/Mustafa/README.md)

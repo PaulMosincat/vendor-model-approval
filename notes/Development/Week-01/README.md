@@ -1,5 +1,7 @@
 # Week 01 · Write down the decision
 
+**Week 1** · [Paul’s proposal](Paul/Proposal.md) · [Mustafa’s fraud rules](Mustafa/Fraud%20rules.md)
+
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |

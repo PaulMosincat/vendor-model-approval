@@ -1,5 +1,7 @@
 # Vendor Model Approval · Team notebook
 
+**Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)
+
 **[All 16 weeks](Development/README.md)** · [Paul · Week 1](Development/Week-01/Paul/README.md) · [Mustafa · Week 1](Development/Week-01/Mustafa/README.md)
 
 [Month 1 planning board](Board.md) · [Branch guide](Branches.md) · [Week 1 review](Development/Week%201.md) · [Start here](Start%20Here.md) · [Handoff](Handoff.md) · [Tools](Tools.md) · [Four-month roadmap](https://github.com/PaulMosincat/vendor-model-approval#four-month-roadmap)
