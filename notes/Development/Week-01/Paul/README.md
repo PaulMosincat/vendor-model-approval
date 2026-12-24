@@ -1,8 +1,8 @@
 # Paul · Week 01 · Write down the decision
 
-[Week 1 presentation](../README.md) · [All weeks](../../README.md)
+[Week 1 findings](../README.md) · [All weeks](../../README.md)
 
-Present the version mismatch and the performance block. Explain why each requires a different response from the vendor.
+Define how the reviewer distinguishes a version mismatch from a performance failure and what action follows each.
 
 [Review the combined draft](../../Week%201.md) · [Decision tree](https://github.com/PaulMosincat/vendor-model-approval/blob/development/openspec/changes/vendor-approval-workflow/proposal.md#decision-tree)
 
@@ -12,7 +12,7 @@ Present the version mismatch and the performance block. Explain why each require
 
 [Evidence, checks and pilot plan](Evidence.md)
 
-Presentation revision based on the original submission at [97a39d2](https://github.com/PaulMosincat/vendor-model-approval/commit/97a39d2). Record agreed changes in the [combined OpenSpec proposal](https://github.com/PaulMosincat/vendor-model-approval/blob/development/openspec/changes/vendor-approval-workflow/proposal.md).
+Research summary based on the original submission at [97a39d2](https://github.com/PaulMosincat/vendor-model-approval/commit/97a39d2). Record agreed changes in the [combined OpenSpec proposal](https://github.com/PaulMosincat/vendor-model-approval/blob/development/openspec/changes/vendor-approval-workflow/proposal.md).
 
 ## Progress
 

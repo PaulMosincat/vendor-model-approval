@@ -1,6 +1,6 @@
 # Week 1 · Should the bank approve this fraud model update?
 
-[Week 1 presentation](../README.md) · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
+[Week 1 findings](../README.md) · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
 
 ## The decision we want to test
 
@@ -181,7 +181,7 @@ Target [WCAG 2.2 AA](../../../../README.md#accessibility-acceptance-checks). Ann
 | Report review | Screen and export agree for every run. A skipped comparison reads “Not evaluated” and never displays a fabricated zero. |
 | Accessibility review | Record keyboard, screen reader, contrast and reflow results with a reproduction step and owner for each failure. |
 
-#### Two challenge questions for the presentation
+#### Two limits of the draft rule
 
 | Challenge | Expected observation | What it exposes |
 | --- | --- | --- |
@@ -190,7 +190,7 @@ Target [WCAG 2.2 AA](../../../../README.md#accessibility-acceptance-checks). Ann
 
 ### 14. Technical limitations
 
-The demo recommends a decision. It cannot deploy a model, authenticate a vendor or prove execution. A missed-fraud rule alone does not measure false alarms or establish production readiness. A classifier that flags every transaction would miss no fraud while disrupting legitimate customers. Flag that limitation during the presentation.
+The demo recommends a decision. It cannot deploy a model, authenticate a vendor or prove execution. A missed-fraud rule alone does not measure false alarms or establish production readiness. A classifier that flags every transaction would miss no fraud while disrupting legitimate customers. Include that limitation in the review record.
 
 ## Capabilities
 

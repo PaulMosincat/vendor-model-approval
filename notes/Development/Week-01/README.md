@@ -2,20 +2,34 @@
 
 [Paul’s proposal](Paul/Proposal.md) · [Mustafa’s six transactions](Mustafa/Fraud%20rules.md) · [Evidence and pilot plan](Paul/Evidence.md) · [All weeks](../README.md)
 
-**The same update can pass a version check and still fail the bank’s fraud rule.** A risk reviewer needs to know which check failed so they can request the right fix.
+## The problem
 
-We propose a local web app that records the requested version, compares the update with the current model on the same synthetic cases, and gives the reviewer a recommendation with a reason. The bank retains the deployment decision.
+A bank’s fraud team is deciding whether to replace its current model with a vendor’s update. A report that says “passed” leaves two questions unanswered. **Did the vendor report the version the bank requested? Did the update catch enough fraud on the bank’s test cases?**
 
-> **Stage · Concept review.** All examples use invented transactions and predictions. **Simulated verification** compares reported version names. It cannot establish which model ran. The calculations below are reproducible. The application and customer pilot are still planned.
+These questions lead to different actions. If the bank requests version 2 and the response names version 1, the reviewer needs a corrected run. If version 2 matches but misses four cases against a limit of two, repeating the same run will not address the performance gap.
 
-## Three-minute presentation
+### Why this problem is worth investigating
 
-| Time | Speaker | Show and explain |
-| --- | --- | --- |
-| 0:00–0:40 | Paul | Open the [decision tree](Paul/Proposal.md#decision-tree). The bank requested v2 but received a response labeled v1. Stop before showing scores and request a corrected run. |
-| 0:40–1:40 | Mustafa | Open [M01](Mustafa/Fraud%20rules.md). Compare the two $48 gift cards. Explain why one flag catches fraud and the other inconveniences a legitimate customer. |
-| 1:40–2:25 | Paul | Show [T03](Paul/Proposal.md#wireframe-tests). The version matches. The update misses four cases against a limit of two. Ask for an improved model. |
-| 2:25–3:00 | Both | Ask a fraud operations lead and a model reviewer to [try the proposed review exercise](Paul/Evidence.md#pilot-plan). Can they explain the decision and next action from the report alone? |
+[U.S. interagency guidance on model risk, sections VI–VII](https://www.federalreserve.gov/supervisionreg/srletters/sr2602a1.pdf) explains why proprietary vendor models can be difficult to validate. A bank may lack access to the vendor’s code, data or methodology. The guidance also describes the value of documenting recommendations and exceptions. It supports the need for careful review. It does not prescribe our thresholds or establish demand for a new product.
+
+## Proposed solution
+
+Build a local web app for a bank risk reviewer. The reviewer chooses a fixed synthetic batch, the requested version and a maximum number of missed fraud cases. The app would produce one decision record that a second reviewer could understand without reconstructing the run.
+
+1. **Check the reported version.** Label the check **Simulated verification**. Stop on a mismatch and withhold scores. A matching name cannot prove which model ran.
+2. **Check the evidence.** Require predictions for the same labeled cases from both models. Treat missing information as a reason for review.
+3. **Compare outcomes.** Show both missed-fraud counts, the permitted maximum and the reason for the recommendation. The bank retains the release decision.
+4. **Export the record.** Include the batch reference, versions, checks, decision and reason. Omit individual transactions and scores.
+
+[Decision tree](Paul/Proposal.md#decision-tree) · [Nine proposed test scenarios](Paul/Proposal.md#wireframe-tests)
+
+### What value would this add?
+
+Tools such as [MLflow Model Registry](https://www.mlflow.org/docs/latest/model-registry/) already track model versions and lineage. Our narrower question is whether combining the reported version, the bank’s rule and the reason for a decision helps a reviewer choose the correct next action faster. The [pilot plan](Paul/Evidence.md#pilot-plan) compares the proposed report with separate records and measures accuracy, time and requests for clarification.
+
+## Week 1 findings
+
+**The worked examples show that a version match alone cannot justify approval.** They also expose a weakness in using missed fraud as the only performance rule. We checked the arithmetic with synthetic predictions. We have not measured a deployed model, customer demand or financial benefit.
 
 ## How the bank would decide
 
@@ -28,7 +42,7 @@ Follow these checks in order. A **miss** means the model cleared a transaction t
 | Evidence complete and update exceeds the limit | **Block** | Show the excess misses and request an improved update. |
 | Evidence complete and update meets or beats the limit | **Approve under the draft rule** | Record the comparison and flag any remaining concerns for the reviewer. |
 
-## Two examples to present
+## What the synthetic cases show
 
 Each batch has its own illustrative limit. Compare the models **within a row**. The batches differ in size and composition.
 
@@ -41,11 +55,10 @@ Each batch has its own illustrative limit. Compare the models **within a row**. 
 
 **What the baseline tells us.** On T03, the update catches 16 of 20 fraud cases, down from 19. That is a drop from 95% to 80% recall. The update misses **three more than the baseline** and **two more than the limit**. The latter determines the block.
 
-[Earlier three-case exercise](Mustafa/Three%20cases.md) · This separate example uses a zero limit to teach counting. Keep it as backup material.
+[Earlier three-case exercise](Mustafa/Three%20cases.md) · This separate example uses a zero limit to teach counting. Its limit applies only to that example.
 
-## Evidence behind the proposal
+## Research boundaries
 
-- **Why the problem matters.** [Interagency model risk guidance, sections VI–VII](https://www.federalreserve.gov/supervisionreg/srletters/sr2602a1.pdf) discusses documentation and the challenge of validating proprietary vendor products. The example thresholds are our own.
 - **Why the examples have limits.** [Dal Pozzolo et al., IEEE](https://doi.org/10.1109/TNNLS.2017.2736643) describe rare fraud events, delayed labels and changing behavior. These small batches illustrate decisions and cannot predict financial returns.
 - **What remains research.** [Verifiable CryptoNets](https://arxiv.org/abs/2612.12546) explores proofs for encrypted inference. The proposed demo offers neither encryption nor proof verification.
 
