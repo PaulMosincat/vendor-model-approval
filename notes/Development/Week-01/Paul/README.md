@@ -10,10 +10,12 @@ Draft the OpenSpec proposal. Describe the separate verification and approval che
 
 [Proposal and decision tree](Proposal.md)
 
-Submission snapshot from [97a39d2](https://github.com/PaulMosincat/vendor-model-approval/commit/97a39d2). Use the [combined proposal](../../../../openspec/changes/vendor-approval-workflow/proposal.md) for future changes.
+[Evidence, checks and pilot plan](Evidence.md)
+
+Presentation revision based on the original submission at [97a39d2](https://github.com/PaulMosincat/vendor-model-approval/commit/97a39d2). Use the [combined proposal](../../../../openspec/changes/vendor-approval-workflow/proposal.md) for future changes.
 
 ## Progress
 
 - [x] Deliverable linked above.
-- [ ] Record the check performed and its result.
+- [x] [Record the planning checks and their limits](Evidence.md).
 - [ ] Ask Mustafa to review and link the review.

@@ -2,6 +2,20 @@
 
 **Draft for Paul and Mustafa** · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
 
+## The decision we want to test
+
+**Should a bank accept an update that catches more fraud but flags a different customer's legitimate purchase?** In [Mustafa's six synthetic cases](../Mustafa/Fraud%20rules.md), both versions raise one false alarm. The update clears a valid rent payment but flags a birthday gift. It also catches a stolen-card purchase the current model misses.
+
+| Example | What changed | Proposed recommendation | What the reviewer should do |
+| --- | --- | --- | --- |
+| M01 · six transactions | Misses fall from 2 to 1. Limit 1. | Approve under the example rule | Record that false alarms changed customers. |
+| T03 · 100 transactions | Misses rise from 1 to 4. Limit 2. | Block despite matching versions | Ask the vendor to address the two excess misses. |
+| T02 · wrong version | The response identifies a different update. | Block before counting | Request a corrected run. Never treat a skipped count as zero. |
+
+**What we are asking for** — Invite a fraud operations lead and an independent model reviewer to walk through these cases using synthetic data. Ask whether they can explain the outcome and next action from the report alone. This is a proposal for a pilot exercise. No bank has endorsed these rules in this proposal.
+
+**Evidence status** — The numbers are hand-authored examples. [Reproduce the checks](Evidence.md) to verify the arithmetic and the draft decision rules. The app, deployment safety, customer demand and financial benefit remain untested.
+
 ## Why
 
 ### 1. Executive summary
@@ -27,6 +41,12 @@ The reviewer needs to distinguish a request for a corrected run from a request f
 
 ### 4. Research foundation
 
+**Banking need.** U.S. interagency guidance discusses how proprietary vendor models can complicate validation and why model documentation matters. That supports a review process with recorded evidence. The agencies do not prescribe our example limits or endorse this product. See [SR 26-2, sections VI–VII](https://www.federalreserve.gov/supervisionreg/srletters/sr2602a1.pdf) and [applicability](https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm).
+
+**Limits of our data.** Dal Pozzolo and colleagues describe changing fraud patterns, rare fraud events and delays in obtaining labels. Our 20 fraud cases in 100 are chosen to make the arithmetic visible. They cannot establish a real fraud rate or estimate losses prevented. [Peer-reviewed IEEE study](https://doi.org/10.1109/TNNLS.2017.2736643).
+
+**Research direction.** The following work is an arXiv preprint.
+
 [Verifiable CryptoNets](https://arxiv.org/html/2612.12546v1#S7) motivates checking the computation before trusting its results. Our first demo uses **Simulated verification**. It compares version strings. A matching string cannot establish which model actually ran.
 
 A later feasibility study would measure encrypted inference and proof verification on synthetic transaction data. The paper's image benchmarks cannot predict the latency of this workflow.
@@ -36,6 +56,12 @@ A later feasibility study would measure encrypted inference and proof verificati
 ### 5. Proposed solution
 
 Build a local Python and Flask application with HTML and CSS. The reviewer selects a repeatable scenario, checks the requested version and bank rule, then runs the comparison. Both classifiers use the same synthetic cases. The screen and export draw from the same decision record.
+
+#### Why would a team adopt this?
+
+[MLflow Model Registry](https://www.mlflow.org/docs/latest/model-registry/) already tracks model versions, lineage and aliases. Our hypothesis is narrower. A reviewer handling an external update could spend less time reconstructing why a release was blocked if the version check, bank rule and next action appeared together.
+
+Test that hypothesis against the team's usual process before claiming savings. [Pilot plan and evidence limits](Evidence.md#pilot-plan).
 
 ### 6. Core features
 
@@ -114,7 +140,7 @@ flowchart TD
 >
 > Ask the vendor to improve the model and rerun the comparison.
 
-**Wireframe test matrix** — Start each scenario at W1. Unless overridden, use matching versions, complete evidence and a limit of two. Counts below are current → proposed. Each row is a separate test setup. Keep the same inputs and predictions for both models within each comparison.
+**Wireframe test matrix** — Start each scenario at W1. Unless overridden, use matching versions, complete evidence and a limit of two. Counts below are current → proposed. Each row is a separate test setup. Give both models the same input cases. Keep each model’s own predictions fixed when repeating a run. The two models may disagree.
 
 | ID | Setup | W2 | W3 and W4 expected result |
 | --- | --- | --- | --- |
@@ -154,6 +180,13 @@ Target [WCAG 2.2 AA](../../../../README.md#accessibility-acceptance-checks). Ann
 | Functional demo | Automated checks reproduce each agreed outcome, including equality at the limit. A mismatch returns no scores and invokes no approval evaluation. |
 | Report review | Screen and export agree for every run. A skipped comparison reads “Not evaluated” and never displays a fabricated zero. |
 | Accessibility review | Record keyboard, screen reader, contrast and reflow results with a reproduction step and owner for each failure. |
+
+#### Two challenge questions for the presentation
+
+| Challenge | Expected observation | What it exposes |
+| --- | --- | --- |
+| Flag every M01 transaction | Zero misses and three false alarms. The current rule would approve. | A false-alarm safeguard needs a separate policy decision before a real pilot. |
+| Change from one miss to two with a limit of two | The draft approves. The proposed alternative sends it for review. | The bank must decide whether deterioration within the limit matters. |
 
 ### 14. Technical limitations
 
