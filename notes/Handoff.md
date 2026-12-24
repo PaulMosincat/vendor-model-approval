@@ -1,5 +1,9 @@
 # Handoff
 
+## Shared workspace
+
+Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/development) for current work. Open [weekly assignments](Development/README.md) and select your name. The combined review below records the earlier planning branch.
+
 [Project board](Board.md) · [Branch guide](Branches.md) · [Week 1 review](Development/Week%201.md)
 
 ## Combined planning review

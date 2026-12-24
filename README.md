@@ -2,6 +2,8 @@
 
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
+**[All 16 weeks](notes/Development/README.md)** · [Paul · Week 1](notes/Development/Week-01/Paul/README.md) · [Mustafa · Week 1](notes/Development/Week-01/Mustafa/README.md)
+
 **[Month 1 planning board](notes/Board.md)** · [Approval proposal](openspec/changes/vendor-approval-workflow/proposal.md) · [Branch guide](notes/Branches.md) · [Partner handoff](notes/Handoff.md)
 
 **New to the project?** [Start here](notes/Start%20Here.md) for Windows setup, team roles, and the shared review process. [Open the shared Obsidian vault guide and templates](notes/Home.md).
@@ -60,37 +62,37 @@ Paul leads the interface and verification flow. Mustafa leads scoring, approval 
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **1 · Write down the decision** | Draft the OpenSpec proposal. Describe the separate verification and approval checks. | Define the synthetic fraud label, what counts as a missed fraud case, and who sets the limit. | One issue explains what the demo does and when it should approve, block, or ask for review. |
-| **2 · Create the test cases** | Agree on what information the demo can show before and after verification. | Draft a small fixed batch, expected labels, model versions, and expected results. Calculate one example by hand. | Both partners can explain which scores are withheld and why each case has its expected result. |
-| **3 · Sketch the screens** | Wireframe scenario selection, verification status, decision, and report. Annotate keyboard order and focus. | Walk through the cases with the wireframe. Check that a reviewer can find the baseline, threshold, and decision reason. | The wireframe shows all three presentation cases. A missing baseline has a clear review state. |
-| **4 · Agree on the handoff** | Define the fields the UI receives and what a failed verification response contains. | Confirm the fields for predictions, the baseline, and the report. Turn expected outcomes into test cases. | The proposal records agreed fields and acceptance checks. Both workstreams can start independently. |
+| [**1 · Write down the decision**](notes/Development/Week-01/README.md) | Draft the OpenSpec proposal. Describe the separate verification and approval checks. | Define the synthetic fraud label, what counts as a missed fraud case, and who sets the limit. | One issue explains what the demo does and when it should approve, block, or ask for review. |
+| [**2 · Create the test cases**](notes/Development/Week-02/README.md) | Agree on what information the demo can show before and after verification. | Draft a small fixed batch, expected labels, model versions, and expected results. Calculate one example by hand. | Both partners can explain which scores are withheld and why each case has its expected result. |
+| [**3 · Sketch the screens**](notes/Development/Week-03/README.md) | Wireframe scenario selection, verification status, decision, and report. Annotate keyboard order and focus. | Walk through the cases with the wireframe. Check that a reviewer can find the baseline, threshold, and decision reason. | The wireframe shows all three presentation cases. A missing baseline has a clear review state. |
+| [**4 · Agree on the handoff**](notes/Development/Week-04/README.md) | Define the fields the UI receives and what a failed verification response contains. | Confirm the fields for predictions, the baseline, and the report. Turn expected outcomes into test cases. | The proposal records agreed fields and acceptance checks. Both workstreams can start independently. |
 
 ### Month 2 · Build the local demo
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **5 · Build separately** | Create the local Flask screen and accessible scenario controls. | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. | The page opens locally, and a test confirms the same inputs produce the same scores. |
-| **6 · Connect the checks** | Add the simulated version check before rendering scores or invoking approval rules. | Count missed fraud cases and compare the candidate with the baseline on the same batch. | A matching response reaches evaluation. A mismatched response exposes neither scores nor evaluation metrics. |
-| **7 · Show the decisions** | Display verification status and release decision separately with text labels and a reason. | Implement approve and threshold block. Return review when the expected baseline is missing. | Tests cover each decision, including a score exactly at the configured limit. |
-| **8 · Run the complete workflow** | Connect the screen to the final decision output. Check keyboard operation and error states. | Review the integrated results against the hand-calculated examples and run the test suite. | One launch command starts the demo, and tests cover approve, version block, threshold block, and review. |
+| [**5 · Build separately**](notes/Development/Week-05/README.md) | Create the local Flask screen and accessible scenario controls. | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. | The page opens locally, and a test confirms the same inputs produce the same scores. |
+| [**6 · Connect the checks**](notes/Development/Week-06/README.md) | Add the simulated version check before rendering scores or invoking approval rules. | Count missed fraud cases and compare the candidate with the baseline on the same batch. | A matching response reaches evaluation. A mismatched response exposes neither scores nor evaluation metrics. |
+| [**7 · Show the decisions**](notes/Development/Week-07/README.md) | Display verification status and release decision separately with text labels and a reason. | Implement approve and threshold block. Return review when the expected baseline is missing. | Tests cover each decision, including a score exactly at the configured limit. |
+| [**8 · Run the complete workflow**](notes/Development/Week-08/README.md) | Connect the screen to the final decision output. Check keyboard operation and error states. | Review the integrated results against the hand-calculated examples and run the test suite. | One launch command starts the demo, and tests cover approve, version block, threshold block, and review. |
 
 ### Month 3 · Add evidence and test feasibility
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **9 · Define the report** | Add a labeled export action and make it reachable by keyboard. | Export the batch reference, model versions, verification type and result, threshold, decision, and reason. | A teammate can explain the decision from the report. Default exports omit raw records and scores. |
-| **10 · Check accessibility** | Test keyboard order, visible focus, contrast, 200% text resize, and narrow-screen reflow. | Check a screen-reader walkthrough and record issues with their scenario and reproduction steps. | The team has a WCAG 2.2 AA checklist with observed results and an owner for each fix. |
-| **11 · Run the research example** | On a separate branch, attempt the smallest supported upstream encrypted-inference example on synthetic or public inputs. | Record the revision, command, machine, result, and any setup blocker. Review dependencies and the client/vendor data boundary. | The team has reproducible evidence of a working example or a specific feasibility blocker. |
-| **12 · Make the proof decision** | If the example runs, check model, batch, and result binding and record inference, proving, verification, and memory measurements. | Review the evidence and check that report fields clearly identify the verification method. | Decide whether real proof integration is feasible. Keep simulated verification as the demo path if evidence is incomplete. |
+| [**9 · Define the report**](notes/Development/Week-09/README.md) | Add a labeled export action and make it reachable by keyboard. | Export the batch reference, model versions, verification type and result, threshold, decision, and reason. | A teammate can explain the decision from the report. Default exports omit raw records and scores. |
+| [**10 · Check accessibility**](notes/Development/Week-10/README.md) | Test keyboard order, visible focus, contrast, 200% text resize, and narrow-screen reflow. | Check a screen-reader walkthrough and record issues with their scenario and reproduction steps. | The team has a WCAG 2.2 AA checklist with observed results and an owner for each fix. |
+| [**11 · Run the research example**](notes/Development/Week-11/README.md) | On a separate branch, attempt the smallest supported upstream encrypted-inference example on synthetic or public inputs. | Record the revision, command, machine, result, and any setup blocker. Review dependencies and the client/vendor data boundary. | The team has reproducible evidence of a working example or a specific feasibility blocker. |
+| [**12 · Make the proof decision**](notes/Development/Week-12/README.md) | If the example runs, check model, batch, and result binding and record inference, proving, verification, and memory measurements. | Review the evidence and check that report fields clearly identify the verification method. | Decide whether real proof integration is feasible. Keep simulated verification as the demo path if evidence is incomplete. |
 
 ### Month 4 · Make the demo ready to share
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **13 · Fix what review found** | Fix accessibility and usability issues. Integrate real proofs only if Week 12 supports it. | Fix scoring or report issues and rerun the tests. Review audit fields and vendor responsibilities against the pilot checklist below. | The core cases work after the fixes. The UI and report identify the verification mode. |
-| **14 · Test from a fresh clone** | Follow the launch instructions on a clean checkout and fix missing steps. | Independently run tests and check exported reports for each scenario. | Either teammate can launch the demo and reproduce the same decisions. |
-| **15 · Rehearse the presentation** | Walk through the approval and wrong-version cases, then hand off to Mustafa. | Present the verified regression. Explain the missed-fraud limit and show the decision report. | A reviewer can explain why a model can pass verification and still be blocked. |
-| **16 · Package the final demo** | Repeat the manual accessibility checks and prepare the final walkthrough. | Collect launch steps, sample reports, test results, and notes on remaining pilot work. | A fresh clone runs locally, all demo checks pass, and the team can show the three scenarios with evidence. |
+| [**13 · Fix what review found**](notes/Development/Week-13/README.md) | Fix accessibility and usability issues. Integrate real proofs only if Week 12 supports it. | Fix scoring or report issues and rerun the tests. Review audit fields and vendor responsibilities against the pilot checklist below. | The core cases work after the fixes. The UI and report identify the verification mode. |
+| [**14 · Test from a fresh clone**](notes/Development/Week-14/README.md) | Follow the launch instructions on a clean checkout and fix missing steps. | Independently run tests and check exported reports for each scenario. | Either teammate can launch the demo and reproduce the same decisions. |
+| [**15 · Rehearse the presentation**](notes/Development/Week-15/README.md) | Walk through the approval and wrong-version cases, then hand off to Mustafa. | Present the verified regression. Explain the missed-fraud limit and show the decision report. | A reviewer can explain why a model can pass verification and still be blocked. |
+| [**16 · Package the final demo**](notes/Development/Week-16/README.md) | Repeat the manual accessibility checks and prepare the final walkthrough. | Collect launch steps, sample reports, test results, and notes on remaining pilot work. | A fresh clone runs locally, all demo checks pass, and the team can show the three scenarios with evidence. |
 
 For each week, link the pull request in [the handoff notes](notes/Handoff.md). Record what changed, the command or walkthrough used to verify it, and the next step.
 

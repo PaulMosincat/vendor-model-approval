@@ -11,12 +11,13 @@ Open PowerShell. If you already cloned the project, skip the clone command and o
 ```powershell
 git clone https://github.com/PaulMosincat/vendor-model-approval.git
 Set-Location vendor-model-approval
-git switch main
+git fetch origin
+git switch development
 git pull --ff-only
 git status -sb
 ```
 
-Check that you're on `main`. If you see unfamiliar local changes, check with your partner before editing.
+Check that you're on `development`. If you see unfamiliar local changes, check with your partner before editing.
 
 ## 2. Check OpenSpec
 

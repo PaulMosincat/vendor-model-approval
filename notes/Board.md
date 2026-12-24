@@ -25,9 +25,9 @@ Check a box only when its evidence is linked here or in the shared issue. Update
 
 ## First two development tasks
 
-After the checks above, open one issue per row using the [work item form](https://github.com/PaulMosincat/vendor-model-approval/issues/new/choose) once it lands on main. Start each branch from updated main.
+After the checks above, open one issue per row using the [work item form](https://github.com/PaulMosincat/vendor-model-approval/issues/new/choose) once it lands on main. Use [Week 5](Development/Week-05/README.md) on development. The task branches below are optional for separate reviews.
 
-| Owner | Suggested branch | First finish check |
+| Owner | Optional task branch | First finish check |
 | --- | --- | --- |
 | Paul | `feature/scenario-controls` | Local Flask page lets a keyboard user select a case and run it. |
 | Mustafa | `feature/synthetic-scoring` | Both versioned classifiers produce repeatable predictions on the fixed cases. |
