@@ -1,8 +1,16 @@
 # Vendor Model Approval · Team notebook
 
-[Start here](Start%20Here.md) · [Handoff](Handoff.md) · [Tools](Tools.md) · [Four-month roadmap](https://github.com/PaulMosincat/vendor-model-approval#four-month-roadmap)
+**[All 16 weeks](Development/README.md)** · [Paul · Week 1](Development/Week-01/Paul/README.md) · [Mustafa · Week 1](Development/Week-01/Mustafa/README.md)
+
+[Month 1 planning board](Board.md) · [Branch guide](Branches.md) · [Week 1 review](Development/Week%201.md) · [Start here](Start%20Here.md) · [Handoff](Handoff.md) · [Tools](Tools.md) · [Four-month roadmap](https://github.com/PaulMosincat/vendor-model-approval#four-month-roadmap)
 
 [Download Obsidian](https://obsidian.md/download), choose **Open folder as vault** and select the repository's `notes` folder. Each partner opens their own clone. No extra plugins required.
+
+## Where do I start today?
+
+1. Check the [handoff](Handoff.md) for your next action.
+2. Open the [branch guide](Branches.md) before editing. Obsidian shows files from the branch checked out on this computer.
+3. Use the [Week 1 review](Development/Week%201.md) to connect the proposal, screen sketches and test notes.
 
 ## What are we testing?
 
@@ -11,6 +19,7 @@ Paul owns the interface and simulated version check. Mustafa owns scoring, appro
 | Simulated version check | Bank rule | Outcome |
 | --- | --- | --- |
 | Wrong version | Skip evaluation | Block and hide scores |
+| Matches | Evidence incomplete | Review |
 | Matches | All rules pass | Approve |
 | Matches | Too many missed fraud cases | Block and explain why |
 

@@ -1,11 +1,46 @@
 # Handoff
 
-## Latest update
+## Shared workspace
 
-- **Goal:** Prepare the shared agent workflow before building the wireframe.
-- **Changed:** OpenSpec is configured for Codex and Claude Code. The initial prototype was removed.
-- **Verified:** Codex and Claude Code project skills are present.
-- **Next:** Propose the wireframe and have a partner review whether the verification and approval outcomes are clear.
+Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/development) for current work. Open [weekly assignments](Development/README.md) and select your name. The combined review below records the earlier planning branch.
+
+[Project board](Board.md) · [Branch guide](Branches.md) · [Week 1 review](Development/Week%201.md)
+
+## Combined planning review
+
+- **Goal** — Review the expanded workflow and proposed fraud rules together before starting the test fixtures.
+- **Changed** — `integration/month-1-planning` combines Paul's 16 sections and nine scenarios with Mustafa's [PR #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2). The original proposal entered main through [PR #1](https://github.com/PaulMosincat/vendor-model-approval/pull/1).
+- **Verified** — In the three-case example B is the only miss. The false alarm on C adds no misses. In T03 the update misses four against a limit of two. Both examples block for performance.
+- **Next** — Paul reviews the counting rule. Mustafa reviews T01–T09. Together record the within-limit decision and agreed batch limits. Keep implementation pending until the board's readiness checklist is complete.
+
+### Combined branch checks
+
+- `openspec.cmd validate vendor-approval-workflow --strict` passed. Verified 78 local Markdown link targets.
+- `python -m pytest -q` stopped with five collection errors in the optional Whisper submodule. `python -m pytest -q --ignore=tools` found no project tests yet. Add application tests with the Month 2 work.
+
+## Paul’s proposal history
+
+
+
+[Home](Home.md) · [Branch guide](Branches.md) · [Week 1 checklist](Development/Week%201.md)
+
+- **Goal** — Agree on the fraud rules before sketching the screens.
+- **Branch** — `proposal/approval-workflow` · Paul drafts, Mustafa reviews. [Compare with main](https://github.com/PaulMosincat/vendor-model-approval/compare/main...proposal/approval-workflow).
+- **Changed** — PR #1 merged the first draft. The follow-up adds a decision tree, four views, nine proposed test cases and this notebook guide.
+- **Checked** — Local Markdown link targets checked. `python -m pytest -q` stopped during collection with five errors under `tools/whisper/tests`. Wireframe tests remain pending.
+- **Mustafa next** — Confirm the counting rule and limit owner. Review whether a worse model at the limit should pass.
+- **Paul next** — Record the joint decision and link the follow-up pull request here. After merge, both pull main.
+
+
+
+## Week 1 · Mustafa
+
+[Pull request #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2) · Review requested from Paul.
+
+- **Goal** — Define what counts as missed fraud and who sets the limit.
+- **Changed** — Added the proposed rules and three synthetic transactions to the [Week 1 proposal](../openspec/changes/vendor-approval-workflow/proposal.md#week-1-fraud-rules-proposed-by-mustafa).
+- **Verified** — Counted by hand. Only B is missed. The baseline misses zero and the update misses one, so a zero limit blocks it. C is a false alarm. `python -m pytest -q` could not start because Windows could not access python.exe.
+- **Next** — Paul and Mustafa should confirm the example limit and decide whether a worse result within the limit needs a separate rule. Record agreement in the shared issue.
 
 ## Update format
 
