@@ -8,5 +8,5 @@
 
 - [x] Define the four visibility states and expected corrective actions.
 - [x] Separate reference calculations from future interface tests.
-- [ ] Compare with Mustafa’s independent examples and agree on S05.
+- [ ] Confirm the reconciled [case table](../README.md) with Mustafa and agree on S05.
 - [ ] Capture the future browser and report results with the [test template](../../../Testing/Test%20run%20template.md).

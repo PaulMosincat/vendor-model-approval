@@ -55,7 +55,7 @@ class WeekTwo(unittest.TestCase):
 
     def test_t11(self):
         ids = ("A1", "A2", "B1", "B2", "C1", "C2")
-        case = dict(expected="fraud-v2", reported="fraud-v2", limit=1,
+        case = dict(expected="fraud-v2-all", reported="fraud-v2-all", limit=1,
                     labels=dict(zip(ids, [1, 0, 1, 0, 1, 0])),
                     baseline=dict(zip(ids, [0, 0, 1, 1, 0, 0])),
                     update=dict.fromkeys(ids, 1))

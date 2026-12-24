@@ -4,7 +4,7 @@
 
 **Week 2 objective** — Turn the [approved decision rules](https://github.com/PaulMosincat/vendor-model-approval/issues/5) into repeatable examples for the wireframes. Each partner should be able to predict the result, explain the reason and name the information the bank must withhold.
 
-**Status** — Working draft. The reference cases below give both partners a common starting point. Mustafa’s independent batch, reconciliation of differences and joint approval remain open. No transaction was processed by a bank or trained model.
+**Status** — Both submissions are available for joint review. Use [Mustafa’s 124 synthetic rows](Mustafa/cases.csv) for the wireframes and [Paul’s visibility rules](Paul/Test-Cases.md) for what can appear. No transaction was processed by a bank or trained model.
 
 ## The problem
 
@@ -26,21 +26,21 @@ Show verification, evidence completeness and performance as separate steps. Stop
 
 ## Shared case library
 
-Each row uses synthetic inputs. **Current → update** compares the two models on the same case IDs. A dash means the comparison must be withheld. Every limit is two except T11 (one) and T08b (missing). The requested model is `fraud-v2`, the baseline is `fraud-v1`.
+Each row uses synthetic inputs. **Current → update** compares the two models on the same case IDs. A dash means the comparison must be withheld. Every limit is two except T11 (one) and T08b (missing). The requested model is `fraud-v2`, except in T11, where both requested and reported versions are `fraud-v2-all`. The baseline is `fraud-v1`. T02, T04, T06, T07 and T08 vary SYN-01 one condition at a time except for the combined failures in T06.
 
 | ID | Change to test | Misses | False alarms | Expected result |
 | --- | --- | --- | --- | --- |
-| T01 | Passing control | 1 → 0 | 0 → 0 | Approve |
+| T01 | SYN-01 passing control | 1 → 0 | 1 → 1 | Approve |
 | T02 | Vendor reports v1 | — | — | Block · mismatched version |
 | T03 | SYN-100 regression | 1 → 4 | 0 → 0 | Block · two over limit |
 | T04 | No baseline | — | — | Review · restore baseline |
-| T05 | Unchanged at maximum | 2 → 2 | 0 → 0 | Approve |
+| T05 | SYN-05 at maximum | 2 → 2 | 1 → 1 | Approve |
 | T06 | Missing version and baseline | — | — | Block · version check takes priority |
 | T07 | Same row count, one different ID | — | — | Review · reconcile IDs |
 | T08a | One missing label | — | — | Review · obtain label |
 | T08b | Limit missing | — | — | Review · obtain bank rule |
 | T09 | Switch from T03 to T02 | — | — | Block · clear older results and export |
-| T10 | More misses at maximum | 1 → 2 | 0 → 0 | Review · misses rose |
+| T10 | SYN-10 at maximum | 1 → 2 | 1 → 1 | Review · misses rose |
 | T11 | Flag every M01 case | 2 → 0 | 1 → 3 | Review · false alarms rose |
 
 ### What changes the decision?
@@ -51,13 +51,14 @@ Each row uses synthetic inputs. **Current → update** compares the two models o
 
 ## What we checked
 
-Run the [reference checks](Paul/check_cases.py) from the repository root with Python. No extra packages are needed.
+Run [Mustafa’s CSV checks](Mustafa/check_cases.py) and [Paul’s independent checks](Paul/check_cases.py) from the repository root with Python. No extra packages are needed.
 
 ```powershell
-python notes/Development/Week-02/Paul/check_cases.py
+python -B notes/Development/Week-02/Mustafa/check_cases.py
+python -B notes/Development/Week-02/Paul/check_cases.py
 ```
 
-The script supplies fixed inputs to the Week 1 reference function and checks the decision and count availability. It also checks false-alarm arithmetic. T09 needs a browser. [Paul’s checks](Paul/Test-Cases.md) describe the later inspection of responses, reports and logs. No browser security property follows from passing these calculations.
+Both scripts use the Week 1 reference function. Mustafa checks the CSV, including the two decisions in T09. Paul independently constructs input cases. T01, T05 and T10 use zero false alarms in Paul’s inputs and one per model in the CSV. Neither set has an increase, so the recommendations agree. Use the CSV counts above in the wireframes. T09 still needs a browser to verify that old information disappears. [Paul’s checks](Paul/Test-Cases.md) describe the later inspection of responses, reports and logs. No browser security property follows from passing these calculations.
 
 ## What goes into the Week 3 wireframes?
 
@@ -71,12 +72,12 @@ The script supplies fixed inputs to the Week 1 reference function and checks the
 ## Joint finish check
 
 - [x] Paul documented the information allowed at each step and proposed negative tests.
-- [ ] Mustafa adds an independently calculated batch and expected outcomes in [his folder](Mustafa/README.md).
+- [x] Mustafa supplied five fixed batches and a [hand calculation for T10](Mustafa/README.md).
 - [ ] Both compare predictions with the table above, record disagreements and resolve them against the approved rules.
 - [ ] Each partner explains T02 versus T03 and T05 versus T10 without consulting the answer column. Record the review in the [handoff](../../Handoff.md) before [Week 3](../Week-03/README.md).
 
 | Comparison | Paul’s submission | Mustafa’s submission | Joint decision |
 | --- | --- | --- | --- |
-| What can the reviewer see? | [Visibility rules](Paul/Test-Cases.md) | Pending | Pending |
-| Which result should each batch produce? | [Reference cases](Paul/check_cases.py) | Pending | Pending |
-| Which additional safeguards belong in the demo? | [Priorities](Sources.md) | Pending | Pending |
+| What can the reviewer see? | [Visibility rules](Paul/Test-Cases.md) | [Stop conditions](Mustafa/README.md) | Both withhold incomplete counts |
+| Which result should each batch produce? | [Reference cases](Paul/check_cases.py) | [Five batches](Mustafa/cases.csv) | Same recommendations. Confirm CSV values together. |
+| Which additional safeguards belong in the demo? | [Priorities](Sources.md) | Duplicate IDs rejected by CSV checker | S05 policy pending |
