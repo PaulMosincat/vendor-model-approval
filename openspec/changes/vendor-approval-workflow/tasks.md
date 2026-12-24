@@ -3,7 +3,7 @@
 ## 1. Week 1 · Agree on the rules
 
 - [ ] 1.1 Paul links this proposal in one shared issue and walks through all four outcomes.
-- [ ] 1.2 Mustafa supplies synthetic labels, a worked missed-fraud example, the limit and who sets it.
+- [x] 1.2 Mustafa supplies synthetic labels, a worked missed-fraud example, the limit and who sets it.
 - [ ] 1.3 Both decide how to handle a worse result still within the limit and record the answer in the spec.
 - [ ] 1.4 Both review the decision table against the examples and record agreement in the issue before coding.
 

@@ -2,6 +2,15 @@
 
 ## Latest update
 
+### Week 1 · Mustafa
+
+- **Goal** — Define what counts as missed fraud and who sets the limit.
+- **Changed** — Added the proposed rules and three synthetic transactions to the [Week 1 proposal](../openspec/changes/vendor-approval-workflow/proposal.md#week-1-fraud-rules-proposed-by-mustafa).
+- **Verified** — Counted by hand. Only B is missed. The baseline misses zero and the update misses one, so a zero limit blocks it. C is a false alarm. `python -m pytest -q` could not start because Windows could not access python.exe.
+- **Next** — Paul and Mustafa should confirm the example limit and decide whether a worse result within the limit needs a separate rule. Record agreement in the shared issue.
+
+### Previous update
+
 - **Goal:** Prepare the shared agent workflow before building the wireframe.
 - **Changed:** OpenSpec is configured for Codex and Claude Code. The initial prototype was removed.
 - **Verified:** Codex and Claude Code project skills are present.
