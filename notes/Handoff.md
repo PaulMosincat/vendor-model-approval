@@ -2,10 +2,14 @@
 
 ## Latest update
 
-- **Goal:** Prepare the shared agent workflow before building the wireframe.
-- **Changed:** OpenSpec is configured for Codex and Claude Code. The initial prototype was removed.
-- **Verified:** Codex and Claude Code project skills are present.
-- **Next:** Propose the wireframe and have a partner review whether the verification and approval outcomes are clear.
+[Home](Home.md) · [Branch guide](Branches.md) · [Week 1 checklist](Development/Week%201.md)
+
+- **Goal** — Agree on the fraud rules before sketching the screens.
+- **Branch** — `proposal/approval-workflow` · Paul drafts, Mustafa reviews. [Compare with main](https://github.com/PaulMosincat/vendor-model-approval/compare/main...proposal/approval-workflow).
+- **Changed** — PR #1 merged the first draft. The follow-up adds a decision tree, four views, nine proposed test cases and this notebook guide.
+- **Checked** — Local Markdown link targets checked. `python -m pytest -q` stopped during collection with five errors under `tools/whisper/tests`. Wireframe tests remain pending.
+- **Mustafa next** — Confirm the counting rule and limit owner. Review whether a worse model at the limit should pass.
+- **Paul next** — Record the joint decision and link the follow-up pull request here. After merge, both pull main.
 
 ## Update format
 
