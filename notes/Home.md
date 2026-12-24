@@ -1,6 +1,6 @@
 # Vendor Model Approval · Team notebook
 
-[Branch guide](Branches.md) · [Week 1 review](Development/Week%201.md) · [Start here](Start%20Here.md) · [Handoff](Handoff.md) · [Tools](Tools.md) · [Four-month roadmap](https://github.com/PaulMosincat/vendor-model-approval#four-month-roadmap)
+[Month 1 planning board](Board.md) · [Branch guide](Branches.md) · [Week 1 review](Development/Week%201.md) · [Start here](Start%20Here.md) · [Handoff](Handoff.md) · [Tools](Tools.md) · [Four-month roadmap](https://github.com/PaulMosincat/vendor-model-approval#four-month-roadmap)
 
 [Download Obsidian](https://obsidian.md/download), choose **Open folder as vault** and select the repository's `notes` folder. Each partner opens their own clone. No extra plugins required.
 

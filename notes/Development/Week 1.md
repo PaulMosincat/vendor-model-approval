@@ -16,6 +16,7 @@ The links preserve the reviewed draft. Keep agreed requirements in OpenSpec. Use
 ## Review together
 
 - [ ] Paul walks through T02 and T03. Explain why the first needs a corrected run and the second needs a better model.
+- [x] Mustafa supplied the three-case example in [PR #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2).
 - [ ] Mustafa confirms the synthetic fraud label, counting rule, example limit and who sets it.
 - [ ] Both resolve the within-limit regression question using the [decision template](../Decisions/Decision%20template.md). Link the resulting note and shared issue here.
 - [ ] Paul updates affected OpenSpec examples and requests review. Record the new PR and merge outcome in the handoff.

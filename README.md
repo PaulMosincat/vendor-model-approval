@@ -2,7 +2,9 @@
 
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
-**New to the project?** [Start here](notes/Start%20Here.md) for Windows setup, team roles, and Mustafa's first pull request. [Open the shared Obsidian vault guide and templates](notes/Home.md).
+**[Month 1 planning board](notes/Board.md)** · [Approval proposal](openspec/changes/vendor-approval-workflow/proposal.md) · [Branch guide](notes/Branches.md) · [Partner handoff](notes/Handoff.md)
+
+**New to the project?** [Start here](notes/Start%20Here.md) for Windows setup, team roles, and the shared review process. [Open the shared Obsidian vault guide and templates](notes/Home.md).
 
 ## The problem
 

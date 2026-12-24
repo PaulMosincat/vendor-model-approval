@@ -10,8 +10,11 @@
 | --- | --- | --- | --- |
 | Shared baseline | Both | [main](https://github.com/PaulMosincat/vendor-model-approval/tree/main) | [PR #1](https://github.com/PaulMosincat/vendor-model-approval/pull/1) merged the original proposal |
 | Expanded proposal | Paul | [proposal/approval-workflow](https://github.com/PaulMosincat/vendor-model-approval/tree/proposal/approval-workflow) | [Revision 4491edb](https://github.com/PaulMosincat/vendor-model-approval/commit/4491edb) added the tree and test matrix after PR #1 |
-| Fraud rules | Mustafa | Suggested branch `docs/fraud-acceptance-rules` | No remote branch with this name at last check. See [setup](Start%20Here.md) |
-| Wireframes | Paul, reviewed by Mustafa | Suggested branch `design/wireframe` | Planned after the rules and example batches are agreed |
+| Fraud rules | Mustafa | [PR #2](https://github.com/PaulMosincat/vendor-model-approval/pull/2) · `codex/week-1-fraud-definitions` | Proposed rules and three-case example |
+| Combined review | Both | `integration/month-1-planning` | Includes both drafts and resolves the overlapping proposal and handoff edits |
+| Wireframes | Paul | Suggested branch `design/wireframe` | Planned after rules and example batches |
+
+**Review order** — Compare the [combined branch against main](https://github.com/PaulMosincat/vendor-model-approval/compare/main...integration/month-1-planning). Review both contributions together. After a combined merge, check PR #2 and confirm its changes landed before closing any remaining duplicate review. Keep future tasks on short branches and add separate notes under Development for simultaneous edits.
 
 This table is a historical snapshot. Check [live branches](https://github.com/PaulMosincat/vendor-model-approval/branches/all), [pull requests](https://github.com/PaulMosincat/vendor-model-approval/pulls) and the [proposal comparison](https://github.com/PaulMosincat/vendor-model-approval/compare/main...proposal/approval-workflow) for current status. A merged pull request covers only the commits included when it merged.
 
@@ -30,7 +33,7 @@ The line with the star is your current branch. Fetch updates your view of GitHub
 ### Continue the existing proposal
 
 ```powershell
-git switch proposal/approval-workflow
+git switch integration/month-1-planning
 git pull --ff-only
 ```
 
