@@ -4,7 +4,11 @@
 
 ## Week 1 · Joint review
 
-Both drafts and the [decision table](Development/Week-01/README.md) are linked in [joint review #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Paul and Mustafa still need to confirm the example limits and decide how to handle increases in misses or false alarms. Record the answers before changing expected test outcomes.
+**Week 1 complete.** Paul confirmed both partners agreed on the demo rules. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) Block above the missed-fraud limit. Otherwise require manual Review if either misses or false alarms increase relative to the baseline. Approve only when neither increases.
+
+**Checked** — Run `python notes/Development/Week-01/Paul/check_proposal.py` for four reference groups. T09 requires a browser and remains pending.
+
+**Week 2** — Paul defines safe fields. Mustafa prepares fixed batches for T01–T11.
 
 ## Shared workspace
 

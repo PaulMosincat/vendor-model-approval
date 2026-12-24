@@ -2,14 +2,14 @@
 
 [Home](Home.md) · [Branch guide](Branches.md) · [Handoff](Handoff.md) · [Live issues](https://github.com/PaulMosincat/vendor-model-approval/issues) · [Pull requests](https://github.com/PaulMosincat/vendor-model-approval/pulls)
 
-**Next decision** — A model goes from one miss to two, within a limit of two. Should it pass or require review? Paul and Mustafa should record one answer in the [decision template](Decisions/Decision%20template.md) and update the OpenSpec examples together.
+**Week 1 complete.** Paul confirmed both partners agreed on the demo rules. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) Next, prepare [Week 2 fixtures](Development/Week-02/README.md).
 
 ## Before Month 2
 
 | Week | Paul | Mustafa | Evidence still needed |
 | --- | --- | --- | --- |
-| 1 · Rules drafted | Review the three-case example | Check the decision tree | [joint review #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) · confirm limits and both policy choices |
-| 2 · Fixtures pending | Mark fields hidden on failure | Prepare fixed batches, labels and predictions | Hand calculations for [T01–T09](Development/Week%201.md), including both T08 variants |
+| 1 · Complete | Decision flow | Fraud definitions | [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) · both Review triggers approved |
+| 2 · Fixtures pending | Mark fields hidden on failure | Prepare fixed batches, labels and predictions | Hand calculations for [T01–T11](Development/Week%201.md), including both T08 variants |
 | 3 · Wireframes pending | Sketch W1–W4 with keyboard order | Walk through each scenario | Linked sketches and recorded observations |
 | 4 · Interface pending | Define safe response fields for each outcome | Confirm counts, evidence and export fields | One agreed field list and example responses for each outcome |
 
@@ -17,7 +17,7 @@
 
 Check a box only when its evidence is linked here or in the shared issue. Update this board when a milestone changes. Use the issue for day-to-day discussion.
 
-- [ ] Both reviewers agree on the rules and how to handle incomplete evidence.
+- [x] Both reviewers agree on the rules and how to handle incomplete evidence.
 - [ ] Each scenario has reproducible inputs and an expected decision.
 - [ ] Sketches show both types of Block, Approve and Review. No scores survive a mismatch.
 - [ ] Both partners can build against the same response examples without guessing field names.

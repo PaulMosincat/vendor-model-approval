@@ -4,7 +4,7 @@
 
 **Finding.** The requested version can pass the version check and still miss too many fraud cases. The opposite risk matters too. A model that flags every transaction catches all fraud but also flags every legitimate purchase. A reviewer needs to see what passed, what failed and why.
 
-**Week 1 status.** Both partners have documented their assigned rules. The shared decision table is in [issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Two policy choices still need joint approval. The examples use synthetic transactions and hand-written predictions.
+**Week 1 complete.** Paul confirmed both partners agreed on the demo rules. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) All examples use synthetic predictions.
 
 ## The problem
 
@@ -20,7 +20,7 @@ The report would identify the batch, expected and reported versions, verificatio
 
 ### Paul · Separate verification from approval
 
-[Decision tree](Paul/Proposal.md#decision-tree) · [Nine scenario designs](Paul/Proposal.md#wireframe-tests)
+[Decision tree](Paul/Proposal.md#decision-tree) · [Eleven scenario designs](Paul/Proposal.md#wireframe-tests)
 
 The first check compares version names. It must be labeled **Simulated verification**. Matching names cannot prove which model executed. Apply these rules in order and stop at the first matching row.
 
@@ -29,7 +29,8 @@ The first check compares version names. It must be labeled **Simulated verificat
 | Either version is absent or the names differ | **Block** | Withhold scores. Request the correct version. |
 | Versions match but evidence is incomplete | **Review** | Obtain missing labels, predictions, baseline or limit. Reconcile case IDs. |
 | Complete evidence and the update exceeds the limit | **Block** | Explain the excess misses and request an improved update. |
-| Complete evidence and the update meets the limit | **Approve under the draft rule** | Record the comparison and flag outstanding risks. |
+| Within limit but misses or false alarms increase | **Review** | Identify which count rose and request a manual decision. |
+| Within limit and neither count increases | **Approve** | Record both comparisons. |
 
 For example, T02 and T03 both block. T02 returns the wrong version, so the reviewer learns nothing about performance. T03 returns the expected version and fails a measurable requirement.
 
@@ -43,7 +44,7 @@ The bank assigns each synthetic case a known label before testing. **1 means fra
 - A **false alarm** occurs when a model flags a legitimate transaction. Track it separately.
 - An **absent prediction** makes the evidence incomplete. Never treat it as a cleared transaction.
 
-Count separately for the current and proposed models on identical case IDs. Under the draft rule, equality passes. The current model provides context, while the bank’s limit determines the recommendation.
+Count separately for the current and proposed models on identical case IDs. Block above the missed-fraud limit. Otherwise require manual Review if either misses or false alarms increase relative to the baseline. Approve only when neither increases.
 
 ## What the examples show
 
@@ -73,11 +74,15 @@ The [reference checks](Paul/check_proposal.py) read M01 directly and use constru
 - **Verification research.** [Verifiable CryptoNets](https://arxiv.org/abs/2612.12546) studies proofs for encrypted inference. The planned demo provides neither encrypted inference nor proof verification.
 - **Business hypothesis.** [MLflow Model Registry](https://www.mlflow.org/docs/latest/model-registry/) already tracks versions and lineage. Our [pilot plan](Paul/Evidence.md#pilot-plan) tests whether one decision report helps reviewers choose the correct next action more quickly than separate records. Customer demand remains untested.
 
-## Decisions needed before Week 2
+## Agreed safeguards
 
-1. **Worse but within the limit.** The current model misses one case and the update misses two against a limit of two. The draft approves. Should an increase alone trigger Review?
-2. **False alarms.** Flagging all six M01 transactions yields zero misses and three false alarms. The draft approves. Should more false alarms than the baseline trigger Review?
+| Case | Comparison | Decision |
+| --- | --- | --- |
+| T05 | Misses stay at 2 against a limit of 2. False alarms are unchanged. | Approve |
+| T10 | Misses rise from 1 to 2 against a limit of 2. | Manual Review |
+| T11 | Flagging all M01 cases reduces misses to zero but raises false alarms from 1 to 3. | Manual Review |
+| Priority check | Misses exceed the maximum and false alarms also rise. | Block |
 
-Record both partners’ answers and confirm the example limits in [issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Then update the shared requirements and expected outcomes before preparing the fixed batches.
+Week 2 will turn the agreed examples into fixed test batches. [Handoff](../../Handoff.md)
 
 [Paul’s work](Paul/README.md) · [Mustafa’s work](Mustafa/README.md) · [Handoff](../../Handoff.md) · [Week 2](../Week-02/README.md) · [All weeks](../README.md)

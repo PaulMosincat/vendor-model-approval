@@ -17,4 +17,4 @@ Assume the version matches and the bank allows zero misses for this example.
 | B | 1 | 1 | 0 |
 | C | 0 | 0 | 1 |
 
-The current model misses zero. The update misses B and raises a false alarm on C, so it misses one fraud case. One exceeds zero, so the decision is **Block**. If the update also flagged B, it would meet the zero limit and receive **Approve**. Zero is an example for joint review.
+The current model misses zero. The update misses B and raises a false alarm on C, so it misses one fraud case. One exceeds zero, so the decision is **Block**. If the update also flagged B, it would meet the zero limit but raise one false alarm against zero for the baseline. The decision would be **Review**.

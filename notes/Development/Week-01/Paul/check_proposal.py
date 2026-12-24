@@ -16,7 +16,13 @@ def decide(expected, reported, labels, baseline, update, limit):
         return "Review", None
     counts = tuple(sum(labels[k] == 1 and model[k] == 0 for k in labels)
                    for model in (baseline, update))
-    return ("Block" if counts[1] > limit else "Approve"), counts
+    if counts[1] > limit:
+        return "Block", counts
+    alarms = tuple(sum(labels[k] == 0 and model[k] == 1 for k in labels)
+                   for model in (baseline, update))
+    if counts[1] > counts[0] or alarms[1] > alarms[0]:
+        return "Review", counts
+    return "Approve", counts
 
 
 class ProposalChecks(unittest.TestCase):
@@ -34,12 +40,12 @@ class ProposalChecks(unittest.TestCase):
                   for m in models + [dict.fromkeys(labels, 1)]]
         self.assertEqual(alarms, [{"B2"}, {"A2"}, {"A2","B2","C2"}])
         self.assertEqual(decide("v2", "v2", labels, models[0], dict.fromkeys(labels, 1), 1),
-                         ("Approve", (2, 0)))
+                         ("Review", (2, 0)))
 
     def test_complete_batches(self):
         for name, old, new, outcome in [
             ("T01",1,0,"Approve"), ("T03",1,4,"Block"),
-            ("T05",2,2,"Approve"), ("draft boundary",1,2,"Approve")]:
+            ("T05",2,2,"Approve"), ("T10",1,2,"Review")]:
             with self.subTest(case=name):
                 labels = {i: int(i < 20) for i in range(100)}
                 a, b = [{i: int(n <= i < 20) for i in labels} for n in (old,new)]
@@ -47,6 +53,18 @@ class ProposalChecks(unittest.TestCase):
                 if name == "T03":
                     self.assertEqual([sum(m.values()) / sum(labels.values()) for m in (a,b)],
                                      [0.95,0.80])
+
+    def test_t11_false_alarms_and_block_priority(self):
+        labels = {"fraud": 1, "legit": 0}
+        baseline = labels.copy()
+        flagged = {"fraud": 1, "legit": 1}
+        self.assertEqual(decide("v2", "v2", labels, baseline, flagged, 0),
+                         ("Review", (0, 0)))
+        worse = {"fraud": 0, "legit": 1}
+        self.assertEqual(decide("v2", "v2", labels, baseline, worse, 0),
+                         ("Block", (0, 1)))
+        self.assertEqual(decide("v2", "v2", labels, baseline, worse, 2),
+                         ("Review", (0, 1)))
 
     def test_stop_conditions(self):
         data = {"x": 1}

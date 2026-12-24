@@ -18,8 +18,22 @@ The app SHALL use synthetic cases only and label its exact version comparison **
 
 After a match the app SHALL compare both models on identical labeled cases and apply the bank's maximum missed count to the candidate only when evidence is complete.
 
+With complete evidence the system SHALL block an update exceeding the bank limit first. Otherwise it SHALL require manual Review if the candidate has more misses or more false alarms than the baseline on the same batch. It SHALL identify the increased counts. It SHALL approve only if neither count increases.
+
+#### Scenario: T10 increased misses within the limit
+- **WHEN** baseline misses one and update misses two with a limit of two and unchanged false alarms
+- **THEN** recommend Review because misses increased
+
+#### Scenario: T11 increased false alarms
+- **WHEN** misses decrease from two to zero within a limit of one but false alarms increase from one to three
+- **THEN** recommend Review because false alarms increased
+
+#### Scenario: Block takes precedence
+- **WHEN** misses exceed the limit and false alarms also increase
+- **THEN** recommend Block because the missed-fraud limit was exceeded
+
 #### Scenario: Passing control
-- **WHEN** verification passes and the complete candidate result equals the permitted maximum
+- **WHEN** verification passes and the complete candidate result equals the permitted maximum and neither count increased
 - **THEN** show Approve with the baseline count, candidate count and limit
 
 #### Scenario: Regression

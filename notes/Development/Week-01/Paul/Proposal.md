@@ -8,13 +8,13 @@
 
 | Example | What changed | Proposed recommendation | What the reviewer should do |
 | --- | --- | --- | --- |
-| M01 · six transactions | Misses fall from 2 to 1. Limit 1. | Approve under the example rule | Record that false alarms changed customers. |
+| M01 · six transactions | Misses fall from 2 to 1. Limit 1. | Approve with unchanged false-alarm counts | Record that false alarms changed customers. |
 | T03 · 100 transactions | Misses rise from 1 to 4. Limit 2. | Block despite matching versions | Ask the vendor to address the two excess misses. |
 | T02 · wrong version | The response identifies a different update. | Block before counting | Request a corrected run. Never treat a skipped count as zero. |
 
-**What we are asking for** — Invite a fraud operations lead and an independent model reviewer to walk through these cases using synthetic data. Ask whether they can explain the outcome and next action from the report alone. This is a proposal for a pilot exercise. The example rules are pending joint review.
+**What we are asking for** — Invite a fraud operations lead and an independent model reviewer to walk through these cases using synthetic data. Ask whether they can explain the outcome and next action from the report alone. This is a proposal for a pilot exercise. **Week 1 complete.** Paul confirmed both partners agreed on the demo rules. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5)
 
-**Evidence status** — The numbers are hand-authored examples. [Reproduce the checks](Evidence.md) to verify the arithmetic and the draft decision rules. The app, deployment safety, customer demand and financial benefit remain untested.
+**Evidence status** — The numbers are hand-authored examples. [Reproduce the checks](Evidence.md) to verify the arithmetic and the approved demo rules. The app, deployment safety, customer demand and financial benefit remain untested.
 
 ## Why
 
@@ -109,7 +109,10 @@ flowchart TD
     D -->|No| E[Review - identify missing evidence]
     D -->|Yes| F{Candidate misses above limit?}
     F -->|Yes| G[Block - explain excess misses]
-    F -->|No| H[Approve under proposed rule]
+    F -->|No| K{More misses or false alarms than baseline?}
+    K -->|Yes| L[Manual Review - identify the increase]
+    L --> I
+    K -->|No| H[Approve]
     C --> I[Record decision and reason]
     E --> I
     G --> I
@@ -119,7 +122,7 @@ flowchart TD
 
 **Order matters.** A version mismatch takes priority even if the baseline is missing. After a match, require a baseline, candidate predictions, labels for the same case IDs and a configured limit. Missing evidence cannot count as zero misses.
 
-**Policy question for Week 1.** The tree uses an inclusive maximum. If the current model misses one case and the update misses two against a limit of two, should the reviewer approve or investigate the regression? The current draft approves under the limit alone. Paul and Mustafa must settle this before locking the tests.
+**Agreed policy** · Block above the missed-fraud limit. Otherwise require manual Review if either misses or false alarms increase relative to the baseline. Approve only when neither increases. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5)
 
 <a id="wireframe-tests"></a>
 ### 10. Demonstration scenarios and wireframe tests
@@ -140,7 +143,7 @@ flowchart TD
 >
 > Ask the vendor to improve the model and rerun the comparison.
 
-**Wireframe test matrix** — Start each scenario at W1. Unless overridden, use matching versions, complete evidence and a limit of two. Counts below are current → proposed. Each row is a separate test setup. Give both models the same input cases. Keep each model’s own predictions fixed when repeating a run. The two models may disagree.
+**Wireframe test matrix** — Start each scenario at W1. Unless overridden, use unchanged false-alarm counts, matching versions, complete evidence and a limit of two. Counts below are current → proposed. Each row is a separate test setup. Give both models the same input cases. Keep each model’s own predictions fixed when repeating a run. The two models may disagree.
 
 | ID | Setup | W2 | W3 and W4 expected result |
 | --- | --- | --- | --- |
@@ -153,6 +156,8 @@ flowchart TD
 | T07 | Equal batch sizes, one case ID differs | Pass | **Review** · request matching cases |
 | T08 | Label or limit absent, test each separately | Pass | **Review** · name the missing input |
 | T09 | Run T03, then switch to T02 | Pass then fail | **Block** · prior counts disappear from screen and new export |
+| T10 | Misses 1 → 2 at limit 2 | Pass | **Review** · more misses |
+| T11 | M01 flag-all variant, misses 2 → 0 at limit 1, false alarms 1 → 3 | Pass | **Review** · more false alarms |
 
 Give T01, T03 and T05 distinct batch IDs and document the inputs for each run. For each run, copy the [test template](../../../Testing/Test%20run%20template.md) and record the ID, wireframe link, expected result, observed result and owner. Leave unrun checks marked pending.
 
@@ -176,21 +181,21 @@ Target [WCAG 2.2 AA](../../../../README.md#accessibility-acceptance-checks). Ann
 
 | Milestone | Evidence required |
 | --- | --- |
-| Wireframe review | A teammate can follow T01–T09, identify the decision and explain the next action without coaching. Mark each missing screen state. |
+| Wireframe review | A teammate can follow T01–T11, identify the decision and explain the next action without coaching. Mark each missing screen state. |
 | Functional demo | Automated checks reproduce each agreed outcome, including equality at the limit. A mismatch returns no scores and invokes no approval evaluation. |
 | Report review | Screen and export agree for every run. A skipped comparison reads “Not evaluated” and never displays a fabricated zero. |
 | Accessibility review | Record keyboard, screen reader, contrast and reflow results with a reproduction step and owner for each failure. |
 
-#### Two limits of the draft rule
+#### Approved safeguards
 
 | Challenge | Expected observation | What it exposes |
 | --- | --- | --- |
-| Flag every M01 transaction | Zero misses and three false alarms. The current rule would approve. | A false-alarm safeguard needs a separate policy decision before a real pilot. |
-| Change from one miss to two with a limit of two | The draft approves. The proposed alternative sends it for review. | The bank must decide whether deterioration within the limit matters. |
+| Flag every M01 transaction | Zero misses but three false alarms instead of one | Review because false alarms rose |
+| Change from one miss to two with a limit of two | Review | Misses increased despite meeting the limit |
 
 ### 14. Technical limitations
 
-The demo recommends a decision. It cannot deploy a model, authenticate a vendor or prove execution. A missed-fraud rule alone does not measure false alarms or establish production readiness. A classifier that flags every transaction would miss no fraud while disrupting legitimate customers. Include that limitation in the review record.
+The demo recommends a decision. It cannot deploy a model or prove execution. Equal false-alarm totals can still affect different customers, as M01 shows.
 
 ## Capabilities
 
@@ -210,14 +215,14 @@ None.
 | --- | --- | --- |
 | Paul | Decision tree, W1–W4 content and the fields withheld after failure | Sketch the three presentation cases and incomplete-evidence state |
 | Mustafa | Proposed fraud label, counting example, limit owner and proposed limit | Prepare reproducible synthetic batches and expected predictions |
-| Both | Resolve the within-limit regression question and check the examples by hand | Agree on expected results before turning the matrix into automated tests |
+| Both | Agreed on both Review triggers in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) | Prepare fixed test batches |
 
 <a id="week-one"></a>
 ### 16. Week 1 deliverables
 
-- [ ] Link this proposal and Mustafa's definitions in one shared GitHub issue.
-- [ ] Confirm the rule owner, exact boundary and handling of a worse result within the limit.
-- [ ] Walk through T01–T04 together. Explain why T02 and T03 both block but require different follow-up.
-- [ ] Record agreement and any remaining changes in the issue. Carry the agreed examples into Week 2 test data and Week 3 wireframes.
+- [x] Linked the combined proposal and fraud rules in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5).
+- [x] Confirmed the bank sets the limit and both increases require Review within it.
+- [x] Documented the four decision paths and checked their reference outcomes.
+- [x] Recorded joint approval in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Week 2 will use these rules.
 
 [Roadmap](../../../../README.md#four-month-roadmap) · [Design](../../../../openspec/changes/vendor-approval-workflow/design.md) · [Task list](../../../../openspec/changes/vendor-approval-workflow/tasks.md)

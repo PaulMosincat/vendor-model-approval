@@ -1,6 +1,6 @@
 # Week 1 · Should the bank approve this fraud model update?
 
-**Draft for Paul and Mustafa** · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
+**Week 1 rules approved** · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
 
 ## Why
 
@@ -83,7 +83,10 @@ flowchart TD
     D -->|No| E[Review - identify missing evidence]
     D -->|Yes| F{Candidate misses above limit?}
     F -->|Yes| G[Block - explain excess misses]
-    F -->|No| H[Approve under proposed rule]
+    F -->|No| K{More misses or false alarms than baseline?}
+    K -->|Yes| L[Manual Review - identify the increase]
+    L --> I
+    K -->|No| H[Approve]
     C --> I[Record decision and reason]
     E --> I
     G --> I
@@ -93,7 +96,7 @@ flowchart TD
 
 **Order matters.** A version mismatch takes priority even if the baseline is missing. After a match, require a baseline, candidate predictions, labels for the same case IDs and a configured limit. Missing evidence cannot count as zero misses.
 
-**Policy question for Week 1.** The tree uses an inclusive maximum. If the current model misses one case and the update misses two against a limit of two, should the reviewer approve or investigate the regression? The current draft approves under the limit alone. Paul and Mustafa must settle this before locking the tests.
+**Agreed policy** · Block above the missed-fraud limit. Otherwise require manual Review if either misses or false alarms increase relative to the baseline. Approve only when neither increases. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5)
 
 <a id="wireframe-tests"></a>
 ### 10. Demonstration scenarios and wireframe tests
@@ -114,7 +117,7 @@ flowchart TD
 >
 > Ask the vendor to improve the model and rerun the comparison.
 
-**Wireframe test matrix** — Start each scenario at W1. Unless overridden, use matching versions, complete evidence and a limit of two. Counts below are current → proposed. Each row is a separate test setup. Keep the same inputs and predictions for both models within each comparison.
+**Wireframe test matrix** — Start each scenario at W1. Unless overridden, use unchanged false-alarm counts, matching versions, complete evidence and a limit of two. Counts below are current → proposed. Each row is a separate test setup. Keep the same inputs and predictions for both models within each comparison.
 
 | ID | Setup | W2 | W3 and W4 expected result |
 | --- | --- | --- | --- |
@@ -127,6 +130,8 @@ flowchart TD
 | T07 | Equal batch sizes, one case ID differs | Pass | **Review** · request matching cases |
 | T08 | Label or limit absent, test each separately | Pass | **Review** · name the missing input |
 | T09 | Run T03, then switch to T02 | Pass then fail | **Block** · prior counts disappear from screen and new export |
+| T10 | Misses 1 → 2 at limit 2 | Pass | **Review** · more misses |
+| T11 | M01 flag-all variant, misses 2 → 0 at limit 1, false alarms 1 → 3 | Pass | **Review** · more false alarms |
 
 For T01 and T05 use separate named test batches from T03 so identical model inputs never require different predictions. For each run, copy the [test template](../../../notes/Testing/Test%20run%20template.md) and record the ID, wireframe link, expected result, observed result and owner. Leave unrun checks marked pending.
 
@@ -162,14 +167,14 @@ Target [WCAG 2.2 AA](../../../README.md#accessibility-acceptance-checks). Annota
 
 | Milestone | Evidence required |
 | --- | --- |
-| Wireframe review | A teammate can follow T01–T09, identify the decision and explain the next action without coaching. Mark each missing screen state. |
+| Wireframe review | A teammate can follow T01–T11, identify the decision and explain the next action without coaching. Mark each missing screen state. |
 | Functional demo | Automated checks reproduce each agreed outcome, including equality at the limit. A mismatch returns no scores and invokes no approval evaluation. |
 | Report review | Screen and export agree for every run. A skipped comparison reads “Not evaluated” and never displays a fabricated zero. |
 | Accessibility review | Record keyboard, screen reader, contrast and reflow results with a reproduction step and owner for each failure. |
 
 ### 14. Technical limitations
 
-The demo recommends a decision. It cannot deploy a model, authenticate a vendor or prove execution. A missed-fraud rule alone does not measure false alarms or establish production readiness. A classifier that flags every transaction would miss no fraud while disrupting legitimate customers. Flag that limitation during the presentation.
+The demo recommends a decision. It cannot deploy a model or prove execution. Equal false-alarm totals can still affect different customers, as M01 shows.
 
 ## Capabilities
 
@@ -189,14 +194,14 @@ None.
 | --- | --- | --- |
 | Paul | Decision tree, W1–W4 content and the fields withheld after failure | Sketch the three presentation cases and incomplete-evidence state |
 | Mustafa | Proposed fraud label, counting example, limit owner and proposed limit | Prepare reproducible synthetic batches and expected predictions |
-| Both | Resolve the within-limit regression question and check the examples by hand | Agree on expected results before turning the matrix into automated tests |
+| Both | Agreed on both Review triggers in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) | Prepare fixed test batches |
 
 <a id="week-one"></a>
 ### 16. Week 1 deliverables
 
-- [ ] Link this proposal and Mustafa's definitions in one shared GitHub issue.
-- [ ] Confirm the rule owner, exact boundary and handling of a worse result within the limit.
-- [ ] Walk through T01–T04 together. Explain why T02 and T03 both block but require different follow-up.
-- [ ] Record agreement and any remaining changes in the issue. Carry the agreed examples into Week 2 test data and Week 3 wireframes.
+- [x] Linked the combined proposal and fraud rules in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5).
+- [x] Confirmed the bank sets the limit and both increases require Review within it.
+- [x] Documented the four decision paths and checked their reference outcomes.
+- [x] Recorded joint approval in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Week 2 will use these rules.
 
 [Roadmap](../../../README.md#four-month-roadmap) · [Design](design.md) · [Task list](tasks.md)

@@ -22,7 +22,8 @@ Paul owns the interface and simulated version check. Mustafa owns scoring, appro
 | --- | --- | --- |
 | Wrong version | Skip evaluation | Block and hide scores |
 | Matches | Evidence incomplete | Review |
-| Matches | All rules pass | Approve |
+| Matches | Within limit, but misses or false alarms rise | Review |
+| Matches | Within limit, neither count rises | Approve |
 | Matches | Too many missed fraud cases | Block and explain why |
 
 ## Create a note

@@ -44,7 +44,7 @@ The first release is a local Python and Flask demo with HTML, CSS, synthetic fra
 | Verify the response | Compare the expected and reported versions. Withhold scores and skip evaluation on failure. | Verify that the proof binds the approved model, submitted encrypted batch, and returned ciphertext before decrypting. |
 | Decide and record | Compare results with the baseline on the same cases. Return **Approve**, **Block**, or **Review** with a reason. | Use the same decision rules after successful cryptographic verification. |
 
-Use **Review** when verification passes but the evidence is incomplete, such as a missing baseline. The report records the batch reference, expected and reported versions, verification type and outcome, threshold, result, and reason. Omit raw records and scores from the default export.
+Use **Review** for incomplete evidence after a version match. Block above the missed-fraud limit. Otherwise require manual Review if either misses or false alarms increase relative to the baseline. Approve only when neither increases. The report records the batch reference, expected and reported versions, verification type and outcome, threshold, result, and reason. Omit raw records and scores from the default export.
 
 ## Presentation
 

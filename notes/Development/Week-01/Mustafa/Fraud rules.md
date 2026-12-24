@@ -54,9 +54,9 @@ Start with the three rows labeled fraud. Cross out every case the model flagged.
 | Fraud missed | A1, C1 · **2** | C1 · **1** |
 | False alarms | B2 · **1** | A2 · **1** |
 
-> **Approve under the proposed rule** · The update missed one case, exactly the maximum allowed. It caught the unauthorized gift card purchase that the current model missed. Both models still missed the stolen-wallet fare.
+> **Approve under the agreed rule** · The update missed one case, exactly the maximum allowed. It caught the unauthorized gift card purchase that the current model missed. Both models still missed the stolen-wallet fare.
 
-**What the totals hide** · Each model raised one false alarm, but different people would have been affected. The update cleared the rent payment and flagged the birthday gift. The missed-fraud limit alone cannot show that change.
+**What the totals hide** · Each model raised one false alarm, but different people would have been affected. The update cleared the rent payment and flagged the birthday gift. The rule compares counts. More false alarms or more misses require manual Review when the update stays within the missed-fraud limit.
 
 ## When should the reviewer stop?
 
