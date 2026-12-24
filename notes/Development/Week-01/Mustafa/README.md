@@ -1,6 +1,6 @@
 # Mustafa · Week 01 · How the bank counts missed fraud
 
-[Shared finish check](../README.md) · [Paul’s proposal](../Paul/Proposal.md) · [All weeks](../../README.md)
+[Week 1 presentation](../README.md) · [Paul’s proposal](../Paul/Proposal.md) · [All weeks](../../README.md)
 
 ## [M01 · Six transactions, three pairs](Fraud%20rules.md)
 

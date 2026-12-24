@@ -1,6 +1,6 @@
 # Week 1 · Should the bank approve this fraud model update?
 
-**Draft for Paul and Mustafa** · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
+[Week 1 presentation](../README.md) · [Decision tree](#decision-tree) · [Wireframe test cases](#wireframe-tests) · [Week 1 checklist](#week-one)
 
 ## The decision we want to test
 
@@ -12,7 +12,7 @@
 | T03 · 100 transactions | Misses rise from 1 to 4. Limit 2. | Block despite matching versions | Ask the vendor to address the two excess misses. |
 | T02 · wrong version | The response identifies a different update. | Block before counting | Request a corrected run. Never treat a skipped count as zero. |
 
-**What we are asking for** — Invite a fraud operations lead and an independent model reviewer to walk through these cases using synthetic data. Ask whether they can explain the outcome and next action from the report alone. This is a proposal for a pilot exercise. No bank has endorsed these rules in this proposal.
+**What we are asking for** — Invite a fraud operations lead and an independent model reviewer to walk through these cases using synthetic data. Ask whether they can explain the outcome and next action from the report alone. This is a proposal for a pilot exercise. The example rules are pending joint review.
 
 **Evidence status** — The numbers are hand-authored examples. [Reproduce the checks](Evidence.md) to verify the arithmetic and the draft decision rules. The app, deployment safety, customer demand and financial benefit remain untested.
 
@@ -154,7 +154,7 @@ flowchart TD
 | T08 | Label or limit absent, test each separately | Pass | **Review** · name the missing input |
 | T09 | Run T03, then switch to T02 | Pass then fail | **Block** · prior counts disappear from screen and new export |
 
-For T01 and T05 use separate named test batches from T03 so identical model inputs never require different predictions. For each run, copy the [test template](../../../Testing/Test%20run%20template.md) and record the ID, wireframe link, expected result, observed result and owner. Leave unrun checks marked pending.
+Give T01, T03 and T05 distinct batch IDs and document the inputs for each run. For each run, copy the [test template](../../../Testing/Test%20run%20template.md) and record the ID, wireframe link, expected result, observed result and owner. Leave unrun checks marked pending.
 
 ### 11. Security and privacy requirements
 
