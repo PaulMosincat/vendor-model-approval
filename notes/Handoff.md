@@ -2,6 +2,10 @@
 
 **Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)
 
+## Week 1 · Joint review
+
+Both drafts and the [decision table](Development/Week-01/README.md) are linked in [joint review #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Paul and Mustafa still need to confirm the example limits and decide how to handle increases in misses or false alarms. Record the answers before changing expected test outcomes.
+
 ## Shared workspace
 
 Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/development) for current work. Open [weekly assignments](Development/README.md) and select your name. The combined review below records the earlier planning branch.

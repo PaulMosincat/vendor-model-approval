@@ -8,7 +8,7 @@
 
 | Week | Paul | Mustafa | Evidence still needed |
 | --- | --- | --- | --- |
-| 1 · Rules drafted | Review the three-case example | Check the decision tree | Shared issue with agreed limits and regression rule |
+| 1 · Rules drafted | Review the three-case example | Check the decision tree | [joint review #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) · confirm limits and both policy choices |
 | 2 · Fixtures pending | Mark fields hidden on failure | Prepare fixed batches, labels and predictions | Hand calculations for [T01–T09](Development/Week%201.md), including both T08 variants |
 | 3 · Wireframes pending | Sketch W1–W4 with keyboard order | Walk through each scenario | Linked sketches and recorded observations |
 | 4 · Interface pending | Define safe response fields for each outcome | Confirm counts, evidence and export fields | One agreed field list and example responses for each outcome |

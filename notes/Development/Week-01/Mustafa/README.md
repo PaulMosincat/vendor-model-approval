@@ -12,6 +12,12 @@ Two gift cards, two transfers and two transit fares. Each pair has the same pric
 
 M01 is a separate worked example. It leaves the shared T03 scenario and its two-miss limit unchanged.
 
+## What counts and who decides
+
+The bank’s risk team sets the limit before the run. A label of 1 with a Clear prediction counts as a miss. A label of 0 with a Flag prediction counts as a false alarm. A missing prediction requires Review after a version match.
+
+**Stress case.** Flagging all six M01 transactions gives zero misses but raises false alarms on A2, B2 and C2. The current model flags one legitimate transaction. A proposed safeguard would send an increase in false alarms to Review when the missed-fraud rule passes. M01 itself still passes because both models raise one false alarm. This safeguard remains open in [joint review #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5).
+
 ## Review with Paul
 
 - [x] Check all six predictions per model against the bank labels. The update misses C1. A2 is a false alarm.
