@@ -2,6 +2,8 @@
 
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
+**New to the project?** [Start here](notes/Start%20Here.md) for Windows setup, team roles, and Mustafa's first pull request.
+
 ## The problem
 
 A vendor says its new fraud model catches more fraud. Before approving the update, the bank needs to test it on its own cases and answer two questions.
