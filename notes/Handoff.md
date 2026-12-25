@@ -119,3 +119,9 @@ Paul’s preview uses fixed examples. Mustafa can test the walkthrough and suppl
 - `python -m pytest -q tests notes/Development/Week-04/Paul/check_contract.py notes/Development/Week-04/Mustafa/test_handoff.py` passed 14 tests and 63 subtests.
 - `node tests/review.cjs` passed with optional browser dependencies and Flask on port 5055.
 - `python -m pytest -q` still stops during collection on five unrelated Whisper test files.
+
+### Combined Week 5 check
+
+Merged the [two scorecards](Development/Week-05/Mustafa/README.md). Both scored all 124 synthetic transactions. The Flask preview still uses the fixed records. Next, jointly review the walkthrough before connecting the two workstreams.
+
+`python -m pytest -q tests notes/Development/Week-04/Paul/check_contract.py notes/Development/Week-04/Mustafa/test_handoff.py notes/Development/Week-05/Mustafa/test_classifiers.py` passed 20 tests and 77 subtests.

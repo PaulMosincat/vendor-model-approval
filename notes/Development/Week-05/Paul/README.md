@@ -31,4 +31,4 @@ Run `python -m pytest -q tests` with pytest installed. For optional Chrome check
 
 Keyboard selection, incomplete evidence, late responses and narrow layouts passed. Automated scans found no violations in three sampled states. Manual screen-reader testing is open. Week 6 still needs the live simulated gate and performance evaluation.
 
-**For Mustafa** · Check the walkthrough and supply the two versioned classifiers with a repeatability test.
+**For Mustafa** · Check the walkthrough against the two versioned classifiers before Week 6 integration.
