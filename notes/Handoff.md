@@ -76,3 +76,11 @@ Use [development](https://github.com/PaulMosincat/vendor-model-approval/tree/dev
 - **Next:** What should your partner do? Include any blocker.
 
 Use short plain sentences. Keep exact commands, model versions, and test outcomes when they matter.
+
+## Week 3 · Joint design review complete
+
+Paul confirmed both partners agree. [Comparison and Week 4 checks](Development/Week-03/README.md) · [OpenSpec proposal](../openspec/changes/vendor-approval-workflow/proposal.md)
+
+Keep the dashboard and guided evidence review together. Both designs cover approval, a wrong version, an above-limit update and missing baseline evidence. The combined UI is pending. Next, Paul defines the response fields and Mustafa maps them to test cases.
+
+`python -m pytest -q` stopped during collection with five errors under tools/whisper/tests. This was a document and prototype comparison. No application tests passed in that run.
