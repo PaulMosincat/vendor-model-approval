@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Merrowgate Desk</title>
+<style>
+:root{--navy:#0e1d3a;--teal:#0a6b6b;--aqua:#63cbc4;--red:#a3282f;--amber:#75490a;--muted:#525e75;--rule:#d8dde6;--wash:#f4f6f8;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--navy);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word;display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #d08700;outline-offset:3px}
+h1:focus:not(:focus-visible){outline:0}
+.rail{background:var(--navy);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:32px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px;font:600 15px var(--serif);letter-spacing:.17em;text-transform:uppercase}
+nav{display:grid;gap:4px}
+nav button{font:inherit;text-align:left;color:#c5d0e4;background:none;border:0;min-height:44px;padding:8px 12px;cursor:pointer}
+nav button:hover{color:#fff;background:#ffffff0d}
+nav button[aria-current]{color:#fff;background:#ffffff14;font-weight:600}
+.synth{margin:auto 8px 0;padding-top:14px;border-top:1px solid #ffffff33;font-size:13px}
+.synth strong{display:block;color:var(--aqua)}
+main{padding:30px clamp(16px,4vw,56px) 56px;width:100%;max-width:1040px}
+.problem{margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--rule);color:var(--muted);font:italic 16px/1.5 var(--serif)}
+h1{font:600 clamp(28px,4vw,40px)/1.12 var(--serif);letter-spacing:-.01em;margin:0}
+h2{font:600 21px/1.3 var(--serif);margin:0 0 14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+select,.btn{font:inherit;min-height:44px;border-radius:4px}
+select{max-width:100%;width:280px;padding:0 10px;border:1px solid var(--muted);background:#fff;color:var(--navy)}
+.btn{padding:8px 18px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+.btn.alt{background:#fff;color:var(--teal)}
+.btn:disabled{border-color:var(--rule);background:var(--wash);color:var(--muted);cursor:not-allowed}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin:20px 0;padding:14px 0;border-block:1px solid var(--rule)}
+dt{font-size:12px;color:var(--muted)}
+dd{margin:0;font:600 14px var(--mono)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+#status{font-size:13px;color:var(--muted);margin:10px 0 0}
+.verdict{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:22px;padding:24px 26px;background:var(--wash);border-top:5px solid var(--tone)}
+.verdict h2{font-size:clamp(34px,6vw,58px);line-height:1.05;color:var(--tone);margin:0}
+.verdict p{margin:8px 0 0;max-width:52ch}
+.verify{border-left:1px solid var(--rule);padding-left:24px}
+.verify span{display:block;font-size:13px;color:var(--muted)}
+.verify strong{display:block;font:600 26px var(--serif);color:var(--vt)}
+.verify small{display:block;max-width:26ch;color:var(--muted)}
+.next{display:grid;grid-template-columns:130px 1fr;gap:6px 20px;padding:18px 26px;border-bottom:2px solid var(--navy)}
+.next h3{margin:0;font-size:13px;color:var(--muted)}
+.next p{margin:0;font-weight:600;font-size:17px}
+.compare{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;margin-top:30px}
+.compare>div+div{border-left:1px solid var(--rule);padding-left:32px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:12px;align-items:center;margin:10px 0}
+.bar span{font-size:13px;line-height:1.3}
+.bar small{display:block;color:var(--muted);font-family:var(--mono);font-size:11px;overflow-wrap:anywhere}
+.bar b{font:600 34px var(--serif);text-align:right}
+.track{position:relative;height:34px;background:var(--wash)}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--navy)}
+.fill.new{background:var(--teal)}
+.over{position:absolute;inset:0 auto 0 0;background:var(--red);border-left:2px solid #fff}
+.mark{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:#d08700}
+.minor .track{height:16px}.minor b{font-size:22px}
+.scale{position:relative;height:20px;margin:0 52px 0 108px;font-size:12px;color:var(--amber);font-weight:600}
+.scale span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.delta{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.pending{margin-top:22px;padding:36px 26px;background:var(--wash);border-top:5px solid var(--rule)}
+.pending p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--rule)}
+thead th{font-size:12px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--navy)}
+tbody th{font-weight:600}
+.link{font:inherit;font-weight:600;color:var(--teal);background:none;border:0;padding:0;min-height:28px;text-align:left;text-decoration:underline;cursor:pointer}
+ol.rules{padding:0;list-style:none;counter-reset:r;margin:24px 0 36px;border-top:2px solid var(--navy)}
+ol.rules li{counter-increment:r;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,190px);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.rules li::before{content:counter(r);font:600 22px/1 var(--serif);color:var(--teal)}
+ol.rules b{text-align:right}
+@media(max-width:760px){
+body{display:block}
+.rail{position:static;height:auto;padding:16px 12px;gap:14px}
+nav{grid-template-columns:1fr 1fr}
+.synth{margin:0 8px;padding-top:8px}.synth strong{display:inline;margin-right:6px}
+.compare{grid-template-columns:minmax(0,1fr)}.compare>div+div{border:0;padding:0}
+.verdict{padding:18px 14px}.verify{border:0;padding:0}
+.next{grid-template-columns:1fr;padding:16px 14px}
+select{width:100%}.head>div:last-child{width:100%}
+.queue thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.queue tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);padding:8px 0}
+.queue th,.queue td{border:0;padding:3px 8px 3px 0}
+.queue th{grid-column:1/-1}
+.queue td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}
+ol.rules li{grid-template-columns:30px minmax(0,1fr)}ol.rules b{grid-column:2;text-align:left}
+}
+
+main{margin-inline:auto;max-width:1190px;padding-top:22px}
+nav button{display:flex;align-items:center;gap:12px;border-radius:6px}
+nav svg{flex:none;pointer-events:none}
+.problem{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;font:14px/1.5 system-ui;margin-bottom:18px}
+.problem strong{font-size:16px;color:var(--navy)}
+.verdict h2{font-size:clamp(31px,4vw,46px)}
+.verdict{margin-top:18px;border-top-width:3px}
+.btn,select{border-radius:6px}
+@media(min-width:900px){
+.verdict{padding:18px 24px}
+.next{padding:14px 24px}
+.brand{letter-spacing:.12em;font-size:16px}
+}
+@media(max-width:480px){nav button{font-size:14px;padding:6px;gap:6px}.problem{gap:3px}}
+</style>
+</head>
+<body>
+<header class="rail">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#fff" d="M3 44V5l20 17v22h-6V25l-8-7v26z"/>
+      <path fill="#63cbc4" d="M45 44V5L25 22v22h6V25l8-7v26z"/>
+    </svg>
+    <span>Merrowgate</span>
+  </div>
+  <nav aria-label="Main">
+    <button type="button" data-view="desk" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Dashboard</button>
+    <button type="button" data-view="queue"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg>Review queue</button>
+    <button type="button" data-view="reports"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h10l4 4v16H5zM9 11h6M9 15h6M9 7h2"/></svg>Reports</button>
+    <button type="button" data-view="policy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>Bank policy</button>
+  </nav>
+  <p class="synth"><strong>Synthetic data</strong> No real customers or payments</p>
+</header>
+
+<main>
+  <header class="problem"><strong>Vendor model approval</strong>Check whether a fraud model update meets bank policy before release.</header>
+
+  <section id="desk" aria-labelledby="t-desk">
+    <div class="head">
+      <h1 id="t-desk" tabindex="-1"></h1>
+      <div><label for="review">Review</label><select id="review" autocomplete="off"></select></div>
+    </div>
+    <dl class="facts" id="facts"></dl>
+    <div class="actions">
+      <button type="button" class="btn" id="run">Run comparison</button>
+      <button type="button" class="btn alt export" disabled>Download JSON report</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="results"></div>
+  </section>
+
+  <section id="queue" aria-labelledby="t-queue" hidden>
+    <h1 id="t-queue" tabindex="-1">Review queue</h1>
+    <table class="queue">
+      <thead><tr><th scope="col">Review</th><th scope="col">Batch</th><th scope="col">Requested version</th><th scope="col">Miss limit</th><th scope="col">Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section id="reports" aria-labelledby="t-reports" hidden>
+    <div class="head">
+      <h1 id="t-reports" tabindex="-1">Reports</h1>
+      <button type="button" class="btn export" disabled>Download JSON report</button>
+    </div>
+    <div id="preview"></div>
+  </section>
+
+  <section id="policy" aria-labelledby="t-policy" hidden>
+    <h1 id="t-policy" tabindex="-1">Bank policy</h1>
+    <ol class="rules">
+      <li><span>Reported version is wrong or missing. Request the correct run; no metrics are shown.</span><b>Block</b></li>
+      <li><span>Version matches but evidence is incomplete. Request correction; no metrics are shown.</span><b>Review</b></li>
+      <li><span>Missed fraud is above the bank limit, even if false alarms also rise.</span><b>Block</b></li>
+      <li><span>Within the limit, but misses or false alarms are higher than baseline.</span><b>Manual review</b></li>
+      <li><span>Within the limit, with no increase in misses or false alarms.</span><b>Approve</b></li>
+    </ol>
+    <h2>Limits and verification</h2>
+    <p>The bank owns the miss limit. It is read-only here: <strong>2</strong> unless a review specifies otherwise (Merchant payouts: <strong>1</strong>). A missing limit is never read as zero, and vendor-supplied limits are ignored.</p>
+    <p><strong>Simulated verification</strong> compares version text only. It makes no cryptographic claim.</p>
+    <p>No release deploys automatically.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+// Synthetic aggregates only: no individual records, labels or scores.
+// m = [baseline misses, requested misses], a = [baseline false alarms, requested false alarms]
+// Evidence gaps are declared per review; incomplete reviews hold no counts.
+const R = {
+  debit:     {name:"Debit card purchases", batch:"SYN-01", m:[1,0], a:[1,1]},
+  transfers: {name:"Online bank transfers", batch:"SYN-01", reported:"fraud-v1"},
+  cards:     {name:"Card payments", batch:"SYN-100", m:[1,4], a:[0,0]},
+  wires:     {name:"Wire transfers", batch:"SYN-01", gap:"Baseline results are missing."},
+  wallet:    {name:"Mobile wallet payments", batch:"SYN-05", m:[2,2], a:[1,1]},
+  atm:       {name:"ATM withdrawals", batch:"SYN-01", reported:null, gap:"Baseline results are missing."},
+  bills:     {name:"Bill payments", batch:"SYN-01", gap:"Baseline and requested runs do not cover the same case IDs."},
+  p2p:       {name:"Person-to-person payments", batch:"SYN-01", gap:"A required label is missing."},
+  prepaid:   {name:"Prepaid card top-ups", batch:"SYN-01", limit:null},
+  tap:       {name:"Contactless payments", batch:"SYN-10", m:[1,2], a:[1,1]},
+  payouts:   {name:"Merchant payouts", batch:"M01", m:[2,0], a:[1,3], limit:1, requested:"fraud-v2-all"},
+  debits:    {name:"Direct debits", batch:"SYN-01", gap:"The evidence contains a duplicate case ID."},
+  abroad:    {name:"International card payments", batch:"SYN-100", m:[1,4], a:[0,0], vendorLimit:99} // never read
+};
+const BASE = "fraud-v1", MODE = "Simulated verification";
+const $ = id => document.getElementById(id);
+const sel = $("review"), live = $("status");
+const exportButtons = [...document.querySelectorAll(".export")];
+let report = null, current = "cards", seq = 0;
+
+function config(id){
+  const c = R[id], requested = c.requested || "fraud-v2";
+  return {...c, requested,
+    reported: c.reported === undefined ? requested : c.reported,
+    limit: c.limit === undefined ? 2 : c.limit}; // null stays null
+}
+
+function evaluate(c){
+  if (c.reported !== c.requested) return {decision:"Block", evaluated:false,
+    reason: c.reported ? `Reported version ${c.reported} does not match requested ${c.requested}.` : "The reported version is missing.",
+    next:`Request the correct run, reporting ${c.requested}.`};
+  const gap = c.gap || (c.limit === null ? "The bank miss limit is not provided. It is not treated as zero." : "");
+  if (gap) return {decision:"Review", evaluated:false, reason:gap, next:"Request corrected evidence, then run the comparison again."};
+  const [m0,m1] = c.m, [a0,a1] = c.a;
+  if (m1 > c.limit) return {decision:"Block", evaluated:true,
+    reason:`${c.requested} missed ${m1} fraud cases, ${m1 - c.limit} above the bank limit of ${c.limit}.`,
+    next:"Do not release. Return the model to the vendor for correction."};
+  const worse = [m1 > m0 && `misses rose from ${m0} to ${m1}`, a1 > a0 && `false alarms rose from ${a0} to ${a1}`].filter(Boolean);
+  if (worse.length) return {decision:"Review", evaluated:true,
+    reason:`Within the miss limit of ${c.limit}, but ${worse.join(" and ")}.`,
+    next:"Review this tradeoff manually before any release decision."};
+  return {decision:"Approve", evaluated:true,
+    reason:`Misses are within the limit of ${c.limit}. Neither misses nor false alarms increased.`,
+    next:"Record the approval. Release remains a separate manual step."};
+}
+
+const HEAD = {Block:["✕ Block release","var(--red)"], Review:["! Review required","var(--amber)"], Approve:["✓ Approve release","var(--teal)"]};
+
+function bars(values, versions, limit){
+  const max = Math.max(...values, limit ?? 0, 1), pct = v => v / max * 100;
+  const marked = limit != null;
+  return (marked ? `<div class="scale"><span style="left:${Math.min(85,Math.max(12,pct(limit)))}%">Bank limit ${limit}</span></div>` : "") +
+    values.map((v,i) => `<div class="bar"><span>${i ? "Requested" : "Baseline"}<small>${versions[i]}</small></span>
+    <div class="track" aria-hidden="true"><div class="fill${i ? " new" : ""}" style="width:${pct(v)}%"></div>
+    ${marked && v > limit ? `<div class="over" style="left:${pct(limit)}%;width:${pct(v-limit)}%"></div>` : ""}
+    ${marked ? `<div class="mark" style="left:${pct(limit)}%"></div>` : ""}</div><b>${v}</b></div>`).join("") +
+    `<p class="delta">${values[1] > values[0] ? `▲ ${values[1]-values[0]} more than baseline` : values[1] < values[0] ? `▼ ${values[0]-values[1]} fewer than baseline` : "● Same as baseline"}</p>`;
+}
+
+function renderShell(){
+  const c = config(current);
+  $("t-desk").textContent = c.name;
+  $("facts").innerHTML = [["Batch",c.batch],["Bank miss limit (read-only)",c.limit ?? "Not provided"],["Baseline version",BASE],["Requested version",c.requested]]
+    .map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  $("rows").innerHTML = Object.keys(R).map(id => {
+    const x = config(id), done = report && id === current;
+    return `<tr><th scope="row"><button type="button" class="link" data-open="${id}">${x.name}</button></th>
+      <td data-l="Batch">${x.batch}</td><td data-l="Requested version">${x.requested}</td><td data-l="Miss limit">${x.limit ?? "Not provided"}</td>
+      <td data-l="Status">${done ? `<strong>Completed: ${report.decision}</strong>` : "Awaiting run"}</td></tr>`;
+  }).join("");
+  exportButtons.forEach(b => b.disabled = !report);
+}
+
+function clearResults(message){
+  report = null;
+  $("results").innerHTML = `<div class="pending"><h2>Awaiting comparison</h2><p>Run the comparison to see the decision and evidence.</p></div>`;
+  $("preview").innerHTML = `<div class="pending"><h2>No current report</h2><p>Run the ${config(current).name} comparison from the Dashboard.</p></div>`;
+  renderShell();
+  live.textContent = message;
+}
+
+function run(){
+  report = null;
+  const c = config(current), r = evaluate(c);
+  const runId = `RUN-${String(++seq).padStart(4,"0")}`;
+  const status = c.reported === null ? "Missing" : c.reported === c.requested ? "Match" : "Mismatch";
+  report = {
+    synthetic:true, review:c.name, next_action:r.next, run_id:runId, batch_id:c.batch,
+    versions:{baseline:BASE, requested:c.requested, reported:c.reported},
+    verification:{mode:MODE, status},
+    bank_miss_limit:c.limit,
+    evaluation_status:r.evaluated ? "Evaluated" : "Not evaluated",
+    ...(r.evaluated && {aggregate_counts:{
+      baseline:{misses:c.m[0], false_alarms:c.a[0]},
+      requested:{misses:c.m[1], false_alarms:c.a[1]}}}),
+    decision:r.decision, reason:r.reason
+  };
+  const passed = status === "Match", [title,tone] = HEAD[r.decision], versions = [BASE,c.requested];
+
+  $("results").innerHTML = `
+    <div class="verdict" style="--tone:${tone};--vt:${passed ? "var(--teal)" : "var(--red)"}">
+      <div><h2>${title}</h2><p>${r.reason}</p></div>
+      <div class="verify"><span>${MODE}</span><strong>${passed ? "✓ Passed" : "✕ Failed"}</strong>
+        <small>Expected ${c.requested}<br>Reported ${c.reported ?? "missing"}<br>Text match only, not cryptographic.</small></div>
+    </div>
+    <div class="next"><h3>Next action</h3><p>${r.next}</p></div>
+    ${r.evaluated
+      ? `<div class="compare"><div><h2>Missed fraud</h2>${bars(c.m,versions,c.limit)}</div><div class="minor"><h2>False alarms</h2>${bars(c.a,versions)}</div></div>`
+      : `<div class="pending"><h2>Not evaluated</h2><p>Performance metrics are withheld.</p></div>`}`;
+
+  const rows = [["Review",c.name],["Run ID",runId],["Batch ID",c.batch],["Baseline version",BASE],["Requested version",c.requested],
+    ["Reported version",c.reported ?? "Missing"],["Verification mode",MODE],["Version string status",status],
+    ["Bank miss limit",c.limit ?? "Not provided"],["Evaluation status",report.evaluation_status],
+    ...(r.evaluated ? versions.map((v,i) => [`${i ? "Requested" : "Baseline"} counts`,`Misses ${c.m[i]} · False alarms ${c.a[i]}`]) : []),
+    ["Decision",r.decision],["Reason",r.reason]];
+  $("preview").innerHTML = `<table><tbody>${rows.map(([k,v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>
+    <p class="delta">Synthetic data. No individual records, labels or scores are included.</p>`;
+  renderShell();
+  live.textContent = `${c.name} comparison complete (${runId}). Decision: ${r.decision}.`;
+}
+
+function show(view, focus){
+  document.querySelectorAll("main>section").forEach(s => s.hidden = s.id !== view);
+  document.querySelectorAll("nav button").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  if (focus) $("t-" + view).focus();
+}
+
+function select(id){
+  if (id === current) return;
+  current = id; sel.value = id;
+  clearResults(`${config(id).name} selected. Previous results cleared.`);
+}
+
+function download(){
+  if (!report) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = `merrowgate-${report.run_id}-${report.batch_id}.json`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  live.textContent = `Download requested: ${a.download}`;
+}
+
+sel.innerHTML = Object.keys(R).map(id => `<option value="${id}">${R[id].name}</option>`).join("");
+sel.value = current;
+sel.addEventListener("input", () => select(sel.value));
+$("run").addEventListener("click", run);
+exportButtons.forEach(b => b.addEventListener("click", download));
+document.querySelector("nav").addEventListener("click", e => { if (e.target.dataset.view) show(e.target.dataset.view, true); });
+$("rows").addEventListener("click", e => { const id = e.target.dataset.open; if (id) { select(id); show("desk", true); } });
+run(); // opens on the completed card payments review
+</script>
+</body>
+</html>
