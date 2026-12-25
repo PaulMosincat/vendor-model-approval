@@ -4,6 +4,12 @@
 
 [All weeks](../README.md) · [Decision rules](../Week-01/README.md) · [Approved cases](../Week-02/README.md) · [Week 4 handoff](../Week-04/README.md)
 
+## Recommended direction
+
+**Use Paul’s Merrowgate dashboard as the foundation.** Bring in Mustafa’s four-step guide, side-by-side comparison table, run details, plain-language reasoning and printable report. Keep Paul’s descriptive review names, bank-limit marker and JSON download.
+
+Show the recommendation and its reason together so a reviewer can see why a matching version can still be blocked. Use the four steps to show progress without requiring a separate click for each step.
+
 ## What should the reviewer understand in ten seconds?
 
 **Block the card payments update.** The vendor reported the requested version. The current model missed one fraud case, the update missed four, and the bank allows two. Ask the vendor to correct the update and rerun it.
