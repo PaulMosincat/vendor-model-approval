@@ -4,10 +4,24 @@ Use these tools as each milestone comes up. The Flask demo runs independently of
 
 | Milestone | Tool | Use it for |
 | --- | --- | --- |
+| Independent review | [Google Antigravity](#google-antigravity--optional-independent-review) | Check one change against the shared rules. |
 | Now | Obsidian | Read and edit shared handoff notes. |
 | When making slides | Photopea | Crop or annotate screenshots of the three demo outcomes. |
 | If recording the demo | Whisper | Generate captions locally and review them before publishing. |
 | If Codex quota blocks work | OpenCode or Cline with Ollama | Finish a small coding task using a local model. |
+
+## Google Antigravity · Optional independent review
+
+1. Install [Antigravity](https://antigravity.google/download) on your own computer. On Windows use `winget install --id Google.Antigravity -e --source winget --scope user`.
+2. Sign in with your own eligible Google account. Check the [individual free allowance](https://antigravity.google/pricing/). Skip paid trials, API keys and pay-as-you-go billing. Stop when the free quota runs out.
+3. Open the local **vendor-model-approval** folder on the development branch. Open the repository root so the agent can find [AGENTS.md](../AGENTS.md) and the [shared skills](../.agents/skills/). See [Google’s workspace skill guide](https://antigravity.google/docs/skills/).
+4. Start with one small review. Use only synthetic examples and keep credentials outside the repository. Check the suggested changes before committing anything. Installing the app does not connect your GitHub account or transfer work between assistants.
+
+### Week 4 starter prompt
+
+> Read AGENTS.md and the approval-demo-review skill. Review notes/Development/Week-04/Paul/examples.json against the Week 4 field definitions and Week 2 visibility rules. Compare T02, T03 and T04. Which records can contain counts and why? Run python -B notes/Development/Week-04/Paul/check_contract.py. Report the result and any discrepancies with file references. Do not edit, commit or push.
+
+Expected result from the [draft contract](Development/Week-04/Paul/README.md) — T02 blocks before evaluation, T03 blocks after evaluation and T04 requests review without evaluation. Only T03 shows counts among these three. The test checks examples, not a running service.
 
 ## Obsidian · Shared notes
 
