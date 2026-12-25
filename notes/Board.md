@@ -1,36 +1,24 @@
-# Month 1 · Planning board
+# Planning board
 
 [Home](Home.md) · [Branch guide](Branches.md) · [Handoff](Handoff.md) · [Live issues](https://github.com/PaulMosincat/vendor-model-approval/issues) · [Pull requests](https://github.com/PaulMosincat/vendor-model-approval/pulls)
 
-**Week 1 complete.** Paul confirmed both partners agreed on the demo rules. [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) Week 2 test planning is approved. Next, sketch [Week 3 wireframes](Development/Week-03/README.md).
+**[Weeks 1–5 complete](Development/Progress.md)** · [Week 6 assignments](Development/Week-06/README.md)
 
-## Before Month 2
+## Approved milestones
 
-| Week | Paul | Mustafa | Evidence still needed |
+| Week | Paul | Mustafa | Evidence |
 | --- | --- | --- | --- |
-| 1 · Complete | Decision flow | Fraud definitions | [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5) · both Review triggers approved |
-| [2 · Complete](Development/Week-02/README.md) | Visibility matrix | Five synthetic batches | [Shared results](Development/Week-02/README.md) and S05 approved |
-| 3 · Wireframes pending | Sketch W1–W4 with keyboard order | Walk through each scenario | Linked sketches and recorded observations |
-| 4 · Interface pending | Define safe response fields for each outcome | Confirm counts, evidence and export fields | One agreed field list and example responses for each outcome |
+| ✅ 1 | Decision flow | Fraud definitions | [Joint rules](Development/Week-01/README.md) |
+| ✅ 2 | Visibility checks | Synthetic cases | [Test plan](Development/Week-02/README.md) |
+| ✅ 3 | Dashboard | Guided review | [Design comparison](Development/Week-03/README.md) |
+| ✅ 4 | Response contract | Prediction mapping | [Agreed fields](Development/Week-04/README.md) |
+| ✅ 5 | Flask setup | Versioned scorecards | [Joint results](Development/Week-05/README.md) |
 
-## Ready to build?
+## Week 6 · Connect the checks
 
-Check a box only when its evidence is linked here or in the shared issue. Update this board when a milestone changes. Use the issue for day-to-day discussion.
+Paul checks versions before evaluation. Mustafa compares predictions against the same labeled cases. Together verify that a wrong version returns no metrics. [Week 6 finish check](Development/Week-06/README.md)
 
-- [x] Both reviewers agree on the rules and how to handle incomplete evidence.
-- [x] Each scenario has reproducible inputs and an expected decision.
-- [ ] Sketches show both types of Block, Approve and Review. No scores survive a mismatch.
-- [ ] Both partners can build against the same response examples without guessing field names.
-- [ ] The reviewed plan and evidence are merged into main.
-
-## First two development tasks
-
-After the checks above, open one issue per row using the [work item form](https://github.com/PaulMosincat/vendor-model-approval/issues/new/choose) once it lands on main. Use [Week 5](Development/Week-05/README.md) on development. The task branches below are optional for separate reviews.
-
-| Owner | Optional task branch | First finish check |
-| --- | --- | --- |
-| Paul | `feature/scenario-controls` | Local Flask page lets a keyboard user select a case and run it. |
-| Mustafa | `feature/synthetic-scoring` | Both versioned classifiers produce repeatable predictions on the fixed cases. |
+The main roadmap links to milestone evidence on development. Application code remains on development.
 
 ## Where work belongs
 

@@ -1,5 +1,7 @@
 # Weekly assignments
 
+[Weeks 1–5 complete](Progress.md) · [Start Week 6](Week-06/README.md)
+
 [Home](../Home.md) · [Planning board](../Board.md) · [Branch guide](../Branches.md)
 
 Choose your name beside the week. Add links to your work and record what you checked. Keep application code in the shared project tree. Use weekly folders for sketches, review notes and evidence.
@@ -8,16 +10,16 @@ Choose your name beside the week. Add links to your work and record what you che
 
 | Week | Paul | Mustafa |
 | --- | --- | --- |
-| [01 · Write down the decision](Week-01/README.md) | [Paul](Week-01/Paul/README.md) | [Mustafa](Week-01/Mustafa/README.md) |
-| [02 · Create the test cases](Week-02/README.md) | [Paul](Week-02/Paul/README.md) | [Mustafa](Week-02/Mustafa/README.md) |
-| [03 · Sketch the screens](Week-03/README.md) | [Paul](Week-03/Paul/README.md) | [Mustafa](Week-03/Mustafa/README.md) |
-| [04 · Agree on the handoff](Week-04/README.md) | [Paul](Week-04/Paul/README.md) | [Mustafa](Week-04/Mustafa/README.md) |
+| ✅ [01 · Write down the decision](Week-01/README.md) | [Paul](Week-01/Paul/README.md) | [Mustafa](Week-01/Mustafa/README.md) |
+| ✅ [02 · Create the test cases](Week-02/README.md) | [Paul](Week-02/Paul/README.md) | [Mustafa](Week-02/Mustafa/README.md) |
+| ✅ [03 · Sketch the screens](Week-03/README.md) | [Paul](Week-03/Paul/README.md) | [Mustafa](Week-03/Mustafa/README.md) |
+| ✅ [04 · Agree on the handoff](Week-04/README.md) | [Paul](Week-04/Paul/README.md) | [Mustafa](Week-04/Mustafa/README.md) |
 
 ## Month 2 · Local demo
 
 | Week | Paul | Mustafa |
 | --- | --- | --- |
-| [05 · Build separately](Week-05/README.md) | [Paul](Week-05/Paul/README.md) | [Mustafa](Week-05/Mustafa/README.md) |
+| ✅ [05 · Build separately](Week-05/README.md) | [Paul](Week-05/Paul/README.md) | [Mustafa](Week-05/Mustafa/README.md) |
 | [06 · Connect the checks](Week-06/README.md) | [Paul](Week-06/Paul/README.md) | [Mustafa](Week-06/Mustafa/README.md) |
 | [07 · Show the decisions](Week-07/README.md) | [Paul](Week-07/Paul/README.md) | [Mustafa](Week-07/Mustafa/README.md) |
 | [08 · Run the complete workflow](Week-08/README.md) | [Paul](Week-08/Paul/README.md) | [Mustafa](Week-08/Mustafa/README.md) |

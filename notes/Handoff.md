@@ -1,5 +1,11 @@
 # Handoff
 
+## Current · Week 5 jointly approved
+
+[Progress through Week 5](Development/Progress.md) · [Joint review](Development/Week-05/README.md) · [Next assignments](Development/Week-06/README.md)
+
+Paul confirmed joint approval. The 20 focused tests and 77 subtests passed again. The repository-wide pytest run still stops on five Whisper collection errors. The next check is a live comparison with no metrics on a failed version check. Earlier entries below are historical.
+
 **Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)
 
 ## Week 2 · Test plan approved

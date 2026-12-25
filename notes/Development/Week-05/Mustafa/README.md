@@ -69,4 +69,4 @@ The six tests passed with Python 3.12.14. All 248 flags matched the Week 2 expec
 | T05 · SYN-05 | 2 | 2 | Approve |
 | T10 · SYN-10 | 1 | 2 | Review |
 
-The reference comparison uses predictions from the new classifiers. Flask integration and joint review remain open. The repository-wide command `python -m pytest -q` could not start through the Windows Python alias. The standalone interpreter lacked pytest, so the six tests ran directly with unittest.
+The reference comparison uses predictions from the new classifiers. [Joint review](../README.md) is complete. Flask integration remains open. The repository-wide command `python -m pytest -q` could not start through the Windows Python alias. The standalone interpreter lacked pytest, so the six tests ran directly with unittest.

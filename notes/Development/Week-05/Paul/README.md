@@ -1,6 +1,6 @@
 # Week 5 · Merrowgate review desk
 
-**Paul’s Flask screen is ready for partner review.** The app previews [12 fixed Week 4 records](../../Week-04/README.md). It does not score transactions, prove which model ran or deploy updates.
+**Paul’s Flask screen is approved in the [joint review](../README.md).** The app previews [12 fixed Week 4 records](../../Week-04/README.md). It does not score transactions, prove which model ran or deploy updates.
 
 ![Merrowgate review queue](preview.png)
 
