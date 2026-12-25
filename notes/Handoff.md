@@ -92,3 +92,20 @@ Keep the dashboard and guided evidence review together. Both designs cover appro
 Paul proposed one response for the UI and report. Mustafa should check baseline and prediction mappings, missing values and export fields. Joint agreement is pending.
 
 `python -B notes/Development/Week-04/Paul/check_contract.py` passed all four tests across ten examples and invalid variants. `python -m pytest -q` stopped during collection with five errors in tools/whisper/tests. Service and browser integration checks remain open.
+
+## Week 4 approved · Month 2 begins
+
+[Joint decision](Development/Week-04/README.md) · [Proposal](../openspec/changes/vendor-approval-workflow/proposal.md) · [Week 5 assignments](Development/Week-05/README.md)
+
+Paul confirmed both partners agree. The shared record covers 12 examples. Paul can build the local selection screen while Mustafa implements reproducible scoring.
+
+From the repository root, each command below passed. In order, the suites ran 4, 6, 5 and 3 tests.
+
+```powershell
+python -B notes/Development/Week-04/Paul/check_contract.py
+python -B notes/Development/Week-04/Mustafa/test_handoff.py
+python -B notes/Development/Week-02/Paul/check_cases.py
+python -B notes/Development/Week-02/Mustafa/check_cases.py
+```
+
+The targeted Week 4 pytest run passed 10 tests and 63 subtests. Separately, `python -m pytest -q` stopped during collection with five errors under tools/whisper/tests. Actual Flask integration, logging and accessibility checks remain open.

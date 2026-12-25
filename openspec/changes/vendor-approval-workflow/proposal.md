@@ -206,8 +206,8 @@ None.
 
 [Roadmap](../../../README.md#four-month-roadmap) · [Design](design.md) · [Task list](tasks.md)
 
-## Week 4 · Proposed UI handoff
+## Week 4 · Approved UI and scoring handoff
 
 [Paul’s field definitions and acceptance checks](../../../notes/Development/Week-04/Paul/README.md) · [Example responses](../../../notes/Development/Week-04/Paul/examples.json)
 
-Pending joint review. A missing or mismatched version blocks evaluation and omits all performance counts. A matching version with incomplete evidence requires Review and also omits counts. Mustafa will confirm the prediction mapping and report fields before the team finalizes this interface.
+Paul and Mustafa approved the [field contract and decision order](../../../notes/Development/Week-04/README.md) and [scoring checks](../../../notes/Development/Week-04/Mustafa/test_handoff.py). One record serves the UI, print and JSON. Missing or mismatched versions block before evaluation. Incomplete evidence after a match requires Review. Omit aggregate_counts in both paths. Week 5 can start.

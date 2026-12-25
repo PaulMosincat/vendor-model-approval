@@ -7,6 +7,8 @@
 | [Paul](Paul/README.md) | Create the local Flask screen and accessible scenario controls. |
 | [Mustafa](Mustafa/README.md) | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. |
 
+**Month 2 is open.** Start from the [approved Week 4 contract](../Week-04/README.md). Week 5 implementation is pending.
+
 ## Shared finish check
 
 The page opens locally, and a test confirms the same inputs produce the same scores.

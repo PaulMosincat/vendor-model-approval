@@ -90,4 +90,4 @@ python -B notes/Development/Week-02/Paul/check_cases.py
 
 **Result against development revision 9430a89** · All 18 test methods passed with standalone Python 3.12.14 (6 + 4 + 3 + 5). The new checks compare 12 records with the fixed cases, independently recount both metrics, test withheld fields and simulate late responses. The repository-wide command `python -m pytest -q` could not start through the Windows alias. The standalone interpreter did not have pytest.
 
-**Still open** · The checks exercise test data and a reference adapter. Confirm evaluator calls, actual response and download contents, browser resets and logs in the Flask app. Joint sign-off belongs in the [shared handoff](../README.md) after review. The proposed T07 and T08a wording is ready for Paul to review.
+**Still open** · The checks exercise test data and a reference adapter. Confirm evaluator calls, actual response and download contents, browser resets and logs in the Flask app. The [joint handoff](../README.md) records agreement on T07, T08a and the shared response fields.

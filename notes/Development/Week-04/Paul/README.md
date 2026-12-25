@@ -1,6 +1,6 @@
 # Week 4 · What the reviewer receives
 
-**Paul’s draft for Mustafa’s review** · [Shared handoff](../README.md) · [Visibility rules](../../Week-02/Paul/Test-Cases.md) · [Week 3 design](../../Week-03/README.md)
+**Approved in the joint Week 4 review** · [Shared handoff](../README.md) · [Visibility rules](../../Week-02/Paul/Test-Cases.md) · [Week 3 design](../../Week-03/README.md)
 
 **Two updates can both be blocked for different reasons.** If the vendor reports the wrong version, ask for a corrected run and show no performance figures. If the version matches but four fraud cases were missed against a limit of two, show the comparison so the reviewer can explain the block.
 
@@ -12,7 +12,7 @@ Show only the selected review name, synthetic flag, batch ID, baseline and reque
 
 ## Finished response
 
-These proposed JSON names follow [Merrowgate’s export](../../Week-03/Paul/index.html). Read a dot as a nested field. Every row is required except the conditional counts. Do not add extra fields.
+These agreed JSON names follow [Merrowgate’s export](../../Week-03/Paul/index.html). Read a dot as a nested field. Every row is required except the conditional counts. Do not add extra fields.
 
 | Field | Type and meaning |
 | --- | --- |
@@ -77,4 +77,4 @@ Evaluate in table order. Other incomplete evidence includes missing labels or di
 - Instrument the service to prove zero evaluator calls on T02 and T06. Check raw response, rendered page, logs and exports for a synthetic score marker. Announce verification, decision and reason to assistive technology.
 - Run `python -B notes/Development/Week-04/Paul/check_contract.py` from the repository root. This checks the examples and malformed variants only. It cannot establish service behavior.
 
-**For Mustafa** · Confirm the baseline and requested count names, the missing-value convention, and whether the report can reuse this record. Map your prediction fixtures to the examples. Record agreement in the [shared handoff](../README.md) before treating the field names as final.
+**Agreed** · [Mustafa’s mapping](../Mustafa/README.md) confirms the count names, missing values and shared report. See the [joint decision](../README.md).
