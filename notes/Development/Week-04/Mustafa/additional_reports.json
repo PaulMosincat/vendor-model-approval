@@ -1,0 +1,42 @@
+{
+  "T07": {
+    "synthetic": true,
+    "review": "Online bank transfers",
+    "run_id": "5cd46edf-633d-4a76-93de-b36ed75eac36",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Not evaluated",
+    "decision": "Review",
+    "reason": "The update covers different transactions from the baseline.",
+    "next_action": "Match the case IDs and rerun both models on SYN-01."
+  },
+  "T08a": {
+    "synthetic": true,
+    "review": "Online bank transfers",
+    "run_id": "67418ffe-fd66-46d3-962e-e5bdb05cccf3",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Not evaluated",
+    "decision": "Review",
+    "reason": "A bank label is missing.",
+    "next_action": "Restore the missing label and repeat the comparison."
+  }
+}
