@@ -1,5 +1,9 @@
 # Vendor Model Approval
 
+**Weeks 1–5 complete · Month 2 underway** · [Progress report](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Progress.md) · [Week 5 results](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md) · [Next up · Week 6](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-06/README.md)
+
+The Flask preview and two synthetic scorecards run separately on the [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development). Week 6 connects them.
+
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
 **New to the project?** [Start here](notes/Start%20Here.md) for Windows setup, team roles, and Mustafa's first pull request. [Open the shared Obsidian vault guide and templates](notes/Home.md).
@@ -58,16 +62,16 @@ Paul leads the interface and verification flow. Mustafa leads scoring, approval 
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **1 · Write down the decision** | Draft the OpenSpec proposal. Describe the separate verification and approval checks. | Define the synthetic fraud label, what counts as a missed fraud case, and who sets the limit. | One issue explains what the demo does and when it should approve, block, or ask for review. |
-| **2 · Create the test cases** | Agree on what information the demo can show before and after verification. | Draft a small fixed batch, expected labels, model versions, and expected results. Calculate one example by hand. | Both partners can explain which scores are withheld and why each case has its expected result. |
-| **3 · Sketch the screens** | Wireframe scenario selection, verification status, decision, and report. Annotate keyboard order and focus. | Walk through the cases with the wireframe. Check that a reviewer can find the baseline, threshold, and decision reason. | The wireframe shows all three presentation cases. A missing baseline has a clear review state. |
-| **4 · Agree on the handoff** | Define the fields the UI receives and what a failed verification response contains. | Confirm the fields for predictions, the baseline, and the report. Turn expected outcomes into test cases. | The proposal records agreed fields and acceptance checks. Both workstreams can start independently. |
+| ✅ [**1 · Write down the decision**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-01/README.md) | Draft the OpenSpec proposal. Describe the separate verification and approval checks. | Define the synthetic fraud label, what counts as a missed fraud case, and who sets the limit. | One issue explains what the demo does and when it should approve, block, or ask for review. |
+| ✅ [**2 · Create the test cases**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-02/README.md) | Agree on what information the demo can show before and after verification. | Draft a small fixed batch, expected labels, model versions, and expected results. Calculate one example by hand. | Both partners can explain which scores are withheld and why each case has its expected result. |
+| ✅ [**3 · Sketch the screens**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-03/README.md) | Wireframe scenario selection, verification status, decision, and report. Annotate keyboard order and focus. | Walk through the cases with the wireframe. Check that a reviewer can find the baseline, threshold, and decision reason. | The wireframe shows all three presentation cases. A missing baseline has a clear review state. |
+| ✅ [**4 · Agree on the handoff**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-04/README.md) | Define the fields the UI receives and what a failed verification response contains. | Confirm the fields for predictions, the baseline, and the report. Turn expected outcomes into test cases. | The proposal records agreed fields and acceptance checks. Both workstreams can start independently. |
 
 ### Month 2 · Build the local demo
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **5 · Build separately** | Create the local Flask screen and accessible scenario controls. | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. | The page opens locally, and a test confirms the same inputs produce the same scores. |
+| ✅ [**5 · Build separately**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md) | Create the local Flask screen and accessible scenario controls. | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. | The page opens locally, and a test confirms the same inputs produce the same scores. |
 | **6 · Connect the checks** | Add the simulated version check before rendering scores or invoking approval rules. | Count missed fraud cases and compare the candidate with the baseline on the same batch. | A matching response reaches evaluation. A mismatched response exposes neither scores nor evaluation metrics. |
 | **7 · Show the decisions** | Display verification status and release decision separately with text labels and a reason. | Implement approve and threshold block. Return review when the expected baseline is missing. | Tests cover each decision, including a score exactly at the configured limit. |
 | **8 · Run the complete workflow** | Connect the screen to the final decision output. Check keyboard operation and error states. | Review the integrated results against the hand-calculated examples and run the test suite. | One launch command starts the demo, and tests cover approve, version block, threshold block, and review. |
