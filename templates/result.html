@@ -1,0 +1,14 @@
+<section class="outcome {{decision|lower}}" data-slug="{{slug}}" data-run="{{run_id}}" aria-labelledby="decision">
+<small>Release recommendation</small>
+<h2 id="decision" tabindex="-1" aria-describedby="why verification">{{decision}} · {{info.name}}</h2>
+<p id="why">{{reason}}</p>
+<p id="verification"><b>Simulated verification · {{'Passed' if status=='Match' else 'Failed'}}</b><br>Requested {{info.requested}} · Reported {{reported or 'Missing'}}</p>
+{% if counts %}
+<table><caption>Performance · {{info.batch}}</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Current</th><th scope="col">Update</th></tr></thead>
+<tbody>{% for field,title in [('misses','Missed fraud'),('false_alarms','False alarms')] %}
+<tr><th scope="row">{{title}}</th><td>{{counts.baseline[field]}}</td><td><b>{{counts.requested[field]}}</b></td></tr>
+{% endfor %}</tbody></table><p>Bank miss limit · {{info.limit}}</p>
+{% else %}<p>Performance · Not evaluated</p>{% endif %}
+<p><b>Next action</b> · {{action}}</p><div class="ref">Run {{run_id}}</div>
+</section>

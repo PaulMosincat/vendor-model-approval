@@ -1,0 +1,29 @@
+const {chromium}=require('playwright-core'), assert=require('node:assert'),fs=require('fs');
+(async()=>{
+const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+const p=await b.newPage({viewport:{width:1280,height:920},bypassCSP:true})
+p.setDefaultTimeout(4000)
+await p.goto('http://127.0.0.1:5055')
+await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+let axe=async()=>assert.deepEqual(await p.evaluate(async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes[0].target])),[])
+await axe()
+if(process.env.DESK_SCREENSHOT) await p.screenshot({path:process.env.DESK_SCREENSHOT,fullPage:true})
+let key=k=>p.keyboard.press(k), run=async()=>{await p.waitForSelector('#decision');assert(await p.locator('#decision:focus').count());return p.locator('.outcome').getAttribute('data-run')}
+await p.focus('#choice');await key('Enter');let id=await run();await axe()
+await p.focus('#choice');await key('ArrowDown');await key('ArrowDown');await key('ArrowDown')
+assert.equal(await p.locator('.outcome').count(),0)
+await key('Tab');await key('Space');assert.notEqual(id,await run());assert.match(await p.innerText('#decision'),/Review/);assert.equal(await p.locator('table').count(),0)
+let release;const hold=new Promise(r=>release=r)
+await p.route('**/preview/card-payments',async route=>{await hold;await route.continue()})
+await p.selectOption('#choice','card-payments');await p.click('#run')
+await p.selectOption('#choice','online-transfers-domestic');await p.click('#run');await run()
+let late=p.waitForResponse(r=>r.url().endsWith('card-payments'));release();await (await late).finished();await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+assert.match(await p.innerText('#verification'),/Failed/);assert.equal(await p.locator('table').count(),0)
+for(let width of [900,390,320]){
+await p.setViewportSize({width,height:800})
+assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+}
+await axe();console.log('keyboard and stale checks passed')
+}finally{await b.close()}
+})()

@@ -109,3 +109,13 @@ python -B notes/Development/Week-02/Mustafa/check_cases.py
 ```
 
 The targeted Week 4 pytest run passed 10 tests and 63 subtests. Separately, `python -m pytest -q` stopped during collection with five errors under tools/whisper/tests. Actual Flask integration, logging and accessibility checks remain open.
+
+## Week 5 · Local preview
+
+[Launch and review](Development/Week-05/Paul/README.md) · [OpenSpec tasks](../openspec/changes/vendor-approval-workflow/tasks.md)
+
+Paul’s preview uses fixed examples. Mustafa can test the walkthrough and supply reproducible classifiers. Joint completion remains open.
+
+- `python -m pytest -q tests notes/Development/Week-04/Paul/check_contract.py notes/Development/Week-04/Mustafa/test_handoff.py` passed 14 tests and 63 subtests.
+- `node tests/review.cjs` passed with optional browser dependencies and Flask on port 5055.
+- `python -m pytest -q` still stops during collection on five unrelated Whisper test files.

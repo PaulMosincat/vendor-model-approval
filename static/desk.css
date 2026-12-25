@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--ink:#112b3e;--muted:#506475;--line:#d6e0e3;--teal:#00685f}
+body{margin:0;color:var(--ink);background:#f3f6f6;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1150px,92%);margin:auto}
+header{background:#0c2538;color:white}
+.top,.brand,.intro,.line,.controls{display:flex;align-items:center;gap:16px}
+.top{min-height:74px}
+.brand{font: bold 25px Georgia,serif;letter-spacing:-.5px;gap:11px}
+.division{border-left:1px solid #607986;padding-left:18px;color:#dae6ec}
+.flag{margin-left:auto;color:#95edd7;font-size:14px}
+.flag:before{content:"";display:inline-block;background:currentColor;width:8px;height:8px;border-radius:50%;margin-right:8px}
+h1,h2,p,ol,dl,dd{margin:0}
+h1,.banner h2,.outcome h2{font:normal clamp(32px,4vw,46px)/1.15 Georgia,serif;letter-spacing:-.025em}
+.intro{justify-content:space-between;margin:34px 0 26px}
+.intro p,.controls p,li p,dt,label,.ref{color:var(--muted)}
+.intro p{margin-top:7px}
+.policy,.skip{color:var(--teal);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+.skip{position:absolute;left:-9999px;background:white;padding:10px}
+.skip:focus{left:12px;top:12px;z-index:2}
+.layout{display:grid;grid-template-columns:315px minmax(0,1fr);gap:26px;align-items:start;padding-bottom:60px}
+section{background:white;border:1px solid var(--line);border-radius:14px}
+.queue{padding:20px 12px}
+h2{font-size:20px;line-height:1.3}
+.line{padding:0 10px;justify-content:space-between}
+.line span{font-variant-numeric:tabular-nums;background:#eef3f4;border-radius:5px;padding:1px 9px}
+label{display:block;margin:6px 10px 14px;font-size:14px}
+select{display:block;width:100%;font:15px "Segoe UI",Arial,sans-serif;color:inherit;border:0;background:white}
+option{padding:11px 10px;border-radius:6px}
+option:hover{background:#edf4f3}
+option:checked{background:linear-gradient(#d5f3eb,#d5f3eb);color:#00574f;font-weight:650}
+.banner{border-radius:13px 13px 0 0;padding:24px 30px;color:white;background:#10364b url(mark.svg) no-repeat right center;background-size:auto 100%}
+small{font-size:12px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
+.banner small{color:#93ead7}
+.banner h2{font-size:clamp(29px,3vw,38px);margin:6px 0}
+.banner div{color:#d4e6ec;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}
+.facts div{padding:0 12px 0 28px}
+.facts div+div{border-left:1px solid var(--line)}
+dt,.controls p,li p{font-size:14px}
+dd{font-weight:650;font-size:19px;margin-top:3px}
+.controls{border-top:1px solid var(--line);padding:18px 28px}
+button{border:0;background:var(--teal);color:white;cursor:pointer;font:600 16px "Segoe UI",Arial,sans-serif;border-radius:8px;padding:13px 18px;white-space:nowrap}
+button span{margin-left:18px}
+button:hover{background:#004f49}
+#rules,.outcome{margin-top:20px;padding:22px 28px}
+ol{padding:0;list-style:none;counter-reset:rule}
+li{counter-increment:rule;position:relative;padding:13px 0 13px 44px;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li:before{content:counter(rule,decimal-leading-zero);position:absolute;left:0;color:var(--teal);font-weight:650}
+li p{margin-top:2px}
+.outcome h2{font-size:30px;margin:6px 0;color:var(--teal)}
+.block h2{color:#a02a25}.review h2{color:#875200}
+.outcome p,.ref,#notice:not(:empty){margin-top:12px}
+.ref{font-size:13px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin-top:18px;text-align:right}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line)}
+th:first-child,caption{text-align:left}
+:focus-visible,#decision:focus{outline:3px solid #175ab4;outline-offset:3px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr;gap:16px}
+.queue{padding:14px 20px}.line{display:none}
+label{margin:0 0 6px}
+select{border:1px solid #73858c;border-radius:5px;padding:8px;min-height:46px;font-size:16px}
+}
+@media(max-width:620px){
+.division,.policy{display:none}.brand{font-size:21px;gap:6px}.brand svg{width:25px}
+.flag{font-size:12px}.top{gap:4px;min-height:58px}
+.intro{margin:21px 0}.controls,.facts div,.banner,#rules,.outcome{padding:16px}
+.controls{display:grid;gap:9px}.facts{display:block;padding:8px 0}
+.facts div{display:flex;justify-content:space-between;align-items:center;padding:5px 16px}
+.facts div+div{border:0}dd{font-size:16px;margin:0}
+li{padding-left:32px}table{font-size:14px}.banner{background-position:calc(100% + 90px) center}
+}

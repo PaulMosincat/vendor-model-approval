@@ -14,3 +14,9 @@
 - [ ] 2.3 Paul implements the simulated gate and tests that mismatches never evaluate performance or return scores.
 - [ ] 2.4 Mustafa tests exported reasons and confirms raw records and scores are absent.
 - [ ] 2.5 Both run python -m pytest -q and check keyboard navigation, focus, contrast and screen reader output. Record results in the handoff.
+
+## 3. Week 5 · Independent development
+
+- [x] 3.1 Paul builds the accessible Flask setup and preview using the agreed response examples.
+- [x] 3.2 Paul checks selection, withheld counts, fresh run IDs and late responses.
+- [ ] 3.3 Mustafa supplies two versioned classifiers and a deterministic scoring test.

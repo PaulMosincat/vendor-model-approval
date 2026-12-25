@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model review · Merrowgate</title>
+<link rel="stylesheet" href="/static/desk.css">
+<script defer src="/static/desk.js"></script>
+</head>
+<body>
+<a href="#review" class="skip">Skip to review</a>
+<header><div class="wrap top">
+<strong class="brand"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="white" d="M1 30V2l14 12v16h-5V16L6 13v17Z"/><path fill="#68e1c4" d="M33 30V2L19 14v16h5V16l4-3v17Z"/></svg>Merrowgate</strong>
+<span class="division">Model risk</span><span class="flag">Synthetic data</span>
+</div></header>
+<main class="wrap" id="review" tabindex="-1">
+<div class="intro"><div><h1>Vendor model review</h1>
+<p>Check a fraud model update against bank policy before release.</p></div>
+<a class="policy" href="#rules">Bank policy ↓</a></div>
+<div class="layout">
+<section class="queue" aria-labelledby="queue-title">
+<div class="line"><h2 id="queue-title">Review queue</h2><span>{{ reviews|length }}</span></div>
+<label for="choice">Select a review</label>
+<select id="choice" size="12">
+{% for slug,r in reviews.items() %}<option value="{{slug}}" data-batch="{{r.batch}}" data-baseline="{{r.baseline}}" data-requested="{{r.requested}}" data-limit="{{r.limit if r.limit is not none else 'Missing'}}" {% if loop.first %}selected{% endif %}>{{r.name}}</option>{% endfor %}
+</select>
+</section>
+<div class="workspace">
+<section class="setup" aria-labelledby="name">
+<div class="banner"><small>Fraud detection</small><h2 id="name"></h2><div>Test batch <span id="batch"></span></div></div>
+<dl class="facts"><div><dt>Current model</dt><dd id="baseline"></dd></div><div><dt>Requested update</dt><dd id="requested"></dd></div><div><dt>Bank miss limit</dt><dd id="limit"></dd></div></dl>
+<div class="controls"><button id="run" type="button">Run comparison <span aria-hidden="true">→</span></button>
+<p>Uses a fixed example. No live scoring or deployment.</p></div>
+</section>
+<p role="status" id="notice"></p><div id="result"></div>
+<section id="rules" tabindex="-1"><h2>Bank policy</h2>
+<ol><li><b>Check the version</b><p>Block a missing or different version. Simulated verification compares names only.</p></li>
+<li><b>Confirm the evidence</b><p>Request review if cases, labels, predictions or the bank limit are missing or inconsistent.</p></li>
+<li><b>Compare performance</b><p>Block above the miss limit. Otherwise, review any rise in misses or false alarms. Approve if neither rises.</p></li></ol>
+</section></div></div>
+<noscript>Enable JavaScript to select a review and run a comparison.</noscript>
+</main></body></html>

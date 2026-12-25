@@ -75,3 +75,15 @@ The interface SHALL target WCAG 2.2 AA with keyboard controls, visible focus, re
 #### Scenario: Keyboard review
 - **WHEN** a reviewer selects a case and exports the decision using only the keyboard
 - **THEN** focus remains visible and a screen reader can announce the verification outcome, decision and reason
+
+### Requirement: Local review setup
+
+The Flask screen SHALL open with synthetic setup only, offer keyboard selection of the 12 Week 4 examples, and treat a completed example as a preview of a decision record. No live classifier or proof is implied.
+
+#### Scenario: Start or change a review
+- **WHEN** a reviewer selects a named example or reruns it
+- **THEN** remove any previous decision immediately and accept only the latest response for the selected setup with a fresh run UUID
+
+#### Scenario: Inspect a result
+- **WHEN** the current request completes
+- **THEN** focus the recommendation, label simulated verification separately, and omit comparison counts entirely for skipped evaluations
