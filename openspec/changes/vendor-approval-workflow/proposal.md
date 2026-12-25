@@ -205,3 +205,9 @@ None.
 - [x] Recorded joint approval in [Issue #5](https://github.com/PaulMosincat/vendor-model-approval/issues/5). Week 2 will use these rules.
 
 [Roadmap](../../../README.md#four-month-roadmap) · [Design](design.md) · [Task list](tasks.md)
+
+## Week 4 · Proposed UI handoff
+
+[Paul’s field definitions and acceptance checks](../../../notes/Development/Week-04/Paul/README.md) · [Example responses](../../../notes/Development/Week-04/Paul/examples.json)
+
+Pending joint review. A missing or mismatched version blocks evaluation and omits all performance counts. A matching version with incomplete evidence requires Review and also omits counts. Mustafa will confirm the prediction mapping and report fields before the team finalizes this interface.

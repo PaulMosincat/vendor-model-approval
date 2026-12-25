@@ -84,3 +84,11 @@ Paul confirmed both partners agree. [Comparison and Week 4 checks](Development/W
 Keep the dashboard and guided evidence review together. Both designs cover approval, a wrong version, an above-limit update and missing baseline evidence. The combined UI is pending. Next, Paul defines the response fields and Mustafa maps them to test cases.
 
 `python -m pytest -q` stopped during collection with five errors under tools/whisper/tests. This was a document and prototype comparison. No application tests passed in that run.
+
+## Week 4 · Paul’s response contract ready for review
+
+[OpenSpec proposal](../openspec/changes/vendor-approval-workflow/proposal.md) · [UI fields and examples](Development/Week-04/Paul/README.md)
+
+Paul proposed one response for the UI and report. Mustafa should check baseline and prediction mappings, missing values and export fields. Joint agreement is pending.
+
+`python -B notes/Development/Week-04/Paul/check_contract.py` passed all four tests across ten examples and invalid variants. `python -m pytest -q` stopped during collection with five errors in tools/whisper/tests. Service and browser integration checks remain open.

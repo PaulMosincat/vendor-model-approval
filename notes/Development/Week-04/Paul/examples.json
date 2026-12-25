@@ -1,0 +1,252 @@
+{
+  "T02": {
+    "synthetic": true,
+    "review": "Online bank transfers",
+    "run_id": "acac29dc-a579-4c62-bd53-b56bfbd0c47d",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v1"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Mismatch"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Not evaluated",
+    "decision": "Block",
+    "reason": "The bank requested fraud-v2 and received fraud-v1.",
+    "next_action": "Request a new run with fraud-v2."
+  },
+  "T06": {
+    "synthetic": true,
+    "review": "ATM withdrawals",
+    "run_id": "e1c0cc12-0ac2-4bc6-a596-e79912b72e26",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": null
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Missing"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Not evaluated",
+    "decision": "Block",
+    "reason": "The vendor omitted the version.",
+    "next_action": "Request the version and rerun."
+  },
+  "T04": {
+    "synthetic": true,
+    "review": "Wire transfers",
+    "run_id": "5b65382e-cc0e-48a8-a35f-04f6364bd6ec",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Not evaluated",
+    "decision": "Review",
+    "reason": "Baseline results are missing.",
+    "next_action": "Obtain predictions for the current model."
+  },
+  "T08b": {
+    "synthetic": true,
+    "review": "Prepaid card top-ups",
+    "run_id": "1b25ccf6-3130-47cc-804f-3230d4fb7699",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": null,
+    "evaluation_status": "Not evaluated",
+    "decision": "Review",
+    "reason": "The bank limit is missing.",
+    "next_action": "Ask the bank to set a limit."
+  },
+  "S05a": {
+    "synthetic": true,
+    "review": "Direct debits",
+    "run_id": "1f10b548-c7d5-466c-8be5-24521501e414",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Not evaluated",
+    "decision": "Review",
+    "reason": "A case ID is duplicated.",
+    "next_action": "Correct the duplicate and rerun."
+  },
+  "T03": {
+    "synthetic": true,
+    "review": "Card payments",
+    "run_id": "5ca9d9c5-66b7-47ea-82b1-af3d5c180faf",
+    "batch_id": "SYN-100",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Evaluated",
+    "decision": "Block",
+    "reason": "The update missed 4 cases, 2 above the bank limit of 2.",
+    "next_action": "Request a corrected update.",
+    "aggregate_counts": {
+      "baseline": {
+        "misses": 1,
+        "false_alarms": 0
+      },
+      "requested": {
+        "misses": 4,
+        "false_alarms": 0
+      }
+    }
+  },
+  "T10": {
+    "synthetic": true,
+    "review": "Contactless payments",
+    "run_id": "1f1ca967-53ca-4763-af0e-cd32aac8e4e4",
+    "batch_id": "SYN-10",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Evaluated",
+    "decision": "Review",
+    "reason": "Misses increased from 1 to 2.",
+    "next_action": "Investigate the additional miss.",
+    "aggregate_counts": {
+      "baseline": {
+        "misses": 1,
+        "false_alarms": 1
+      },
+      "requested": {
+        "misses": 2,
+        "false_alarms": 1
+      }
+    }
+  },
+  "T11": {
+    "synthetic": true,
+    "review": "Merchant payouts",
+    "run_id": "513c902c-a200-4b60-9bf1-054923adc14d",
+    "batch_id": "M01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2-all",
+      "reported": "fraud-v2-all"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 1,
+    "evaluation_status": "Evaluated",
+    "decision": "Review",
+    "reason": "False alarms increased from 1 to 3.",
+    "next_action": "Review legitimate payments flagged.",
+    "aggregate_counts": {
+      "baseline": {
+        "misses": 2,
+        "false_alarms": 1
+      },
+      "requested": {
+        "misses": 0,
+        "false_alarms": 3
+      }
+    }
+  },
+  "T01": {
+    "synthetic": true,
+    "review": "Debit card purchases",
+    "run_id": "e007dc70-13c1-48af-82d5-9f66d8a88bff",
+    "batch_id": "SYN-01",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Evaluated",
+    "decision": "Approve",
+    "reason": "Misses fell from 1 to 0 without more false alarms.",
+    "next_action": "Send for human sign-off.",
+    "aggregate_counts": {
+      "baseline": {
+        "misses": 1,
+        "false_alarms": 1
+      },
+      "requested": {
+        "misses": 0,
+        "false_alarms": 1
+      }
+    }
+  },
+  "T05": {
+    "synthetic": true,
+    "review": "Mobile wallet payments",
+    "run_id": "597a77ea-5ace-4404-a201-3f36866008cd",
+    "batch_id": "SYN-05",
+    "versions": {
+      "baseline": "fraud-v1",
+      "requested": "fraud-v2",
+      "reported": "fraud-v2"
+    },
+    "verification": {
+      "mode": "Simulated verification",
+      "status": "Match"
+    },
+    "bank_miss_limit": 2,
+    "evaluation_status": "Evaluated",
+    "decision": "Approve",
+    "reason": "Misses stayed at the limit of 2 and false alarms were unchanged.",
+    "next_action": "Send for human sign-off.",
+    "aggregate_counts": {
+      "baseline": {
+        "misses": 2,
+        "false_alarms": 1
+      },
+      "requested": {
+        "misses": 2,
+        "false_alarms": 1
+      }
+    }
+  }
+}
