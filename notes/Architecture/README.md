@@ -1,10 +1,14 @@
 # Merrowgate architecture
 
+**Week 6 update** · [Live scoring evidence](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-06/Paul/README.md) · [Weeks 6–12 checks](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Capabilities.md)
+
+Flask now calls the scorecards and comparison module. The JSON records provide setup fields. The diagrams below document the Week 5 starting point and the target workflow. Reports and storage remain future work.
+
 [Project overview](../../README.md) · [Database options](Database.md) · [Development tools](#development-tools) · [Week 5 evidence](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md)
 
 **Week 5 baseline.** The reviewer can use a local Flask screen. Two scorecards can also score synthetic transactions. The screen still displays fixed examples. No database, external vendor or AI agent is involved in a review.
 
-## What runs today
+## Week 5 baseline
 
 ```mermaid
 flowchart LR
@@ -27,7 +31,7 @@ flowchart LR
 | [Browser controls](https://github.com/PaulMosincat/vendor-model-approval/blob/development/static/desk.js) | Clear the previous response on change, ignore late responses and move focus to the recommendation. |
 | [Scorecards](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/Mustafa/classifiers.py) | Score each synthetic transaction. The 50-point flag threshold is separate from the bank’s limit on missed cases. |
 
-## What we need to connect
+## Target workflow
 
 ```mermaid
 flowchart TD

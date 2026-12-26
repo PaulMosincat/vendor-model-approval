@@ -4,7 +4,9 @@
 
 **Weeks 1–5 complete · Month 2 underway** · [Progress report](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Progress.md) · [Week 5 results](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md) · [Next up · Week 6](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-06/README.md)
 
-The Flask preview and two synthetic scorecards run separately on the [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development). Week 6 connects them.
+**[Expected capabilities and acceptance checks · Weeks 6–12](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Capabilities.md)**
+
+Week 6 integration is under joint review. The [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development) now scores synthetic batches through Flask. Verification still compares version names only.
 
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
