@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | SQLite | [Public domain](https://www.sqlite.org/copyright.html). Python’s [sqlite3](https://docs.python.org/3/library/sqlite3.html) works with a local file and needs no database account or separate server. | Best fit for one local Flask instance. [One writer at a time](https://www.sqlite.org/whentouse.html) is reasonable for short review saves. |
 | PostgreSQL | [No software license fee](https://www.postgresql.org/about/licence/). A hosted service can charge separately. | Prefer a shared server when several reviewers must see the same history or concurrent writes become frequent. |
+| Supabase Free (hosted PostgreSQL) | [Free tier](https://supabase.com/kb/faqs/platform/free-postgres-for-side-projects) includes 500 MB per project. [Inactive projects can pause](https://supabase.com/docs/guides/platform/free-project-pausing). | First hosted option to trial when Paul and Mustafa need the same saved decisions across devices. Keep SQLite for offline demos. |
 | MongoDB Atlas Free | [Free cluster limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/) include 0.5 GB of storage. Requires a cloud account and network access. | A candidate if flexible document structures and shared cloud access become priorities. Our fixed decision fields and offline demo do not require a hosted document store. |
 
 ## Proposed first implementation
@@ -30,3 +31,7 @@ Use a transaction for the decision and optional metrics. Reject a conflicting du
 5. Confirm whether the team needs shared history before choosing hosting. Revisit access control, retention, backup and recovery before any real-data pilot.
 
 **Status** · Proposal for team review. No database service, billing account or migration is configured by this document.
+
+## When to trial Supabase
+
+Start only when shared history is needed. Use synthetic summaries and keep database access in Flask. Before switching, save a decision on one device, reopen it on another authorized device, confirm an unrelated reviewer cannot read it, and repeat the mismatch case. No scores should be stored for a failed check. Simulate an unavailable database and verify that the UI never claims an unsaved decision was saved. Keep the local demo independent of the network.

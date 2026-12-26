@@ -81,3 +81,7 @@ The application runs independently of these tools. A Git checkout supplies the t
 | Obsidian and GitHub | Read the notes locally and share reviewed changes | [Vault home](../Home.md) and versioned Markdown |
 
 Use one focused review for routine changes. Reserve parallel reviews for separate questions, such as version handling and keyboard behavior. Keep credentials, local indexes and database files out of Git.
+
+## Engineering workflow on development
+
+Use the [project review skill](https://github.com/PaulMosincat/vendor-model-approval/blob/development/.agents/skills/engineering-review/SKILL.md) to choose one guide per task. Use pstack for impact analysis, Matt Pocock's TDD for one behavior at a time and gstack for diff review. The [Obsidian wiki](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Wiki/Index.md) keeps answers linked to evidence. Flask runs independently of these tools.
