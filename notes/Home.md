@@ -1,5 +1,7 @@
 # Vendor Model Approval · Team notebook
 
+[System architecture](Architecture/README.md) · [Plugins and tools](Architecture/README.md#development-tools) · [Free database options](Architecture/Database.md)
+
 [Start here](Start%20Here.md) · [Handoff](Handoff.md) · [Tools](Tools.md) · [Four-month roadmap](https://github.com/PaulMosincat/vendor-model-approval#four-month-roadmap)
 
 [Download Obsidian](https://obsidian.md/download), choose **Open folder as vault** and select the repository's `notes` folder. Each partner opens their own clone. No extra plugins required.

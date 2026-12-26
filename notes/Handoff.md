@@ -2,6 +2,14 @@
 
 ## Latest update
 
+[Architecture and plugins](Architecture/README.md) · [Storage proposal](Architecture/Database.md) · [OpenSpec proposal](../openspec/changes/vendor-approval-workflow/proposal.md)
+
+Week 5 components run separately on development. Next, connect the version gate and scoring. Decide whether review history must survive a restart before adding SQLite.
+
+Both diagrams rendered and the architecture links resolved. On main, `python -m pytest -q` collected no tests. On development, `python -m pytest -q tests notes/Development/Week-04/Paul/check_contract.py notes/Development/Week-04/Mustafa/test_handoff.py notes/Development/Week-05/Mustafa/test_classifiers.py` passed 20 tests and 77 subtests.
+
+## Earlier setup
+
 - **Goal:** Prepare the shared agent workflow before building the wireframe.
 - **Changed:** OpenSpec is configured for Codex and Claude Code. The initial prototype was removed.
 - **Verified:** Codex and Claude Code project skills are present.

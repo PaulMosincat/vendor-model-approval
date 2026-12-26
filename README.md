@@ -1,5 +1,7 @@
 # Vendor Model Approval
 
+[System architecture](notes/Architecture/README.md) · [Plugins and tools](notes/Architecture/README.md#development-tools) · [Free database options](notes/Architecture/Database.md)
+
 **Weeks 1–5 complete · Month 2 underway** · [Progress report](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Progress.md) · [Week 5 results](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md) · [Next up · Week 6](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-06/README.md)
 
 The Flask preview and two synthetic scorecards run separately on the [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development). Week 6 connects them.
