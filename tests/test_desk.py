@@ -40,3 +40,36 @@ def test_unknown_review_and_vendor_override():
     assert client.post("/preview/unknown").status_code == 404
     html = client.post("/preview/card-payments", data={"bank_miss_limit": 99}).text
     assert "Block" in html and "Bank miss limit · 2" in html
+
+
+def test_version_failures_skip_comparison_and_recommendation(monkeypatch):
+    import app as desk
+
+    def forbidden(*args):
+        raise AssertionError("Evaluation must not run")
+
+    monkeypatch.setitem(desk.SCORING["evaluate"].__globals__, "compare_verified", forbidden)
+    monkeypatch.setattr(desk, "recommend", forbidden)
+    client = app.test_client()
+    for slug in ("online-transfers-domestic", "atm-withdrawals"):
+        response = client.post("/preview/" + slug)
+        assert response.status_code == 200
+        assert "Block" in response.text and "Failed" in response.text
+        assert "Not evaluated" in response.text
+        assert all(x not in response.text for x in ("<table", "R001", "aggregate_counts", "scores"))
+
+
+def test_live_decision_ignores_saved_outcome(monkeypatch):
+    import app as desk
+
+    row = EXAMPLES["T03"]
+    monkeypatch.setitem(row, "decision", "Approve")
+    monkeypatch.setitem(row, "aggregate_counts", {})
+    client = app.test_client()
+    html = client.post("/preview/card-payments").text
+    assert "Block" in html and "missed 4 cases" in html
+    monkeypatch.setitem(row, "bank_miss_limit", 4)
+    html = client.post("/preview/card-payments").text
+    assert "Review" in html and "Misses increased from 1 to 4" in html
+    assert desk.recommend(dict(baseline=dict(misses=1, false_alarms=0),
+                               requested=dict(misses=3, false_alarms=1)), 2)[0] == "Block"

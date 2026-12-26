@@ -2,7 +2,9 @@
 
 **Weeks 1–5 complete · Month 2 underway** · [Progress report](notes/Development/Progress.md) · [Week 5 results](notes/Development/Week-05/README.md) · [Next up · Week 6](notes/Development/Week-06/README.md)
 
-The Flask preview and two synthetic scorecards run separately on the [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development). Week 6 connects them.
+**[Expected capabilities and acceptance checks · Weeks 6–12](notes/Development/Capabilities.md)**
+
+Week 6 integration is under joint review. The [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development) now scores synthetic batches through Flask. Verification still compares version names only.
 
 **Week 1** · [Paul’s proposal](notes/Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](notes/Development/Week-01/Mustafa/Fraud%20rules.md)
 

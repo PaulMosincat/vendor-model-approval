@@ -1,6 +1,12 @@
 # Handoff
 
-## Current · Week 5 jointly approved
+## Week 6 · Integration tested, awaiting joint review
+
+[Capabilities](Development/Capabilities.md) · [Test commands and outcomes](Development/Week-06/Paul/README.md) · [OpenSpec](../openspec/changes/vendor-approval-workflow/tasks.md)
+
+The input-change check now passes. Review the live sequence together. The focused suite passed 30 tests and 113 subtests. `python -m pytest -q` still stops on five Whisper collection errors.
+
+## Week 5 jointly approved
 
 [Progress through Week 5](Development/Progress.md) · [Joint review](Development/Week-05/README.md) · [Next assignments](Development/Week-06/README.md)
 

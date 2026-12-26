@@ -1,12 +1,14 @@
-"""Local Week 5 preview. No scoring, external services or customer data."""
+"""Local synthetic review desk. Verification compares names only."""
+import runpy
 import json
 from pathlib import Path
 from uuid import uuid4
 
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, render_template
 
 app = Flask(__name__)
 ROOT = Path(__file__).resolve().parent / "notes/Development/Week-04"
+SCORING = runpy.run_path(str(ROOT.parent / "Week-06/Mustafa/comparison.py"))
 EXAMPLES = {}
 for source in ("Paul/examples.json", "Mustafa/additional_reports.json"):
     EXAMPLES.update(json.loads((ROOT / source).read_text(encoding="utf-8-sig")))
@@ -18,10 +20,12 @@ NAMES = {
     "T08a": "Online transfers · international",
 }
 REVIEWS = {}
+CASE = {}
 for key in ("T03", "T01", "T02", "T04", "T05", "T06", "T07", "T08a", "T08b", "T10", "T11", "S05a"):
     example = EXAMPLES[key]
     name = NAMES.get(key, example["review"])
     slug = name.lower().replace(" · ", "-").replace(" ", "-")
+    CASE[slug] = key
     REVIEWS[slug] = (name, example)
 
 
@@ -45,21 +49,82 @@ def index():
     return render_template("index.html", reviews={k: setup(k) for k in REVIEWS})
 
 
+def inputs(case, info):
+    """Change private inputs for negative controls, never the expected decision."""
+    batch = info["batch"]
+    labels = SCORING["bank_labels"](batch)
+    baseline = SCORING["model_batch"](batch, info["baseline"])
+    if case == "T11":
+        candidate = dict(batch_id=batch, version="fraud-v2-all",
+                         rows=[[key, 1] for key, _ in labels["rows"]])
+    else:
+        candidate = SCORING["model_batch"](batch, SCORING["UPDATE"])
+    if case == "T02":
+        candidate = baseline
+    elif case == "T06":
+        candidate["version"] = None
+        baseline = None
+    elif case == "T04":
+        baseline = None
+    elif case == "T07":
+        candidate["rows"][-1][0] = "R999"
+    elif case == "T08a":
+        labels["rows"][0] = (labels["rows"][0][0], None)
+    elif case == "S05a":
+        candidate["rows"].append(candidate["rows"][0])
+    return labels, baseline, candidate
+
+
+def recommend(counts, limit):
+    old, new = counts["baseline"], counts["requested"]
+    if new["misses"] > limit:
+        return ("Block", f"The update missed {new['misses']} cases, {new['misses'] - limit} above the bank limit of {limit}.",
+                "Request a corrected update.")
+    increases = [
+        f"{title} increased from {old[key]} to {new[key]}."
+        for key, title in [("misses", "Misses"), ("false_alarms", "False alarms")]
+        if new[key] > old[key]
+    ]
+    if increases:
+        return "Review", " ".join(increases), "Investigate the regression before release."
+    reason = "Within the bank limit. Neither count increased."
+    if new["misses"] < old["misses"]:
+        reason = f"Misses fell from {old['misses']} to {new['misses']} without more false alarms."
+    elif new == old and new["misses"] == limit:
+        reason = f"Misses stayed at the limit of {limit} and false alarms were unchanged."
+    return "Approve", reason, "Send for human sign-off."
+
+
 @app.post("/preview/<slug>")
 def preview(slug):
     info = setup(slug)
-    row = REVIEWS[slug][1]
-    v = row["versions"]
-    status = "Missing" if not all((v["reported"], v["requested"])) else (
-        "Match" if v["reported"] == v["requested"] else "Mismatch")
-    if status != row["verification"]["status"]:
-        abort(409)
-    evaluated = row["evaluation_status"] == "Evaluated"
-    if evaluated and status != "Match":
-        abort(409)
-    # Render only explicitly permitted fields. Never pass a fixture to the browser.
+    labels, baseline, candidate = inputs(CASE[slug], info)
+    result = SCORING["evaluate"](info["batch"], info["limit"], info["requested"],
+                                 labels, baseline, candidate)
+    status = result["verification"]["status"]
+    counts = result.get("aggregate_counts")
+    if status != "Match":
+        counts = None
+        decision = "Block"
+        if status == "Mismatch":
+            reason = f"The bank requested {info['requested']} and received {candidate['version']}."
+        else:
+            reason = "The vendor omitted the version." if not candidate.get("version") else "Missing requested version."
+        action = "Request a corrected run with the requested version."
+    elif counts is None:
+        decision = "Review"
+        reason = {
+            "Missing or incorrect baseline.": "Baseline results are missing.",
+            "Transaction IDs do not match.": "The update covers different transactions from the baseline.",
+            "Missing or invalid value in bank labels.": "A bank label is missing.",
+            "Missing or invalid bank limit.": "The bank limit is missing.",
+            "Missing or duplicate ID in candidate predictions.": "A case ID is duplicated.",
+        }.get(result["reason"], "The comparison evidence is incomplete.")
+        action = "Correct the missing or inconsistent evidence and rerun."
+    else:
+        decision, reason, action = recommend(counts, info["limit"])
     return render_template(
         "result.html", info=info, slug=slug, run_id=uuid4(), status=status,
-        reported=v["reported"], decision=row["decision"], reason=row["reason"],
-        action=row["next_action"], counts=row["aggregate_counts"] if evaluated else None,
+        reported=candidate.get("version"), decision=decision, reason=reason,
+        action=action, counts=counts,
     )

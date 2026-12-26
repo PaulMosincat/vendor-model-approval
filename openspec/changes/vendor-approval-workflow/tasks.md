@@ -11,7 +11,7 @@
 
 - [x] 2.1 Paul sketches the four outcomes with separate verification and decision fields.
 - [x] 2.2 Verify five synthetic batches, T01–T11 reference outcomes and S05 input rules. Browser and service checks remain in the implementation tasks.
-- [ ] 2.3 Paul implements the simulated gate and tests that mismatches never evaluate performance or return scores.
+- [x] 2.3 Paul implements the simulated gate and tests that mismatches never evaluate performance or return scores.
 - [ ] 2.4 Mustafa tests exported reasons and confirms raw records and scores are absent.
 - [ ] 2.5 Both run python -m pytest -q and check keyboard navigation, focus, contrast and screen reader output. Record results in the handoff.
 

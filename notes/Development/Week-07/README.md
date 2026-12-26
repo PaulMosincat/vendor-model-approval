@@ -7,6 +7,8 @@
 | [Paul](Paul/README.md) | Display verification status and release decision separately with text labels and a reason. |
 | [Mustafa](Mustafa/README.md) | Implement approve and threshold block. Return review when the expected baseline is missing. |
 
+[Expected capability and evidence](../Capabilities.md#week-7--dynamic-recommendations)
+
 ## Shared finish check
 
 Tests cover each decision, including a score exactly at the configured limit.

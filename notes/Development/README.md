@@ -1,5 +1,7 @@
 # Weekly assignments
 
+[Expected capabilities and acceptance evidence · Weeks 6–12](Capabilities.md)
+
 [Weeks 1–5 complete](Progress.md) · [Start Week 6](Week-06/README.md)
 
 [Home](../Home.md) · [Planning board](../Board.md) · [Branch guide](../Branches.md)

@@ -87,3 +87,15 @@ The Flask screen SHALL open with synthetic setup only, offer keyboard selection 
 #### Scenario: Inspect a result
 - **WHEN** the current request completes
 - **THEN** focus the recommendation, label simulated verification separately, and omit comparison counts entirely for skipped evaluations
+
+### Requirement: Calculated review evidence
+
+The Flask service SHALL use the selected batch and scorecards for live synthetic comparisons. Demo fixtures may select fault inputs but SHALL NOT supply computed outcomes. The flag-all control remains a labeled test double.
+
+#### Scenario: Same batch with changed input
+- **WHEN** a synthetic feature changes the update prediction on SYN-01
+- **THEN** the HTTP response reflects the new count without any change to the saved example
+
+#### Scenario: Failed identity
+- **WHEN** the returned version is missing or wrong
+- **THEN** skip comparison and release rules and return Block without counts, rows or scores
