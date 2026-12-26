@@ -14,7 +14,7 @@ A week closes when the team can repeat the check, link the result and record joi
 
 ## Week 7 · Dynamic recommendations
 
-**Initial logic implemented · review pending.** [Assignments](Week-07/README.md)
+**Implementation tested · review pending.** [Assignments](Week-07/README.md)
 
 - Mustafa checks the same predictions against bank limits of two and four. Four misses versus one should move from Block to Review. A vendor override cannot change the limit.
 - Paul shows the version status, decision, reason and next action separately. Missing evidence means Review without counts. Missing version takes precedence and means Block.

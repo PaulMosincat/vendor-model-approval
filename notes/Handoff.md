@@ -147,3 +147,16 @@ Optional engineering guides are pinned. Default pytest skips third-party tools.
 - python -B notes/Development/Week-06/Paul/check_live_input.py passed. Both missed counts changed from 0 to 1.
 
 Next, check that a mismatched response contains no scores and never calls the threshold evaluator.
+
+## Week 7 | Dynamic recommendations
+
+[Decision matrix and screenshots](Development/Week-07/README.md) | [OpenSpec](../openspec/changes/vendor-approval-workflow/proposal.md)
+
+Codex split policy tests and read-only review. Antigravity reported two native Swarm checks for precedence and the exact limit. Its boundary result maps to Approve under the project vocabulary. Claude review was unavailable because the minimized Chrome window could not be controlled.
+
+- python -m pytest -q tests/test_missing_response.py reproduced four failures before the fix. All four passed in the final suite.
+- python -m pytest -q passed 34 tests and 77 subtests.
+- openspec.cmd validate vendor-approval-workflow --strict passed.
+- node tests/review.cjs passed against Flask on port 5055, including keyboard, stale response, narrow width and automated axe checks. Manual screen reader review remains open.
+
+Next, both partners review the linked matrix before closing the week.

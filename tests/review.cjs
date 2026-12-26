@@ -20,6 +20,26 @@ await p.selectOption('#choice','card-payments');await p.click('#run')
 await p.selectOption('#choice','online-transfers-domestic');await p.click('#run');await run()
 let late=p.waitForResponse(r=>r.url().endsWith('card-payments'));release();await (await late).finished();await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
 assert.match(await p.innerText('#verification'),/Failed/);assert.equal(await p.locator('table').count(),0)
+for (const [slug,decision,status,counts] of [
+  ['card-payments','Block','Passed',1],
+  ['online-transfers-domestic','Block','Failed',0],
+  ['wire-transfers','Review','Passed',0],
+  ['mobile-wallet-payments','Approve','Passed',1],
+  ['merchant-payouts','Review','Passed',1]
+]) {
+  await p.selectOption('#choice',slug)
+  await p.click('#run')
+  await run()
+  assert.equal(await p.locator('.outcome').getAttribute('data-slug'),slug)
+  assert((await p.innerText('#decision')).startsWith(decision+' ·'))
+  assert((await p.innerText('#verification')).includes('Simulated verification · '+status))
+  assert.match(await p.innerText('#why'),/^Reason · .+/)
+  assert.match(await p.innerText('#next-action'),/^Next action · .+/)
+  assert.equal(await p.locator('table').count(),counts)
+  await axe()
+  if(process.env.WEEK7_EVIDENCE)
+    await p.locator('.outcome').screenshot({path:process.env.WEEK7_EVIDENCE+'/'+slug+'.png'})
+}
 for(let width of [900,390,320]){
 await p.setViewportSize({width,height:800})
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)

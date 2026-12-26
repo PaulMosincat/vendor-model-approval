@@ -103,13 +103,16 @@ def preview(slug):
                                  labels, baseline, candidate)
     status = result["verification"]["status"]
     counts = result.get("aggregate_counts")
+    reported = candidate.get("version") if isinstance(candidate, dict) else None
+    if not isinstance(reported, str) or not reported.strip():
+        reported = None
     if status != "Match":
         counts = None
         decision = "Block"
         if status == "Mismatch":
             reason = f"The bank requested {info['requested']} and received {candidate['version']}."
         else:
-            reason = "The vendor omitted the version." if not candidate.get("version") else "Missing requested version."
+            reason = "The vendor omitted the version." if reported is None else "Missing requested version."
         action = "Request a corrected run with the requested version."
     elif counts is None:
         decision = "Review"
@@ -125,6 +128,6 @@ def preview(slug):
         decision, reason, action = recommend(counts, info["limit"])
     return render_template(
         "result.html", info=info, slug=slug, run_id=uuid4(), status=status,
-        reported=candidate.get("version"), decision=decision, reason=reason,
+        reported=reported, decision=decision, reason=reason,
         action=action, counts=counts,
     )

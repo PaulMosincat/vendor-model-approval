@@ -6,6 +6,6 @@ Display verification status and release decision separately with text labels and
 
 ## Progress
 
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
+- [x] [UI checks](../../../../tests/review.cjs)
+- [x] Chrome verified labels, focus, counts and axe checks across five outcomes. See the [captures](../README.md).
 - [ ] Ask Mustafa to review and link the review.
