@@ -16,3 +16,5 @@ Use Graphify on demand for questions that span several files. Treat the graph as
 ## Optional local tools
 
 Read notes/Tools.md when a task needs captions or a local coding fallback. The upstream sources are pinned in tools/whisper and tools/opencode. Load only the submodule needed for the task and use existing local installations when available. Run Whisper locally for captions. Use OpenCode with a local Ollama model for a separate coding session, then review its diff and run the relevant tests. A Codex usage limit requires starting that separate session. Keep upstream tool source changes out of ordinary project work.
+
+For a focused impact, TDD or diff review, see .agents/skills/engineering-review/SKILL.md. Use one guide per question.

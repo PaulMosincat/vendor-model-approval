@@ -4,3 +4,12 @@
 [submodule "tools/whisper"]
 	path = tools/whisper
 	url = https://github.com/openai/whisper.git
+[submodule "tools/gstack"]
+	path = tools/gstack
+	url = https://github.com/garrytan/gstack.git
+[submodule "tools/cursor-plugins"]
+	path = tools/cursor-plugins
+	url = https://github.com/cursor/plugins.git
+[submodule "tools/matt-skills"]
+	path = tools/matt-skills
+	url = https://github.com/mattpocock/skills.git

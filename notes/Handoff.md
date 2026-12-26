@@ -137,3 +137,13 @@ Paul’s preview uses fixed examples. Mustafa can test the walkthrough and suppl
 Merged the [two scorecards](Development/Week-05/Mustafa/README.md). Both scored all 124 synthetic transactions. The Flask preview still uses the fixed records. Next, jointly review the walkthrough before connecting the two workstreams.
 
 `python -m pytest -q tests notes/Development/Week-04/Paul/check_contract.py notes/Development/Week-04/Mustafa/test_handoff.py notes/Development/Week-05/Mustafa/test_classifiers.py` passed 20 tests and 77 subtests.
+
+## Week 6 engineering setup
+
+[Approval proposal](../openspec/changes/vendor-approval-workflow/proposal.md) | [Knowledge base](Wiki/Index.md)
+
+Optional engineering guides are pinned. Default pytest skips third-party tools.
+- python -m pytest -q returned 26 passed, 77 subtests passed.
+- python -B notes/Development/Week-06/Paul/check_live_input.py passed. Both missed counts changed from 0 to 1.
+
+Next, check that a mismatched response contains no scores and never calls the threshold evaluator.

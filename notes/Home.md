@@ -46,3 +46,5 @@ Pull the latest changes. Duplicate a template in its folder and rename the copy,
 Update [Handoff](Handoff.md) with the next action. Review the diff, commit the relevant Markdown files on your branch, push and open a pull request. Saving in Obsidian alone keeps the edit local. After merge, your partner pulls main.
 
 This repository is public. Use synthetic cases only. Keep credentials, private meeting details and unredacted screenshots out of the vault.
+
+[Approval desk knowledge base](Wiki/Index.md) - decisions, evidence and open checks.
