@@ -1,6 +1,31 @@
 # Project tools
 
-Use these tools as each milestone comes up. The Flask demo runs independently of them.
+## Run Merrowgate
+
+From your clone of the repository, use PowerShell and your own Python environment. Save any local work before switching branches.
+
+~~~powershell
+git switch development
+git pull --ff-only
+python -m pip install -r requirements.txt
+python -m flask --app app run
+~~~
+
+Open [About](http://127.0.0.1:5000/about) or use the port displayed by Flask. Leave the terminal running. Stop it with Ctrl+C. SQLite comes with Python. History is stored in `~/.merrowgate/reviews.sqlite3` by default. For a separate test database set `$env:MERROWGATE_DB = Join-Path $env:TEMP 'merrowgate-review.sqlite3'` before launching Flask. Keep this setting for the restart test.
+
+## Development tools for Weeks 7 and 8
+
+| Tool | When to use it |
+| --- | --- |
+| Python, Flask and a browser | Run [Week 7 decisions](Development/Week-07/README.md) and [Week 8 history](Development/Week-08/README.md). No AI account is needed. |
+| pytest | Install separately with `python -m pip install pytest`. Run `python -m pytest -q` from the repository root. |
+| Chrome, Node, Playwright and axe-core | Optional keyboard, navigation and automated accessibility checks. See [browser setup](Development/Workflow.md#browser-checks). |
+| OpenSpec | Read the agreed behavior before making changes. |
+| Obsidian | Open the repository's notes folder as a vault. Follow Development → Week-07 or Week-08 → README. Commit Markdown changes to share them. |
+| Codex, Claude and Impeccable | Optional implementation and design reviews. Use the [weekly workflow](Development/Workflow.md) to avoid repeating work. |
+| Antigravity Swarm | Optional independent checks for separate policy questions. |
+
+## Other project tools
 
 | Milestone | Tool | Use it for |
 | --- | --- | --- |

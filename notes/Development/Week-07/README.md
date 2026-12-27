@@ -1,8 +1,20 @@
-# Week 7 | Should the bank release the update?
+# Week 7 · How Merrowgate decides
 
-**Implementation tested. Joint review pending.** [Paul](Paul/README.md) | [Mustafa](Mustafa/README.md) | [Workflow](../Workflow.md) | [Acceptance checks](../Capabilities.md#week-7--dynamic-recommendations)
+**Tested · Joint approval pending** · [Paul](Paul/README.md) · [Mustafa](Mustafa/README.md) · [Week 8](../Week-08/README.md) · [Acceptance checks](../Capabilities.md#week-7--dynamic-recommendations)
 
-A matching version lets the bank evaluate performance. It cannot authorize release on its own. Verification is simulated by comparing version strings. Approve sends a recommendation for human sign-off.
+Merrowgate helps a bank decide whether to use a vendor’s updated fraud detector. We test the old and new versions on the same fictional payments. A person makes the final release decision.
+
+## Start with Card payments
+
+Open **Vendor review → Card payments → Run comparison**. The current model misses one fraud case. The update misses four. The bank allows two. The reported version matches, so **Simulated verification passes**. The update still gets **Block** because it missed too much fraud.
+
+Now run **Online transfers · domestic**. This time the version is wrong. The app blocks the update before it compares performance. You should see no counts. A matching name alone cannot prove which program ran.
+
+## How to read the results
+
+- **Missed fraud** means a fraudulent payment slipped through.
+- **False alarm** means the model flagged a legitimate payment.
+- **Approve** sends the update for human sign-off. **Review** asks someone to investigate. **Block** means keep the update out of use.
 
 ## Decision matrix
 
@@ -22,6 +34,20 @@ A missing vendor response used to trigger a server error. Four new failure cases
 
 With the same four misses against one previously, raising the bank limit from two to four changes Block to Review. Two unchanged misses at a limit of two qualify for Approve. A vendor cannot set the bank limit.
 
-## Partner review
+## Partner checks
 
-Paul checks the counts disappear when switching from Card payments to Domestic transfers. Mustafa checks the two different results at the exact limit. Record joint approval here after both checks. [Test results](../../Handoff.md)
+- [ ] Paul switches from Card payments to Domestic transfers and confirms the previous figures disappear.
+- [ ] Mustafa checks Mobile wallet payments against Contactless payments. Both updates reach the limit of two. Unchanged misses qualify for Approve, while a rise from one to two requires Review.
+- [ ] Both record the observed outcomes and link the joint review in [Handoff](../../Handoff.md).
+
+## Tools and evidence
+
+[Launch instructions](../../Tools.md#run-merrowgate) · [Decision code](../../../app.py) · [Policy tests](../../../tests/test_week7.py) · [Missing response tests](../../../tests/test_missing_response.py)
+
+Run from the repository root with pytest installed.
+
+~~~powershell
+python -m pytest -q tests/test_desk.py tests/test_week7.py tests/test_missing_response.py
+~~~
+
+The linked screenshots show the earlier Week 7 layout. Week 8 adds the bridge and saved history. The decision rules are unchanged.

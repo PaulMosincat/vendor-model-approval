@@ -203,3 +203,13 @@ Next, compare Card payments and Domestic transfers. Both block for different rea
 - openspec.cmd validate local-review-history --strict passed.
 
 Next, have a first-time reviewer explain the decision without coaching.
+
+### Partner walkthrough for Weeks 7 and 8
+
+[Decision guide](Development/Week-07/README.md) · [Restart walkthrough](Development/Week-08/README.md) · [Setup](Tools.md#run-merrowgate) · [Proposal](../openspec/changes/local-review-history/proposal.md)
+
+- python -m pytest -q tests/test_desk.py tests/test_week7.py tests/test_missing_response.py passed 14 tests.
+- python -m pytest -q tests/test_history.py passed 4 tests.
+- python -m pytest -q passed 38 tests and 77 subtests.
+
+Mustafa should record his own observations and access rules before joint sign-off.
