@@ -15,3 +15,5 @@ Adapted from [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf55591
 [Week 7 decision matrix](../Development/Week-07/README.md) explains why meeting the limit can still require Review. The baseline determines whether performance declined.
 
 [Week 8](../Development/Week-08/README.md) adds local history. [Weeks 17–20](../Development/CryptoLab.md) separate receipt authentication, encrypted scoring and proof verification.
+
+[About story](../../templates/about.html) follows one vendor update from a matching name to a blocked recommendation.

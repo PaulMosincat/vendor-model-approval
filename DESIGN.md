@@ -1,2 +1,2 @@
-# The gate ledger
-A bank review workspace with ink navy navigation, engraved bridge lines, teal actions and cool white paper. Use serif page headings, sans controls and tabular figures. Label each outcome with words and a distinct symbol. Keep verification and recommendation in two connected steps. Collapse navigation to a horizontal row on small screens. Separate inputs from historical evidence.
+# The crossing
+Use a navy bridge at dusk to introduce the bank reviewer’s decision. A waterline marks the miss limit. Use warm paper, navy and coral in roughly 60/30/10 proportions. Keep teal for workspace actions and pair status colors with explicit text. Use serif headlines, sans controls, tabular counts and horizontal navigation. Keep verification separate from the recommendation and human sign-off.

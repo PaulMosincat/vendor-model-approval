@@ -232,3 +232,7 @@ The About page now introduces bank fraud teams to the Card payments example. The
 - openspec.cmd validate local-review-history --strict passed.
 
 Next, Paul runs the first walkthrough and Mustafa records which parts of the recommendation reviewers can explain without coaching.
+
+## About and shared navigation
+[Spec](../openspec/changes/local-review-history/specs/review-history/spec.md) · Open /about and follow one update. The comparison is visible without opening a dropdown or saving a run. The card payments link opens the actual review.
+Checks ran with python -m pytest -q (64 passed, 89 subtests) and node tests/review.cjs (keyboard, navigation and axe passed). Next, ask a reviewer to explain why the matching version was blocked.

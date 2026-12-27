@@ -41,3 +41,7 @@ The app SHALL provide an About page and accessible guidance on each review surfa
 #### Scenario: Evaluate the product before starting a review
 - **WHEN** a bank fraud or model risk lead opens About
 - **THEN** identify the intended reviewer, show a labeled synthetic comparison consistent with the running example, disclose the limits of verification and link to cases without saving a run
+
+#### Scenario: Follow a card payment update
+- **WHEN** a visitor reaches the example without opening any controls
+- **THEN** show one current miss and four proposed misses against a limit of two, explain the block and keep history unchanged until a review runs
