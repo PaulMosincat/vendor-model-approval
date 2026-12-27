@@ -1,0 +1,79 @@
+
+<!doctype html>
+<html lang="en"><head><script defer src="browser.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Merrowgate</title>
+<link rel="stylesheet" href="/vendor-model-approval/desk.css"></head>
+<body><a href="#desk" class="skip">Skip to content</a>
+
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="white" d="M1 30V2l14 12v16h-5V16L6 13v17Z"/><path fill="#68e1c4" d="M33 30V2L19 14v16h5V16L29 13v17Z"/></svg>Merrowgate</div>
+<nav aria-label="Primary">
+
+<a href="/vendor-model-approval/dashboard.html" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Dashboard</a>
+
+<a href="/vendor-model-approval/reviews.html" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 13l3 3 5-5"/></svg>Vendor review</a>
+
+<a href="/vendor-model-approval/history.html" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6 M12 7v5l3 2"/></svg>History</a>
+
+<a href="/vendor-model-approval/about.html" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 11v5m0-9v.2"/></svg>About</a>
+
+</nav>
+<div class="railfoot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg> Browser demo</div>
+</header>
+<div class="bar" role="region" aria-label="Workspace"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18"/></svg> Model risk <i>/</i> About</span></div>
+<main id="desk" class="wrap overview">
+
+<article class="about">
+<section class="opening">
+<div>
+<p class="chapter">About Merrowgate</p>
+<h1>Will the update<br><em>catch less fraud?</em></h1>
+<p>Merrowgate helps banks compare a vendor’s new fraud detection model with the one they use today, before they put the update into service.</p>
+<a href="#case">See how it works <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+<section id="case" class="story" tabindex="-1">
+<div><p class="chapter">The risk for banks</p>
+<h2>What happens when the model gets it wrong?</h2></div>
+<div><p>When you pay by card, your bank uses a fraud detection model to flag suspicious purchases. An update can change which payments it flags.</p>
+<p>If the new model misses fraud, an unauthorized purchase could go through. If it flags too many legitimate payments, a customer could find their card declined at checkout.</p></div>
+</section>
+<section class="mission story">
+<div><p class="chapter">How Merrowgate helps</p><h2>Test the change before customers feel it.</h2></div>
+<div><p>Merrowgate checks that the vendor reports the version the bank requested. That tells reviewers whether the names match. It tells them nothing about how well the update works.</p>
+<p>To find out, Merrowgate compares both models on the same payments, where the bank already knows which were fraudulent. Reviewers see what each model missed, which legitimate payments it flagged and how the results compare with bank policy.</p></div>
+</section>
+<section class="story example">
+<div><p class="chapter">Card payments demo</p>
+<h2>Should the bank accept this update?</h2>
+<p>This example uses artificial payment records. The bank allows up to two missed fraud cases in this test.</p></div>
+<div>
+<figure class="comparison">
+<figcaption>Fraud cases missed</figcaption>
+
+<div class="series"><span>Current model</span><b>1</b>
+<div aria-hidden="true"><i class="filled"></i></div></div>
+
+<div class="series"><span>Proposed update</span><b>4</b>
+<div aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></div></div>
+
+</figure>
+<p class="finding"><strong>Block the update.</strong> The new model missed four cases, three more than the current model and two above the bank’s limit. The reviewer can ask the vendor to investigate before the bank considers another release.</p>
+<a class="try" href="/vendor-model-approval/reviews.html?case=card-payments">Try the card payments review <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+</div>
+</section>
+<section id="scope" tabindex="-1">
+<div><h2>How reviews work</h2><p>Merrowgate recommends a course of action. The bank decides whether to release the update.</p></div>
+<div class="faq">
+<details open><summary>Does Merrowgate prove which model ran?</summary><p>Simulated verification compares version names. A match alone cannot prove which model ran. A connected bridge means the names match, even if the bank’s policy blocks the update.</p></details>
+<details><summary>What do Approve, Review and Block mean?</summary><p>Block means the version check failed or the update missed more fraud than allowed. Review means evidence is incomplete or either error count rose within the miss limit. Otherwise, Approve recommends human sign-off. Merrowgate never deploys the update.</p></details>
+<details><summary>Where does the evidence go?</summary><p>Each completed comparison saves a summary on this device. History includes the recommendation and reason. Individual transactions and raw predictions stay out of the saved summary.</p></details>
+</div>
+</section>
+<div class="closing"><a href="/vendor-model-approval/reviews.html?case=online-transfers-domestic">Try a version mismatch <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<a href="/vendor-model-approval/reviews.html?case=merchant-payouts">Explore false alarms <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<a href="/vendor-model-approval/reviews.html">All 12 cases <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+</article>
+
+</main></body></html>

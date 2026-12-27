@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><script defer src="browser.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model review · Merrowgate</title>
+<link rel="stylesheet" href="/vendor-model-approval/desk.css">
+<script defer src="/vendor-model-approval/desk.js"></script>
+</head>
+<body>
+<a href="#review" class="skip">Skip to review</a>
+
+<header>
+<div class="brand"><svg width="32" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="white" d="M1 30V2l14 12v16h-5V16L6 13v17Z"/><path fill="#68e1c4" d="M33 30V2L19 14v16h5V16L29 13v17Z"/></svg>Merrowgate</div>
+<nav aria-label="Primary">
+
+<a href="/vendor-model-approval/dashboard.html" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Dashboard</a>
+
+<a href="/vendor-model-approval/reviews.html" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 13l3 3 5-5"/></svg>Vendor review</a>
+
+<a href="/vendor-model-approval/history.html" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6 M12 7v5l3 2"/></svg>History</a>
+
+<a href="/vendor-model-approval/about.html" ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 11v5m0-9v.2"/></svg>About</a>
+
+</nav>
+<div class="railfoot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg> Browser demo</div>
+</header>
+<div class="bar" role="region" aria-label="Workspace"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18"/></svg> Model risk <i>/</i> Vendor review</span></div>
+<main class="wrap" id="review" tabindex="-1">
+<div class="intro"><div><h1>Vendor review</h1>
+<p>Select a case, then run the comparison to save a recommendation.</p></div>
+<a class="policy" href="#rules">View policy ↓</a></div>
+<div class="layout">
+<section class="queue" aria-labelledby="queue-title">
+<div class="line"><h2 id="queue-title">Review queue</h2><span>12</span></div>
+<label for="choice">Select a review</label>
+<select id="choice" size="12">
+<option value="card-payments" data-batch="SYN-100" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" selected>Card payments</option><option value="debit-card-purchases" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Debit card purchases</option><option value="online-transfers-domestic" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Online transfers · domestic</option><option value="wire-transfers" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Wire transfers</option><option value="mobile-wallet-payments" data-batch="SYN-05" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Mobile wallet payments</option><option value="atm-withdrawals" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >ATM withdrawals</option><option value="online-transfers-regional" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Online transfers · regional</option><option value="online-transfers-international" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Online transfers · international</option><option value="prepaid-card-top-ups" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="Missing" >Prepaid card top-ups</option><option value="contactless-payments" data-batch="SYN-10" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Contactless payments</option><option value="merchant-payouts" data-batch="M01" data-baseline="fraud-v1" data-requested="fraud-v2-all" data-limit="1" >Merchant payouts</option><option value="direct-debits" data-batch="SYN-01" data-baseline="fraud-v1" data-requested="fraud-v2" data-limit="2" >Direct debits</option>
+</select>
+</section>
+<div class="workspace">
+<section class="setup" aria-labelledby="name">
+<div class="banner"><small>Fraud detection</small><h2 id="name"></h2><div>Test batch <span id="batch"></span></div></div>
+<dl class="facts"><div><dt>Current model</dt><dd id="baseline"></dd></div><div><dt>Requested update</dt><dd id="requested"></dd></div><div><dt>Bank miss limit</dt><dd id="limit"></dd></div></dl>
+<div class="controls"><button id="run" type="button">Run comparison <span aria-hidden="true">→</span></button>
+<p>These examples use precomputed results from artificial payments. History stays in this browser.</p></div>
+<details class="help inset"><summary>What do these fields mean?</summary>
+<p>The test batch is the group of transactions both models should score. The current model is the baseline. The requested update is the vendor version the bank wants to test.</p>
+<p>The bank miss limit is the largest number of fraud cases the update may miss in that batch. Even at the limit, worse results than the baseline require review.</p>
+</details>
+</section>
+<p role="status" id="notice"></p><div id="result"></div>
+<section id="rules" tabindex="-1"><h2>Bank policy</h2>
+<ol><li><b>Check the version</b><p>Block a missing or different version. Simulated verification compares names only.</p></li>
+<li><b>Confirm the evidence</b><p>Request review if cases, labels, predictions or the bank limit are missing or inconsistent.</p></li>
+<li><b>Compare performance</b><p>Block above the miss limit. Otherwise, review any rise in misses or false alarms. Approve if neither rises.</p></li></ol>
+<p class="policy-note">Merchant payouts tests what happens when a model flags every transaction, including legitimate ones.</p>
+</section></div></div>
+<noscript>Enable JavaScript to select a review and run a comparison.</noscript>
+</main></body></html>
