@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if request.endpoint=="about" %}About{% elif completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
+<title>{% if request.endpoint=="founders" %}Founders{% elif request.endpoint=="about" %}About{% elif completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
 <link rel="stylesheet" href="/static/desk.css"></head>
 <body><a href="#desk" class="skip">Skip to content</a>
 {% include "header.html" %}
@@ -29,6 +29,7 @@
 {% include "gates.html" %}
 {% endwith %}
 <p id="next-action"><b>Next action</b> · {{latest.action}}</p>
+{% include "bridge_help.html" %}
 </section>
 {% endif %}
 {% if not archive %}

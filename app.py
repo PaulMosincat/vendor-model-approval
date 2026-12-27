@@ -54,6 +54,24 @@ def render_ledger(data, **context):
     return render_template("dashboard.html", latest=latest, **context, **data)
 
 
+@app.get("/founders")
+def founders():
+    return render_template("founders.html")
+
+
+@app.get("/history/<run_id>/receipt")
+def receipt(run_id):
+    saved = get_review(run_id)
+    if saved is None:
+        abort(404)
+    fields = ("run_id", "completed", "mode", "synthetic", "status", "reported",
+              "decision", "reason", "action", "info")
+    data = {key: saved[key] for key in fields}
+    if saved["counts"] is not None:
+        data["counts"] = saved["counts"]
+    return data, 200, {"Content-Disposition": f'attachment; filename="review-{run_id}.json"'}
+
+
 @app.get("/about")
 def about():
     return render_template("about.html")

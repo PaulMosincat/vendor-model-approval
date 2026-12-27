@@ -15,7 +15,7 @@ for name in ['desk.css','bridge.svg','crossing.svg','mark.svg']:
     shutil.copy(Path('static') / name, out)
 base = '/vendor-model-approval/'
 def links(html):
-    return re.sub(r'href="/(about|history|reviews)?(?=[?"])',
+    return re.sub(r'href="/(about|history|reviews|founders)?(?=[?"])',
                   lambda m: 'href="' + base + (m[1] or 'dashboard') + '.html', html
                   ).replace('/static/',base).replace('Local workspace','Browser demo')
 
@@ -26,9 +26,10 @@ def page(name, html):
 with tempfile.TemporaryDirectory() as tmp:
     app.config.update(DATABASE=Path(tmp)/'examples.db', TESTING=True)
     c = app.test_client()
+    page('founders',c.get('/founders').text)
     page('index',c.get('/about').text)
     page('about',c.get('/about').text)
-    page('reviews',c.get('/reviews').text.replace('Each run saves a separate result on this device.', 'These examples use precomputed results from artificial payments. History stays in this browser.'))
+    page('reviews',c.get('/reviews').text.replace('Each run saves a separate result in SQLite on this computer.', 'These examples use precomputed results from artificial payments. History stays in this browser.'))
     for name,url in [('dashboard','/'),('history','/history')]:
         html=c.get(url).text
         html=re.sub(r'<div class="empty">.*?</div>','<p class="empty">No matching reviews yet. <a href="/reviews">Choose a review</a></p>',html,flags=re.S)

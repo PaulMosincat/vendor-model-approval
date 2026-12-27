@@ -45,3 +45,11 @@ The app SHALL provide an About page and accessible guidance on each review surfa
 #### Scenario: Follow a card payment update
 - **WHEN** a visitor reaches the example without opening any controls
 - **THEN** show one current miss and four proposed misses against a limit of two, explain the block and keep history unchanged until a review runs
+
+#### Scenario: Demonstrate a saved local review
+- **WHEN** a reviewer opens a saved run and downloads its receipt
+- **THEN** read the original SQLite decision without scoring again, exclude unavailable counts and return 404 for unknown IDs
+
+#### Scenario: Explore the people and the payment example
+- **WHEN** a visitor opens About or Founders
+- **THEN** expose the founders' roles, a labeled comparison and a path to the review without saving data or advertising SQLite on Pages

@@ -2,6 +2,6 @@
 {% block content %}
 <div class="intro"><div><h1>Saved review</h1><p>{{completed[:19]|replace('T',' ')}} UTC · {{info.batch}} · Current model {{info.baseline}}</p></div>
 <a href="/history">Back to history</a></div>
-<p class="saved-note">This record shows the original comparison. Opening it leaves the saved result unchanged. The run ID identifies this exact comparison.</p>
+<p class="saved-note">Loaded from SQLite. Download the original decision and evidence without running the comparison again.</p><p><a href="/history/{{run_id}}/receipt">Download review receipt (JSON) {{icon("next")}}</a></p>
 {% include "result.html" %}
 {% endblock %}

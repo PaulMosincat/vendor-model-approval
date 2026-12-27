@@ -27,7 +27,7 @@
 <div class="banner"><small>Fraud detection</small><h2 id="name"></h2><div>Test batch <span id="batch"></span></div></div>
 <dl class="facts"><div><dt>Current model</dt><dd id="baseline"></dd></div><div><dt>Requested update</dt><dd id="requested"></dd></div><div><dt>Bank miss limit</dt><dd id="limit"></dd></div></dl>
 <div class="controls"><button id="run" type="button">Run comparison <span aria-hidden="true">→</span></button>
-<p>Each run saves a separate result on this device.</p></div>
+<p>Each run saves a separate result in SQLite on this computer.</p></div>
 <details class="help inset"><summary>What do these fields mean?</summary>
 <p>The test batch is the group of transactions both models should score. The current model is the baseline. The requested update is the vendor version the bank wants to test.</p>
 <p>The bank miss limit is the largest number of fraud cases the update may miss in that batch. Even at the limit, worse results than the baseline require review.</p>
