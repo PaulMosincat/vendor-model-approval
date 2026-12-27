@@ -219,3 +219,4 @@ Mustafa should record his own observations and access rules before joint sign-of
 [Security architecture](Security/README.md) · [Week 9](Development/Week-09/README.md) · [Local storage proposal](../openspec/changes/local-review-history/proposal.md)
 
 Mustafa starts with secret handling, firewall review and authentication. Paul checks repository protection settings and integrates account screens. These controls remain planned. All 36 weekly links were checked. Existing baseline from python -m pytest -q was 59 tests and 89 subtests passed.
+After merging Mustafa's browser header and disclosure checks (f6b3452), python -m pytest -q passed 62 tests and 89 subtests.
