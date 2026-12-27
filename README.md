@@ -2,11 +2,11 @@
 
 [System architecture](notes/Architecture/README.md) · [Plugins and tools](notes/Architecture/README.md#development-tools) · [Free database options](notes/Architecture/Database.md)
 
-**Weeks 1–5 complete · Month 2 underway** · [Progress report](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Progress.md) · [Week 5 results](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md) · [Next up · Week 6](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-06/README.md)
+**Weeks 1–5 complete · Weeks 6–7 awaiting joint review · Week 8 in progress**
 
-**[Expected capabilities and acceptance checks · Weeks 6–12](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Capabilities.md)**
+[Open the development workspace](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/README.md) · [Acceptance checks](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Capabilities.md) · [Cryptography lessons](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/CryptoLab.md)
 
-Week 6 integration is under joint review. The [development branch](https://github.com/PaulMosincat/vendor-model-approval/tree/development) now scores synthetic batches through Flask. Verification still compares version names only.
+On the development branch, run `python -m pip install -r requirements.txt` once, then `python -m flask --app app run`. Open http://127.0.0.1:5000/ and choose Vendor review. Use only synthetic data on localhost. SQLite saves recommendations under `~/.merrowgate/reviews.sqlite3`. Authentication is scheduled for Week 9.
 
 A local web app that helps a bank's risk team decide whether a vendor's fraud-model update is ready to deploy.
 
@@ -56,11 +56,9 @@ Use **Review** when verification passes but the evidence is incomplete, such as 
 | **Block a mismatched version** | The version check fails. The UI and report withhold the scores and evaluation metrics. |
 | **Block a verified regression** | The expected version passes verification, but the model exceeds the missed-fraud limit. Show the failed threshold beside the valid control run. |
 
-## Four-month roadmap
+## 20-week roadmap
 
-Work through 16 steps in order. Each step should fit about a week. Use any extra days in each four-week phase for review or catch-up. The original milestone windows ran from December 15, 2026, to April 15, 2027. Start at the first week whose finish check is still open.
-
-Paul leads the interface and verification flow. Mustafa leads scoring, approval rules, and reporting. Each person reviews the other's work before it merges.
+Paul leads full-stack engineering. Mustafa leads cybersecurity. Both review integrated behavior each week. Target a working release in Week 16, then run four weeks of applied cryptography, scaling and feedback. Experimental results stay separate from the release until verified.
 
 ### Month 1 · Agree on what to build
 
@@ -71,34 +69,41 @@ Paul leads the interface and verification flow. Mustafa leads scoring, approval 
 | ✅ [**3 · Sketch the screens**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-03/README.md) | Wireframe scenario selection, verification status, decision, and report. Annotate keyboard order and focus. | Walk through the cases with the wireframe. Check that a reviewer can find the baseline, threshold, and decision reason. | The wireframe shows all three presentation cases. A missing baseline has a clear review state. |
 | ✅ [**4 · Agree on the handoff**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-04/README.md) | Define the fields the UI receives and what a failed verification response contains. | Confirm the fields for predictions, the baseline, and the report. Turn expected outcomes into test cases. | The proposal records agreed fields and acceptance checks. Both workstreams can start independently. |
 
-### Month 2 · Build the local demo
+### Month 2 · Build the connected workspace
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
 | ✅ [**5 · Build separately**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-05/README.md) | Create the local Flask screen and accessible scenario controls. | Add the synthetic records and two small, versioned classifiers. Make their predictions reproducible. | The page opens locally, and a test confirms the same inputs produce the same scores. |
 | **6 · Connect the checks** | Add the simulated version check before rendering scores or invoking approval rules. | Count missed fraud cases and compare the candidate with the baseline on the same batch. | A matching response reaches evaluation. A mismatched response exposes neither scores nor evaluation metrics. |
 | **7 · Show the decisions** | Display verification status and release decision separately with text labels and a reason. | Implement approve and threshold block. Return review when the expected baseline is missing. | Tests cover each decision, including a score exactly at the configured limit. |
-| **8 · Run the complete workflow** | Connect the screen to the final decision output. Check keyboard operation and error states. | Review the integrated results against the hand-calculated examples and run the test suite. | One launch command starts the demo, and tests cover approve, version block, threshold block, and review. |
+| [**8 · Connected workspace**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-08/README.md) | Build dashboard, review navigation and SQLite history. Handle delayed responses and failed saves. | Map browser, Flask and storage trust boundaries. Define access roles and verify saved fields against hand counts. | Restart Flask. Reopen Approve, Review and both Block paths. Version failures have no metrics. A failed request clears stale data. |
 
-### Month 3 · Add evidence and test feasibility
-
-| Week | Paul | Mustafa | Finish check |
-| --- | --- | --- | --- |
-| **9 · Define the report** | Add a labeled export action and make it reachable by keyboard. | Export the batch reference, model versions, verification type and result, threshold, decision, and reason. | A teammate can explain the decision from the report. Default exports omit raw records and scores. |
-| **10 · Check accessibility** | Test keyboard order, visible focus, contrast, 200% text resize, and narrow-screen reflow. | Check a screen-reader walkthrough and record issues with their scenario and reproduction steps. | The team has a WCAG 2.2 AA checklist with observed results and an owner for each fix. |
-| **11 · Run the research example** | On a separate branch, attempt the smallest supported upstream encrypted-inference example on synthetic or public inputs. | Record the revision, command, machine, result, and any setup blocker. Review dependencies and the client/vendor data boundary. | The team has reproducible evidence of a working example or a specific feasibility blocker. |
-| **12 · Make the proof decision** | If the example runs, check model, batch, and result binding and record inference, proving, verification, and memory measurements. | Review the evidence and check that report fields clearly identify the verification method. | Decide whether real proof integration is feasible. Keep simulated verification as the demo path if evidence is incomplete. |
-
-### Month 4 · Make the demo ready to share
+### Month 3 · Accounts and governance
 
 | Week | Paul | Mustafa | Finish check |
 | --- | --- | --- | --- |
-| **13 · Fix what review found** | Fix accessibility and usability issues. Integrate real proofs only if Week 12 supports it. | Fix scoring or report issues and rerun the tests. Review audit fields and vendor responsibilities against the pilot checklist below. | The core cases work after the fixes. The UI and report identify the verification mode. |
-| **14 · Test from a fresh clone** | Follow the launch instructions on a clean checkout and fix missing steps. | Independently run tests and check exported reports for each scenario. | Either teammate can launch the demo and reproduce the same decisions. |
-| **15 · Rehearse the presentation** | Walk through the approval and wrong-version cases, then hand off to Mustafa. | Present the verified regression. Explain the missed-fraud limit and show the decision report. | A reviewer can explain why a model can pass verification and still be blocked. |
-| **16 · Package the final demo** | Repeat the manual accessibility checks and prepare the final walkthrough. | Collect launch steps, sample reports, test results, and notes on remaining pilot work. | A fresh clone runs locally, all demo checks pass, and the team can show the three scenarios with evidence. |
+| [**9 · Accounts and 2FA**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-09/README.md) | Build account setup, sign-in, second factor, recovery and profile screens. | Implement password hashing, authenticator enrollment, recovery codes, throttling and secure session setup. | A correct password alone cannot open a protected page. Reject invalid codes and a reused recovery code. Logout ends access. |
+| [**10 · Vendor and model registry**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-10/README.md) | Build vendor and model forms, version history, search and validated create, read, update and archive APIs. | Define roles, enforce record permissions on the server and validate submitted fields. | Register two versions. Archive one without losing old reviews. A viewer cannot edit through the UI or API. |
+| [**11 · Approval center**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-11/README.md) | Link registered versions to evaluation. Add comparison, bank policy settings and human sign-off with comments. | Enforce separation of duties, session expiry and policy ownership. Record changes as audit events. | A submitter cannot approve their own update. A policy change applies only to future runs. Reproduce an escalation. |
+| [**12 · Analytics and reports**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-12/README.md) | Filter stored outcomes by date and model. Export a report with recommendation, decision and explanation. | Check data retention, storage permissions, report access, redaction and backups. | Dashboard totals match filtered records. A blocked report omits scores. Restore a backup and compare run IDs. |
 
-For each week, link the pull request in [the handoff notes](notes/Handoff.md). Record what changed, the command or walkthrough used to verify it, and the next step.
+### Month 4 · Integration and release
+
+| Week | Paul | Mustafa | Finish check |
+| --- | --- | --- | --- |
+| [**13 · Platform integration**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-13/README.md) | Connect signup through report retrieval. Fix keyboard, mobile, error and screen reader issues. | Review session, input, CSRF and authorization controls. Recheck repaired defects. | Two test users complete a full review with no manual database edits. Document accessible operation and denied paths. |
+| [**14 · Deployment rehearsal**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-14/README.md) | Package a reproducible staging build. Measure response time on a fixed synthetic workload. | Review secrets, HTTPS, database access and rollback. Identify feasible proof libraries and their requirements. | Install on a clean machine, restore history and rehearse rollback. Keep the service local if deployment checks fail. |
+| [**15 · User acceptance**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-15/README.md) | Run a reviewer walkthrough. Fix blockers and repeat tasks without coaching. | Validate access matrix, recovery and audit records. Document residual risks. | A second reviewer can explain why a matching update was blocked and retrieve its history. Retest each fix. |
+| [**16 · Platform release**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-16/README.md) | Prepare a tagged candidate, setup guide and live demonstration of the full workflow. | Deliver a security assessment and demonstrate account recovery and denied access. | Both partners reproduce the release from a clean checkout and record a release or hold decision. Keep simulated verification labeled. |
+
+### Month 5 · Applied cryptography and validation
+
+| Week | Paul | Mustafa | Finish check |
+| --- | --- | --- | --- |
+| [**17 · Encrypted scoring lab**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-17/README.md) | Learn plaintext, ciphertext and keys. Run a library example, then score a tiny synthetic batch with integer arithmetic. | Draw the client and vendor boundary. Confirm the decryption key stays with the client and inspect sanitized outputs. | Compare each decrypted result with the plain calculation. Record the library version, time and limits. Keep the experiment separate. |
+| [**18 · Proof verification lab**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-18/README.md) | Learn what a proof statement claims. Run an available maintained verifier with its published example before adapting it. | Check whether the verifier binds model, batch and result. Test rejection of mismatched example inputs before opening outputs. | Document accepted and rejected cases and whether a proof is actually supported. If unavailable, defer integration and show the signed receipt exercise separately. |
+| [**19 · Scale and isolation**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-19/README.md) | Measure local batch sizes and concurrent review saves. Compare ordinary and experimental paths where supported. | Test role isolation across workspaces, resource limits and audit completeness. | Report timing, peak memory and errors with batch sizes. Reconcile saved counts and verify that one workspace cannot read another. |
+| [**20 · Release candidate and feedback**](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-20/README.md) | Summarize the working platform and lab results. Collect feedback in a supervised synthetic walkthrough. | Recheck security findings, key handling, recovery and each verification claim. | Both partners sign off or defer each experimental feature. Publish only reviewed evidence and document next steps. |
 
 ## Accessibility acceptance checks
 
