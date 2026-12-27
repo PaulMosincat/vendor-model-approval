@@ -76,3 +76,12 @@ The focused file passed **14 tests**. The repository suite passed **59 tests and
 For the browser suite, use [Paul’s browser setup](../../Workflow.md#browser-checks) with a new temporary database, then run `node tests/review.cjs`. Keyboard navigation, stale responses, history filters and queue navigation passed. For the four-case walkthrough, use a separate empty database and follow the [restart steps](../README.md). No personal history was used.
 
 **Pending** · Joint review with Paul and approval of the proposed permissions. The OpenSpec CLI was unavailable. No shared files or application code were changed.
+
+## Cybersecurity follow-up · Check for accidental disclosure
+
+Three additional checks passed on the Week 8 snapshot. The updated repository suite passed **62 tests and 89 subtests** with `python -m pytest -q`. The Week 8 file now contributes 17 tests.
+
+- **Browser instructions.** Check the comparison response, dashboard, review form, history list and saved detail for `Cache-Control: no-store` and the existing Content Security Policy. These are header checks. See [OWASP HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html).
+- **Private model fields.** Put a recognizable synthetic marker in the model’s score and error fields. Run T03 with a matching version and T02 with the wrong version. The marker was absent from each result, dashboard, history list, reopened detail, logical SQLite dump and captured Python logs.
+
+These tests detect regressions in existing protections. They do not prove that every field is safe or restrict who can access saved history. Account ownership and two-factor authentication remain separate work.
