@@ -14,3 +14,11 @@ Report timing, peak memory and errors with batch sizes. Reconcile saved counts a
 Joint approval pending. Record test results, remaining risks and the review link here.
 
 [Start the hands-on cryptography lessons](../CryptoLab.md)
+
+## Security · Scale and isolation
+
+[Cybersecurity stack](../../Security/README.md)
+
+[Mustafa’s controls and tests](Mustafa/README.md) · [Paul’s integration](Paul/README.md)
+
+Concurrent runs remain distinct. No account sees another workspace’s results. Report peak memory, errors and unsupported paths.

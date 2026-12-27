@@ -12,3 +12,11 @@
 A submitter cannot approve their own update. A policy change applies only to future runs. Reproduce an escalation.
 
 Joint approval pending. Record test results, remaining risks and the review link here.
+
+## Security · Session and approval integrity
+
+[Cybersecurity stack](../../Security/README.md)
+
+[Mustafa’s controls and tests](Mustafa/README.md) · [Paul’s integration](Paul/README.md)
+
+An expired session cannot approve. A submitter cannot sign off their own change. Simulated audit failure rolls back the action.

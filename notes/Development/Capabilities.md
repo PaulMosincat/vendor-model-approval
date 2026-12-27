@@ -1,5 +1,7 @@
 # Weeks 6–20 · What must work
 
+[Cybersecurity stack · Weeks 9–20](../Security/README.md)
+
 [All weeks](README.md) · [Field agreement](Week-04/README.md) · [Current architecture](https://github.com/PaulMosincat/vendor-model-approval/blob/main/notes/Architecture/README.md)
 
 A week closes when the team can repeat the check, link the result and record joint approval. A passing example alone does not establish a working capability. Keep a failed check visible until it is resolved.

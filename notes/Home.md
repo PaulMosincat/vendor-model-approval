@@ -1,5 +1,7 @@
 # Vendor Model Approval · Team notebook
 
+[Cybersecurity stack · Weeks 9–20](Security/README.md)
+
 **Current status** · [Weeks 1–5 complete](Development/Progress.md) · [Week 5 joint review](Development/Week-05/README.md) · [Week 6 assignments](Development/Week-06/README.md)
 
 **Week 1** · [Paul’s proposal](Development/Week-01/Paul/Proposal.md) · [Mustafa’s fraud rules](Development/Week-01/Mustafa/Fraud%20rules.md)

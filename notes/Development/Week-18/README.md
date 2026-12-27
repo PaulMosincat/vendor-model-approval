@@ -14,3 +14,11 @@ Document accepted and rejected cases and whether a proof is actually supported. 
 Joint approval pending. Record test results, remaining risks and the review link here.
 
 [Start the hands-on cryptography lessons](../CryptoLab.md)
+
+## Security · Proof verification lab
+
+[Cybersecurity stack](../../Security/README.md)
+
+[Mustafa’s controls and tests](Mustafa/README.md) · [Paul’s integration](Paul/README.md)
+
+Record valid and invalid example results. Without a supported end-to-end verifier, defer integration and retain simulated verification.

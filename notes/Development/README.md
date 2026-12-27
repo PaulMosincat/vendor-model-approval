@@ -1,5 +1,7 @@
 # Weekly assignments
 
+[Cybersecurity stack · Weeks 9–20](../Security/README.md)
+
 [Expected capabilities and acceptance evidence · Weeks 6–20](Capabilities.md)
 
 [Weeks 1–5 complete](Progress.md) · [Start Week 8](Week-08/README.md)

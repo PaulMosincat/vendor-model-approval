@@ -12,3 +12,11 @@
 Register two versions. Archive one without losing old reviews. A viewer cannot edit through the UI or API.
 
 Joint approval pending. Record test results, remaining risks and the review link here.
+
+## Security · Access to vendor records
+
+[Cybersecurity stack](../../Security/README.md)
+
+[Mustafa’s controls and tests](Mustafa/README.md) · [Paul’s integration](Paul/README.md)
+
+Two submitters see only their own summaries. A reviewer sees assigned records. An administrator gets no automatic case access. A missing CSRF token prevents a write.

@@ -1,5 +1,7 @@
 # Project tools
 
+[Cybersecurity stack · Weeks 9–20](Security/README.md)
+
 ## Run Merrowgate
 
 From your clone of the repository, use PowerShell and your own Python environment. Save any local work before switching branches.

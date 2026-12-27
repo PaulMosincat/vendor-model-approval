@@ -213,3 +213,9 @@ Next, have a first-time reviewer explain the decision without coaching.
 - python -m pytest -q passed 38 tests and 77 subtests.
 
 Mustafa should record his own observations and access rules before joint sign-off.
+
+## Security planning · Weeks 9–20
+
+[Security architecture](Security/README.md) · [Week 9](Development/Week-09/README.md) · [Local storage proposal](../openspec/changes/local-review-history/proposal.md)
+
+Mustafa starts with secret handling, firewall review and authentication. Paul checks repository protection settings and integrates account screens. These controls remain planned. All 36 weekly links were checked. Existing baseline from python -m pytest -q was 59 tests and 89 subtests passed.

@@ -12,3 +12,11 @@
 Dashboard totals match filtered records. A blocked report omits scores. Restore a backup and compare run IDs.
 
 Joint approval pending. Record test results, remaining risks and the review link here.
+
+## Security · Data protection and recovery
+
+[Cybersecurity stack](../../Security/README.md)
+
+[Mustafa’s controls and tests](Mustafa/README.md) · [Paul’s integration](Paul/README.md)
+
+Restore the same run IDs and recommendations. A failed version has no saved metrics. A different account cannot retrieve the export. Record any encryption gap.

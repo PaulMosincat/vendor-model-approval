@@ -60,6 +60,8 @@ Use **Review** for incomplete evidence after a version match. Block above the mi
 
 ## 20-week roadmap
 
+[Cybersecurity stack and weekly controls · Weeks 9–20](notes/Security/README.md)
+
 Paul leads full-stack engineering. Mustafa leads cybersecurity. Both review integrated behavior each week. Target a working release in Week 16, then run four weeks of applied cryptography, scaling and feedback. Experimental results stay separate from the release until verified.
 
 ### Month 1 · Agree on what to build

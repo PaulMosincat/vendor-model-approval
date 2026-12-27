@@ -7,3 +7,11 @@ Measure local batch sizes and concurrent review saves. Compare ordinary and expe
 - [ ] Link the working change and repeatable test.
 - [ ] Record expected and observed results, including a failure case.
 - [ ] Link partner review.
+
+## Security · Scale and isolation
+
+[Cybersecurity stack](../../../Security/README.md)
+
+Measure timing and reconcile successful requests with stored runs. Surface failed writes clearly.
+
+**Joint check** · Concurrent runs remain distinct. No account sees another workspace’s results. Report peak memory, errors and unsupported paths.

@@ -14,3 +14,11 @@ Compare each decrypted result with the plain calculation. Record the library ver
 Joint approval pending. Record test results, remaining risks and the review link here.
 
 [Start the hands-on cryptography lessons](../CryptoLab.md)
+
+## Security · Encrypted scoring lab
+
+[Cybersecurity stack](../../Security/README.md)
+
+[Mustafa’s controls and tests](Mustafa/README.md) · [Paul’s integration](Paul/README.md)
+
+The evaluator receives no secret key. Client and reference outputs agree on the fixed examples. Keep the experiment separate from the app.
