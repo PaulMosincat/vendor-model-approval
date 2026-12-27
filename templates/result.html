@@ -1,8 +1,11 @@
+{% from "icons.html" import icon %}
 <section class="outcome {{decision|lower}}" data-slug="{{slug}}" data-run="{{run_id}}" aria-labelledby="decision">
-<small>Release recommendation</small>
-<h2 id="decision" tabindex="-1" aria-describedby="why verification next-action">{{decision}} · {{info.name}}</h2>
+<div class="gates">
+<p id="verification" class="{{'approve' if status=='Match' else 'block'}}">{{icon('Approve' if status=='Match' else 'Block')}}<b>Simulated verification · {{'Passed' if status=='Match' else 'Failed'}}</b><span>Requested {{info.requested}} · Reported {{reported or 'Missing'}}</span></p>
+<div>{{icon(decision)}}<small>Release recommendation</small>
+<h2 id="decision" tabindex="-1" aria-describedby="why verification next-action">{{decision}} · {{info.name}}</h2></div>
+</div>
 <p id="why"><b>Reason</b> · {{reason}}</p>
-<p id="verification"><b>Simulated verification · {{'Passed' if status=='Match' else 'Failed'}}</b><br>Requested {{info.requested}} · Reported {{reported or 'Missing'}}</p>
 {% if counts %}
 <table><caption>Performance · {{info.batch}}</caption>
 <thead><tr><th scope="col">Measure</th><th scope="col">Current</th><th scope="col">Update</th></tr></thead>

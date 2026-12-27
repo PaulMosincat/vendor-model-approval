@@ -173,3 +173,14 @@ Paul's dashboard, review desk and SQLite history are connected. Each completed r
 - python notes/Development/Week-17/Paul/receipt_lab.py accepted the original and rejected an edited decision and a different key.
 
 Mustafa still needs to verify storage boundaries and hand counts. Both partners must review before closing.
+
+### Week 8 interface update
+
+[History specification](../openspec/changes/local-review-history/specs/review-history/spec.md). Dashboard totals filter saved history. Queue shortcuts open the chosen case. Verification and recommendation remain separate. Claude supplied the direction and the repository Impeccable guidance informed the implementation.
+
+- python -m pytest -q passed 37 tests and 77 subtests.
+- openspec.cmd validate local-review-history --strict passed.
+- node tests/review.cjs passed with temporary SQLite storage, including axe, keyboard, delayed and failed responses, history filters and case selection.
+- Impeccable flagged flat typography. Kept the rendered 34–48px heading, 19px section titles and 15px body after desktop and mobile inspection.
+
+Next, review both partner workflows and test with a screen reader.

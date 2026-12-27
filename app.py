@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template, request
 
 app = Flask(__name__)
 app.config["DATABASE"] = os.getenv("MERROWGATE_DB") or Path.home() / ".merrowgate" / "reviews.sqlite3"
@@ -50,12 +50,18 @@ def no_cache(response):
 
 @app.get("/")
 def dashboard():
-    return render_template("dashboard.html", **overview(5))
+    return render_template("dashboard.html", queue=REVIEWS, **overview(5))
 
 
 @app.get("/history")
 def history():
-    return render_template("dashboard.html", archive=True, **overview(-1))
+    selected = request.args.get("decision", "")
+    if selected not in ("", "Approve", "Review", "Block"):
+        abort(404)
+    data = overview(-1)
+    if selected:
+        data["rows"] = [row for row in data["rows"] if row["decision"] == selected]
+    return render_template("dashboard.html", archive=True, selected=selected, **data)
 
 
 @app.get("/history/<run_id>")
@@ -74,7 +80,7 @@ def unavailable(error):
 
 @app.get("/reviews")
 def index():
-    return render_template("index.html", reviews={k: setup(k) for k in REVIEWS})
+    return render_template("index.html", active=request.args.get("case"), reviews={k: setup(k) for k in REVIEWS})
 
 
 def inputs(case, info):

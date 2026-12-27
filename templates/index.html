@@ -11,15 +11,15 @@
 <a href="#review" class="skip">Skip to review</a>
 {% include "header.html" %}
 <main class="wrap" id="review" tabindex="-1">
-<div class="intro"><div><h1>Vendor model review</h1>
-<p>Check a fraud model update against bank policy before release.</p></div>
-<a class="policy" href="#rules">Bank policy ↓</a></div>
+<div class="intro"><div><h1>Vendor review</h1>
+<p>Compare a proposed update against bank policy.</p></div>
+<a class="policy" href="#rules">View policy ↓</a></div>
 <div class="layout">
 <section class="queue" aria-labelledby="queue-title">
 <div class="line"><h2 id="queue-title">Review queue</h2><span>{{ reviews|length }}</span></div>
 <label for="choice">Select a review</label>
 <select id="choice" size="12">
-{% for slug,r in reviews.items() %}<option value="{{slug}}" data-batch="{{r.batch}}" data-baseline="{{r.baseline}}" data-requested="{{r.requested}}" data-limit="{{r.limit if r.limit is not none else 'Missing'}}" {% if loop.first %}selected{% endif %}>{{r.name}}</option>{% endfor %}
+{% for slug,r in reviews.items() %}<option value="{{slug}}" data-batch="{{r.batch}}" data-baseline="{{r.baseline}}" data-requested="{{r.requested}}" data-limit="{{r.limit if r.limit is not none else 'Missing'}}" {% if slug==active or (loop.first and active not in reviews) %}selected{% endif %}>{{r.name}}</option>{% endfor %}
 </select>
 </section>
 <div class="workspace">

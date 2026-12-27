@@ -1,3 +1,4 @@
+{% from "icons.html" import icon %}
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,25 +8,53 @@
 {% include "header.html" %}
 <main id="desk" class="wrap overview">
 {% block content %}
-<div class="intro"><div><h1>{{'Review history' if archive else 'Model risk dashboard'}}</h1>
-<p>{{total}} saved {{'run' if total==1 else 'runs'}} · Synthetic data on this device</p></div>
-<a class="start" href="/reviews">Run a review →</a></div>
+<div class="intro"><div><h1>{{'Review history' if archive else 'Review overview'}}</h1>
+<p>{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% if not archive %} · {{queue|length}} available reviews{% endif %}</p></div>
+<a class="start" href="/reviews">{{icon('plus')}} New review</a></div>
 {% if not archive %}
-<section class="summary" aria-label="Recommendations">
+<section class="summary" aria-label="Filter saved runs by recommendation">
 {% for key,label in [('Review','Needs review'),('Block','Blocked'),('Approve','Recommended for approval')] %}
-<div><span>{{label}}</span><strong>{{totals.get(key,0)}}</strong></div>
+<a class="{{key|lower}}" href="/history?decision={{key}}">
+<span>{{icon(key)}}{{label}}</span><strong>{{totals.get(key,0)}}</strong>{{icon('next')}}
+<meter aria-label="{{label}} share" min="0" max="{{total or 1}}" value="{{totals.get(key,0)}}"></meter></a>
 {% endfor %}
 </section>
+{% else %}
+<div class="filters" role="group" aria-label="Recommendation filter">
+{% for key,title in [('', 'All runs'),('Review','Review'),('Block','Block'),('Approve','Approve')] %}
+<a href="/history{% if key %}?decision={{key}}{% endif %}" {% if selected==key %}aria-current="true"{% endif %}>{{title}} {{totals.get(key,0) if key else total}}</a>
+{% endfor %}</div>
 {% endif %}
+<div class="{{'archive' if archive else 'columns'}}">
 <section class="ledger">
-<div class="line"><h2>{{'All runs' if archive else 'Latest reviews'}}</h2>
-{% if not archive %}<a href="/history">View history →</a>{% endif %}</div>
+<div class="line"><h2>{{'Saved runs' if archive else 'Recent reviews'}}</h2>
+{% if not archive %}<a href="/history">View all {{icon('next')}}</a>{% endif %}</div>
 {% for row in rows %}
-<a class="entry" href="/history/{{row.id}}"><b>{{row.name}}</b>
-<time datetime="{{row.completed}}">{{row.completed[:19]|replace('T',' ')}} UTC</time>
-<span class="tag {{row.decision|lower}}">{{row.decision}}</span></a>
-{% else %}<p>No saved reviews yet. Run a comparison to see your first recommendation here.</p>{% endfor %}
+<a class="entry" href="/history/{{row.id}}"><span><b>{{row.name}}</b>
+<time datetime="{{row.completed}}">{{row.completed[:16]|replace('T',' · ')}} UTC</time></span>
+<span class="tag {{row.decision|lower}}">{{icon(row.decision)}}{{row.decision}}</span>{{icon('next')}}</a>
+{% else %}
+<div class="empty"><svg class="papers" viewBox="0 0 158 104" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="78" cy="94" rx="64" ry="5" fill="#edf3f7"/>
+<g stroke="#8aa6b5" stroke-width="1.4"><rect x="39" y="19" width="52" height="69" rx="4" transform="rotate(-15 65 54)" fill="#edf5f9"/>
+<rect x="69" y="20" width="52" height="69" rx="4" transform="rotate(13 95 55)" fill="#daefec"/>
+<rect x="50" y="7" width="59" height="82" rx="4" stroke="#365a74" fill="white"/>
+<path d="M60 19h26m-26 6h17M60 62h37m-37 7h25m-25 7h19" stroke="#98afbe" stroke-width="2.5"/>
+<path d="M60 51l10-10 8 5 15-13" stroke="#08776f" stroke-width="3"/>
+<circle cx="104" cy="64" r="16" fill="#effcf9" stroke="#163b55" stroke-width="4"/>
+<path d="M116 76l14 14" stroke="#163b55" stroke-width="6"/>
+<path d="M97 64l5 5 9-11" stroke="#08776f" stroke-width="3"/></g></svg><h3>{{'No matching reviews' if selected else 'No saved reviews yet'}}</h3>
+{% if selected %}<a href="/history">Clear filter</a>{% else %}<p>Compare a vendor update with the current model to save your first result.</p><a href="/reviews">Choose a review {{icon('next')}}</a>{% endif %}</div>
+{% endfor %}
 </section>
-<p>Each comparison creates a saved run. Verification is simulated. Release requires human sign-off.</p>
+{% if not archive %}
+<section class="quick"><div class="line"><h2>Review queue</h2><span>{{queue|length}}</span></div>
+{% for slug,item in queue.items() %}{% if loop.index <= 5 %}
+<a href="/reviews?case={{slug}}">{{icon('card' if loop.index < 3 else 'bank')}}{{item[0]}}{{icon('next')}}</a>
+{% endif %}{% endfor %}
+<a class="all" href="/reviews">All {{queue|length}} reviews {{icon('next')}}</a></section>
+{% endif %}
+</div>
+<p class="note">Verification is simulated. Release requires human sign-off.</p>
 {% endblock %}
 </main></body></html>

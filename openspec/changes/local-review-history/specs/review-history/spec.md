@@ -14,3 +14,11 @@ The app SHALL store a unique, timestamped summary and show saved recommendations
 #### Scenario: Storage unavailable
 - **WHEN** a write fails
 - **THEN** report failure without claiming success
+
+#### Scenario: Filter recommendations
+- **WHEN** a reviewer selects a recommendation total
+- **THEN** history shows only matching saved runs and allows returning to all runs
+
+#### Scenario: Start a review from the dashboard
+- **WHEN** the reviewer selects a queue shortcut
+- **THEN** the review opens on that case without running it or changing history
