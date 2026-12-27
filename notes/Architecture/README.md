@@ -1,5 +1,7 @@
 # Merrowgate architecture
 
+[Cybersecurity stack · Weeks 9–20](Security.md)
+
 **Week 6 update** · [Live scoring evidence](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Week-06/Paul/README.md) · [Weeks 6–12 checks](https://github.com/PaulMosincat/vendor-model-approval/blob/development/notes/Development/Capabilities.md)
 
 Flask now calls the scorecards and comparison module. The JSON records provide setup fields. The diagrams below document the Week 5 starting point and the target workflow. Reports and storage remain future work.
