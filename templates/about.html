@@ -1,37 +1,44 @@
 {% extends "dashboard.html" %}
 {% block content %}
 <article class="about">
-<div class="mission">
-<h1>About Merrowgate</h1>
-<p>We help bank risk teams decide whether to release a vendor’s fraud detection update.</p>
-<a href="/reviews?case=card-payments">Try the Card payments example {{icon('next')}}</a>
+<section class="mission" aria-labelledby="pitch">
+<div class="pitch">
+<p class="audience">Merrowgate for bank fraud and model risk teams</p>
+<h1 id="pitch">Would the new model miss more fraud?</h1>
+<p>Test a vendor’s update against your current fraud model before release. See how many fraud cases each model misses, how many legitimate payments it flags and where the update falls short of bank policy.</p>
+<a class="try" href="/reviews?case=card-payments">Try the card payments example {{icon('next')}}</a>
 </div>
-<div class="story">
-<section>
-<h2>Why a version match is only the first check</h2>
-<p>A bank asks a vendor for a new fraud model. The vendor returns the expected version, but the update lets more fraud through. Another update could catch every fraud case by flagging every customer payment.</p>
-<p>Merrowgate compares the current and proposed models on the same test cases. Reviewers can see what changed, which rule applies and what to do next.</p>
+<figure class="comparison">
+<figcaption>Card payments <span>Synthetic example</span></figcaption>
+<p>Fraud cases missed</p>
+{% for name,count in [('Current model',1),('Proposed update',4)] %}
+<div class="series"><span>{{name}}</span><b>{{count}}</b></div>
+<div class="units" aria-hidden="true">{% for n in range(4) %}<i{% if n < count %} class="filled"{% endif %}></i>{% endfor %}</div>
+{% endfor %}
+<div class="verdict">{{icon('Block')}}<div><b>Block the update</b><br>The bank allows 2 misses. The update missed 4.</div></div>
+</figure>
 </section>
-<aside aria-label="Card payments example">
-<h2>Card payments</h2>
-<p>In this synthetic example the version matches. The update misses four fraud cases. The bank allows two.</p>
-<dl>{% for label,value in [('Current misses',1),('Update misses',4),('Bank limit',2)] %}
-<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{% endfor %}</dl>
-<p><b>Block</b> · Ask the vendor for a corrected update.</p>
-</aside>
-</div>
-<section class="journey">
-<h2>From a vendor update to a decision</h2>
+<section class="problem">
+<h2>The version matches. The risk still changed.</h2>
+<div><p>Imagine a vendor delivers the exact version your bank requested. On the same set of payments, the update misses three more fraud cases than the current model. Would you sign off?</p>
+<p>We built Merrowgate to help reviewers answer that question and give the vendor a specific reason when an update needs work.</p></div>
+</section>
+<section class="steps">
+<h2>How a review works</h2>
 <ol>
-<li><a href="/reviews">Check the version {{icon('next')}}</a><p>If the vendor reports a different version or omits it, the comparison stops. No performance figures appear.</p></li>
-<li><a href="/reviews#rules">Apply bank policy {{icon('next')}}</a><p>Block above the miss limit. Request review for missing evidence or worse results. Otherwise, recommend approval for human sign-off.</p></li>
-<li><a href="/history">Reopen the evidence {{icon('next')}}</a><p>History saves the recommendation, reason and next action. A person decides whether to release the model.</p></li>
+<li><h3>Check the version</h3><p>Compare the requested version with the one the vendor reports. If it’s missing or different, Merrowgate blocks the update and withholds performance results.</p><a href="/reviews?case=online-transfers-domestic">Try a version mismatch {{icon('next')}}</a></li>
+<li><h3>Weigh both kinds of error</h3><p>Flagging every payment catches fraud but also flags legitimate purchases. Compare missed fraud and false alarms against the current model on the same cases.</p><a href="/reviews?case=merchant-payouts">Try the false alarm case {{icon('next')}}</a></li>
+<li><h3>Explain the decision</h3><p>See the recommendation, the rule behind it and the next action. Reopen the saved result when a colleague asks why you held a release.</p><a href="/history">Open review history {{icon('next')}}</a></li>
 </ol>
 </section>
 <section id="scope" tabindex="-1">
-<h2>What this version can verify</h2>
-<p><b>Synthetic data</b> means the test transactions are fictional. The app computes the results locally and saves summaries on this device.</p>
-<p><b>Simulated verification</b> compares version names. A matching name alone cannot prove which model ran. Cryptographic proof of execution remains a research goal.</p>
+<div><h2>Before you try it</h2><p>This local prototype uses synthetic data. You can explore all 12 cases without uploading customer records.</p></div>
+<div class="faq">
+<details open><summary>Does Merrowgate prove which model ran?</summary><p>Simulated verification compares version names. A match alone cannot prove which model ran. A connected bridge means the names match, even if the bank’s policy blocks the update.</p></details>
+<details><summary>What do Approve, Review and Block mean?</summary><p>Block means the version check failed or the update missed more fraud than allowed. Review means evidence is incomplete or either error count rose within the miss limit. Otherwise, Approve recommends human sign-off. Merrowgate never deploys the update.</p></details>
+<details><summary>Where does the evidence go?</summary><p>Each completed comparison saves a summary on this device. History includes the recommendation and reason. Individual transactions and raw predictions stay out of the saved summary.</p></details>
+</div>
 </section>
+<div class="closing"><h2>Which update would you approve?</h2><a class="start" href="/reviews">Explore all 12 cases {{icon('next')}}</a></div>
 </article>
 {% endblock %}

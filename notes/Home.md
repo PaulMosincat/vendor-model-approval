@@ -1,5 +1,7 @@
 # Vendor Model Approval · Team notebook
 
+[Merrowgate audience, SWOT and interview guide](Research/Merrowgate%20SWOT.md)
+
 [Cybersecurity stack · Weeks 9–20](Security/README.md)
 
 **Current status** · [Weeks 1–5 complete](Development/Progress.md) · [Week 5 joint review](Development/Week-05/README.md) · [Week 6 assignments](Development/Week-06/README.md)

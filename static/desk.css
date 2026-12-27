@@ -169,31 +169,54 @@ table{font-size:13px}
 .inset{margin:0 18px 18px}
 .gate-help{margin:14px 0}
 .saved-note,.policy-note,.outcome .policy-note{font-size:14px;color:var(--muted);margin:14px 0}
-.about{margin:32px 0;line-height:1.65}
-.mission{background:#102944 url('bridge.svg') no-repeat right bottom -40px/36% auto;border-radius:16px;color:white;padding:clamp(24px,4vw,56px)}
-.mission p{font-size:clamp(18px,2vw,23px);max-width:42ch;margin:16px 0 26px;color:#e4eff7}
-.mission a{display:inline-block;background:#9cedda;color:#10213f;padding:12px 18px;border-radius:8px}
-.about h2{font:normal clamp(24px,2.2vw,32px)/1.2 Georgia,serif;letter-spacing:-.025em}
-.story{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:center;margin:32px 0}
-.about section p,.story aside p{margin-top:12px;max-width:75ch}
-.story aside{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}
-.story aside b{color:#a12b32}
-.story dl,.journey ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 0 0}
-.story dd{font-size:26px}
-.journey{border-block:1px solid var(--line);padding:28px 0;margin:30px 0}
-.journey ol{list-style:none;gap:30px}
-.journey li{padding:0;margin:0}
-.journey li p{font-size:15px}
-#scope{scroll-margin:20px}
+/* About */
+.about{margin:30px 0;line-height:1.62}
+.mission,.problem,.about #scope{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:6%}
+.mission{background:#102944;border-radius:16px;color:white;padding:clamp(26px,4vw,60px)}
+.mission h1{font-size:clamp(40px,4vw,66px);line-height:1.04;max-width:17ch;margin:18px 0}
+.mission .audience{color:#94e9d6;font-size:15px;font-weight:600}
+.pitch>p{max-width:50ch;color:#e0ebf6;font-size:17px}
+.try{display:inline-block;background:#9cedda;color:#10213f;padding:13px 18px;border-radius:8px;margin-top:26px}
+.comparison{background:#fff;color:var(--ink);margin:0;padding:clamp(20px,2.4vw,36px);border-radius:12px}
+.comparison figcaption,.series,.closing{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.comparison figcaption{font-weight:650;font-size:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.comparison figcaption span,.comparison p{color:var(--muted);font-size:14px;font-weight:500}
+.comparison p{margin:16px 0 8px}
+.series b{font-size:21px}
+.units{display:flex;gap:5px;margin:4px 0 12px}
+.units i{flex:1;height:16px;background:#e6edf2;border-radius:3px}
+.units .filled{background:var(--teal)}
+.units .filled:nth-child(n+3){background:#b6383d}
+.verdict{display:flex;align-items:flex-start;gap:10px;padding-top:16px;margin-top:22px;border-top:1px solid var(--line);font-size:14px}
+.verdict b,.verdict .icon{color:#a12b32;font-size:16px}
+.verdict .icon{margin-top:3px}
+.about h2{font:normal clamp(28px,2.6vw,40px)/1.16 Georgia,serif;letter-spacing:-.03em}
+.problem,.steps,.about #scope,.closing{padding:clamp(28px,3vw,46px) 1%}
+.problem h2{max-width:20ch}
+.problem p+p,.about #scope p{margin-top:12px}
+.steps,.about #scope,.closing{border-top:1px solid #ccd7e1}
+.steps ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;counter-reset:steps}
+.steps li{margin:24px 0 0;padding:0;display:flex;flex-direction:column;align-items:start}
+.steps li:before{counter-increment:steps;content:counter(steps,decimal-leading-zero);color:var(--teal);font:24px Georgia,serif;margin-bottom:10px}
+.steps p{margin:8px 0 16px;font-size:16px}
+.steps a{margin-top:auto}
+.about #scope{align-items:start;grid-template-columns:1fr 1.55fr}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:first-child{padding-top:0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--teal)}
+.faq summary:focus-visible{outline:3px solid #2672ce;outline-offset:4px}
+.closing{gap:18px}
 @media(max-width:960px){
-.story,.journey ol{grid-template-columns:1fr;gap:20px}
-.mission{background-position:right bottom -45px;background-size:210px auto;padding-bottom:130px}
+.mission,.problem,.about #scope,.steps ol{grid-template-columns:1fr;gap:20px}
+.steps ol{gap:0}
 nav a{gap:6px;padding-inline:9px}
 }
 @media(max-width:520px){
 nav{display:grid;grid-template-columns:1fr 1fr}
 nav a{margin:0;justify-content:center}
 .bar{flex-wrap:wrap;height:auto;padding-block:12px}
-.story aside{padding:16px}
-.story dl{gap:8px}
+.mission{padding:20px}
+.mission h1{font-size:36px}
+.pitch>p{font-size:16px}
+.comparison{padding:16px}
 }

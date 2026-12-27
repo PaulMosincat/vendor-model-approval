@@ -220,3 +220,15 @@ Mustafa should record his own observations and access rules before joint sign-of
 
 Mustafa starts with secret handling, firewall review and authentication. Paul checks repository protection settings and integrates account screens. These controls remain planned. All 36 weekly links were checked. Existing baseline from python -m pytest -q was 59 tests and 89 subtests passed.
 After merging Mustafa's browser header and disclosure checks (f6b3452), python -m pytest -q passed 62 tests and 89 subtests.
+
+## About page and audience validation
+
+[Positioning and SWOT](Research/Merrowgate%20SWOT.md) · [Review scope](../openspec/changes/local-review-history/specs/review-history/spec.md)
+
+The About page now introduces bank fraud teams to the Card payments example. The comparison is synthetic. No live loss reduction or customer demand has been measured.
+
+- python -m pytest -q passed 63 tests and 89 subtests, including the comparison against live Flask scoring.
+- node tests/review.cjs passed with temporary SQLite storage, About FAQ and case navigation. Checked layout at 320, 375, 768, 970 and 1440 pixels.
+- openspec.cmd validate local-review-history --strict passed.
+
+Next, Paul runs the first walkthrough and Mustafa records which parts of the recommendation reviewers can explain without coaching.

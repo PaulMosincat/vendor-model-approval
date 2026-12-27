@@ -37,3 +37,7 @@ The app SHALL provide an About page and accessible guidance on each review surfa
 #### Scenario: Presenting a synthetic case
 - **WHEN** a visitor opens an existing synthetic run
 - **THEN** preserve its data source and verification method even when presenting it
+
+#### Scenario: Evaluate the product before starting a review
+- **WHEN** a bank fraud or model risk lead opens About
+- **THEN** identify the intended reviewer, show a labeled synthetic comparison consistent with the running example, disclose the limits of verification and link to cases without saving a run
