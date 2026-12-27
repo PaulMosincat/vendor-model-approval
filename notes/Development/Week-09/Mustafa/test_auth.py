@@ -48,6 +48,36 @@ def enrolled(env):
     return env
 
 
+@pytest.mark.parametrize("action", ["recover", "logout-all"])
+def test_account_wide_signout(enrolled, action):
+    e = enrolled
+    other = e.app.test_client()
+    setup = send(other, "enroll", username="other-user", password=secrets.token_urlsafe(24))
+    otp = pyotp.parse_uri(setup.json["provisioning_uri"])
+    assert send(other, "confirm", code=otp.at(e.now)).status_code == 200
+
+    old, pending, current = e.client, e.app.test_client(), e.create().test_client()
+    for client in (old, pending, current):
+        assert send(client, "login", **e.credentials).status_code == 200
+    assert send(old, "verify", code=e.totp.at(e.now)).status_code == 200
+    e.now += 30
+    if action == "recover":
+        assert send(current, "verify", code="invalid").status_code == 401
+        assert profile(old).status_code == 200
+        assert send(current, "verify", code=e.codes[0]).status_code == 200
+        assert profile(current).status_code == 200
+    else:
+        assert send(pending, "logout-all").status_code == 401
+        assert profile(old).status_code == 200
+        assert send(current, "verify", code=e.totp.at(e.now)).status_code == 200
+        assert profile(old).status_code == 200
+        assert send(current, "logout-all", username="other-user").status_code == 200
+        assert profile(current).status_code == 401
+    assert profile(old).status_code == 401
+    assert send(pending, "verify", code=e.codes[1]).status_code == 401
+    assert profile(other).status_code == 200
+
+
 def test_requires_distinct_valid_keys(env, monkeypatch):
     for key in ("MERROWGATE_SESSION_KEY", "MERROWGATE_SEED_KEY"):
         with monkeypatch.context() as change:
