@@ -196,15 +196,45 @@ body:has(.about) .bar a{color:#fff}
 .about details[open]>summary::after{content:'−'}
 .about summary:hover{text-decoration:underline}
 
-.example{border-bottom:1px solid #b9bab8}
-.example h2+p,.finding{margin-top:22px}
-.comparison{margin:0}
-.series{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:16px}
-.series b{font:28px Georgia}
-.series div{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
-.filled{height:14px;background:#517389}
+
+.example{width:min(86%,1024px);margin:clamp(44px,6vw,90px) auto}
+.example h2+p{margin:18px 0 32px;max-width:66ch}
+.comparison{margin:0;padding:22px 0;border-block:1px solid #acaea9}
+.axis,.series{margin-top:18px;display:grid;grid-template-columns:11em 1fr 2em;gap:18px;align-items:center}
+.axis{display:flex;justify-content:space-between;margin:18px calc(2em + 18px) 0 calc(11em + 18px);position:relative;color:var(--muted)}
+.axis span,.axis strong{font-size:16px}
+.axis strong{position:absolute;left:50%;transform:translateX(-50%);color:var(--red);white-space:nowrap}
+.axis span:nth-child(2),.axis span:nth-child(4){position:absolute;transform:translateX(-50%)}
+.axis span:nth-child(2){left:25%}
+.axis span:nth-child(4){left:75%}
+.series b{font:32px Georgia;text-align:right;grid-column:3}
+.series div{grid-area:1/2;display:grid;grid-template-columns:repeat(4,1fr);background:#e2e4de;position:relative}
+.series div:after{content:"";position:absolute;left:50%;inset-block:-7px;border-left:2px solid var(--ink)}
+.filled{height:22px;background:#41647d;border-right:2px solid var(--paper)}
 .filled:nth-child(n+3){background:var(--red)}
+.conclusion{display:flex;align-items:center;gap:30px;justify-content:space-between;margin-top:24px}
+.finding{max-width:55ch}
 .finding strong{color:var(--red)}
+.conclusion .try{margin:0;flex-shrink:0}
+#scope{background:#eeece4}
+#scope>div>a{display:inline-block;margin-top:22px}
+@media(max-width:1000px){
+nav a{padding-inline:8px}
+nav .icon{display:none}
+.conclusion{display:block}
+.conclusion .try{margin-top:22px}
+.axis{margin-inline:0}
+.series{grid-template-columns:1fr auto;gap:6px}
+.series b{grid-column:2}
+.series div{grid-area:2/1/3/3}
+}
+@media(max-width:550px){
+header{position:relative}
+nav{justify-content:space-between}
+nav a[href$="founders"],nav a[href$="founders.html"]{position:absolute;right:4%;top:6px}
+nav a{padding-inline:1px;font-size:clamp(13px,4vw,15px)}
+.about .chapter{font-size:15px}
+}
 .mission{background:#102139;color:var(--paper)}
 .mission p a{color:#ffa38c;text-decoration:underline}
 .faq details{border-top:1px solid #b9bab8}
