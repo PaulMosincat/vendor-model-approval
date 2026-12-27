@@ -160,3 +160,40 @@ nav .icon,.bar span:first-child .icon{display:none}
 .entry{flex-wrap:wrap}
 table{font-size:13px}
 }
+
+.bar .flag{display:flex;align-items:center;gap:8px}
+.help{margin:-8px 0 22px;color:var(--muted);font-size:14px}
+.help summary{cursor:pointer;font-weight:600;color:var(--teal);width:fit-content}
+.help summary:focus-visible{outline:3px solid #2672ce;outline-offset:3px}
+.help p,.help a{display:block;max-width:74ch;margin-top:8px}
+.inset{margin:0 18px 18px}
+.gate-help{margin:14px 0}
+.saved-note,.policy-note,.outcome .policy-note{font-size:14px;color:var(--muted);margin:14px 0}
+.about{margin:32px 0;line-height:1.65}
+.mission{background:#102944 url('bridge.svg') no-repeat right bottom -40px/36% auto;border-radius:16px;color:white;padding:clamp(24px,4vw,56px)}
+.mission p{font-size:clamp(18px,2vw,23px);max-width:42ch;margin:16px 0 26px;color:#e4eff7}
+.mission a{display:inline-block;background:#9cedda;color:#10213f;padding:12px 18px;border-radius:8px}
+.about h2{font:normal clamp(24px,2.2vw,32px)/1.2 Georgia,serif;letter-spacing:-.025em}
+.story{display:grid;grid-template-columns:1.4fr 1fr;gap:6%;align-items:center;margin:32px 0}
+.about section p,.story aside p{margin-top:12px;max-width:75ch}
+.story aside{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}
+.story aside b{color:#a12b32}
+.story dl,.journey ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 0 0}
+.story dd{font-size:26px}
+.journey{border-block:1px solid var(--line);padding:28px 0;margin:30px 0}
+.journey ol{list-style:none;gap:30px}
+.journey li{padding:0;margin:0}
+.journey li p{font-size:15px}
+#scope{scroll-margin:20px}
+@media(max-width:960px){
+.story,.journey ol{grid-template-columns:1fr;gap:20px}
+.mission{background-position:right bottom -45px;background-size:210px auto;padding-bottom:130px}
+nav a{gap:6px;padding-inline:9px}
+}
+@media(max-width:520px){
+nav{display:grid;grid-template-columns:1fr 1fr}
+nav a{margin:0;justify-content:center}
+.bar{flex-wrap:wrap;height:auto;padding-block:12px}
+.story aside{padding:16px}
+.story dl{gap:8px}
+}

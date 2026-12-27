@@ -6,7 +6,7 @@
 <thead><tr><th scope="col">Measure</th><th scope="col">Current</th><th scope="col">Update</th></tr></thead>
 <tbody>{% for field,title in [('misses','Missed fraud'),('false_alarms','False alarms')] %}
 <tr><th scope="row">{{title}}</th><td>{{counts.baseline[field]}}</td><td><b>{{counts.requested[field]}}</b></td></tr>
-{% endfor %}</tbody></table><p>Bank miss limit · {{info.limit}}</p>
+{% endfor %}</tbody></table><p class="policy-note">Missed fraud means fraud the model let through. False alarms are legitimate transactions it flagged. Lower counts are better for both.</p><p>Bank miss limit · {{info.limit}}</p>
 {% else %}<p>Performance · Not evaluated</p>{% endif %}
 <p id="next-action"><b>Next action</b> · {{action}}</p><div class="ref">Run {{run_id}}</div>
 {% if not completed %}<a href="/history/{{run_id}}">View saved review</a>{% endif %}

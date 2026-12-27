@@ -2,5 +2,6 @@
 {% block content %}
 <div class="intro"><div><h1>Saved review</h1><p>{{completed[:19]|replace('T',' ')}} UTC · {{info.batch}} · Current model {{info.baseline}}</p></div>
 <a href="/history">Back to history</a></div>
+<p class="saved-note">This record shows the original comparison. Opening it leaves the saved result unchanged. The run ID identifies this exact comparison.</p>
 {% include "result.html" %}
 {% endblock %}

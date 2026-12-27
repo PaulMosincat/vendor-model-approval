@@ -1,0 +1,37 @@
+{% extends "dashboard.html" %}
+{% block content %}
+<article class="about">
+<div class="mission">
+<h1>About Merrowgate</h1>
+<p>We help bank risk teams decide whether to release a vendor’s fraud detection update.</p>
+<a href="/reviews?case=card-payments">Try the Card payments example {{icon('next')}}</a>
+</div>
+<div class="story">
+<section>
+<h2>Why a version match is only the first check</h2>
+<p>A bank asks a vendor for a new fraud model. The vendor returns the expected version, but the update lets more fraud through. Another update could catch every fraud case by flagging every customer payment.</p>
+<p>Merrowgate compares the current and proposed models on the same test cases. Reviewers can see what changed, which rule applies and what to do next.</p>
+</section>
+<aside aria-label="Card payments example">
+<h2>Card payments</h2>
+<p>In this synthetic example the version matches. The update misses four fraud cases. The bank allows two.</p>
+<dl>{% for label,value in [('Current misses',1),('Update misses',4),('Bank limit',2)] %}
+<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{% endfor %}</dl>
+<p><b>Block</b> · Ask the vendor for a corrected update.</p>
+</aside>
+</div>
+<section class="journey">
+<h2>From a vendor update to a decision</h2>
+<ol>
+<li><a href="/reviews">Check the version {{icon('next')}}</a><p>If the vendor reports a different version or omits it, the comparison stops. No performance figures appear.</p></li>
+<li><a href="/reviews#rules">Apply bank policy {{icon('next')}}</a><p>Block above the miss limit. Request review for missing evidence or worse results. Otherwise, recommend approval for human sign-off.</p></li>
+<li><a href="/history">Reopen the evidence {{icon('next')}}</a><p>History saves the recommendation, reason and next action. A person decides whether to release the model.</p></li>
+</ol>
+</section>
+<section id="scope" tabindex="-1">
+<h2>What this version can verify</h2>
+<p><b>Synthetic data</b> means the test transactions are fictional. The app computes the results locally and saves summaries on this device.</p>
+<p><b>Simulated verification</b> compares version names. A matching name alone cannot prove which model ran. Cryptographic proof of execution remains a research goal.</p>
+</section>
+</article>
+{% endblock %}

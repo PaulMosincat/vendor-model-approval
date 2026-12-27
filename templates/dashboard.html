@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
+<title>{% if request.endpoint=="about" %}About{% elif completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
 <link rel="stylesheet" href="/static/desk.css"></head>
 <body><a href="#desk" class="skip">Skip to content</a>
 {% include "header.html" %}
@@ -11,6 +11,16 @@
 <div class="intro"><div><h1>{{'Review history' if archive else 'Review overview'}}</h1>
 <p>{% if total %}{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% endif %}{% if not archive %}{% if total %} · {% endif %}{{queue|length}} available reviews{% elif not total %}No saved runs{% endif %}</p></div>
 <a class="start" href="/reviews">{{icon('plus')}} New review</a></div>
+<details class="help">
+<summary>{{'How to read history' if archive else 'How to use this dashboard'}}</summary>
+{% if archive %}
+<p>Each run is a saved comparison on this device. Filter by recommendation, then open a row to see the evidence at that time. Times are in UTC. Opening a record never reruns the model.</p>
+{% else %}
+<p>Choose a case in the review queue to set up a comparison. New review opens all 12 cases. Recent reviews lists the last five runs, including repeat comparisons.</p>
+{% if total %}<p>Select a recommendation total to filter history. Each saved run counts once, even if you compare the same model several times.</p>{% endif %}
+{% endif %}
+<a href="/about">Why Merrowgate checks model updates {{icon('next')}}</a>
+</details>
 {% if latest %}
 <section class="spotlight {{latest.decision|lower}}" aria-label="Latest saved review">
 <div class="snapshot"><span>Latest {{'matching ' if selected else ''}}review · {{latest.completed[:16]|replace('T',' ')}} UTC</span>

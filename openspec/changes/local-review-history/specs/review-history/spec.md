@@ -26,3 +26,14 @@ The app SHALL store a unique, timestamped summary and show saved recommendations
 #### Scenario: Prioritize the latest saved evidence
 - **WHEN** a reviewer opens the dashboard
 - **THEN** show the latest saved run or the latest matching run in filtered history, with separate simulated verification and recommendation, a reason and next action. Omit counts for failed checks. With no runs, offer a starting case without implying a result.
+
+### Requirement: Explain review outcomes
+The app SHALL provide an About page and accessible guidance on each review surface.
+
+#### Scenario: First visit
+- **WHEN** a visitor opens About from primary navigation
+- **THEN** explain the problem, version check, policy and human decision, and offer a case without running it
+
+#### Scenario: Presenting a synthetic case
+- **WHEN** a visitor opens an existing synthetic run
+- **THEN** preserve its data source and verification method even when presenting it

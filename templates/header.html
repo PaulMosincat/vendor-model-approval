@@ -2,10 +2,10 @@
 <header>
 <div class="brand"><svg width="32" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="white" d="M1 30V2l14 12v16h-5V16L6 13v17Z"/><path fill="#68e1c4" d="M33 30V2L19 14v16h5V16L29 13v17Z"/></svg>Merrowgate</div>
 <nav aria-label="Primary">
-{% for url,title in [('/', 'Dashboard'),('/reviews','Vendor review'),('/history','History')] %}
+{% for url,title in [('/', 'Dashboard'),('/reviews','Vendor review'),('/history','History'),('/about','About')] %}
 <a href="{{url}}" {% if request.path==url or (url=='/history' and request.endpoint=='detail') %}aria-current="page"{% endif %}>{{icon(title)}}{{title}}</a>
 {% endfor %}
 </nav>
 <div class="railfoot">{{icon('db')}} Local workspace</div>
 </header>
-<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review'}[request.endpoint] }}</span><span class="flag">Synthetic data</span></div>
+<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About'}[request.endpoint] }}</span><a class="flag" href="/about#scope">Synthetic data</a></div>

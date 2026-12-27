@@ -54,6 +54,11 @@ def render_ledger(data, **context):
     return render_template("dashboard.html", latest=latest, **context, **data)
 
 
+@app.get("/about")
+def about():
+    return render_template("about.html")
+
+
 @app.get("/")
 def dashboard():
     return render_ledger(overview(5), queue=REVIEWS)

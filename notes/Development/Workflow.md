@@ -17,3 +17,7 @@ For an authorized Antigravity Swarm run, split two independent edge cases betwee
 ## Browser checks
 
 Use local Chrome and Node with playwright-core and axe-core available to Node. Start python -m flask --app app run --port 5055 in one terminal. Use a temporary MERROWGATE_DB file for the Flask process so checks do not add runs to personal history. In a second terminal run node tests/review.cjs. Set WEEK7_EVIDENCE to a temporary folder to regenerate the five result captures. Automated checks cover selected states. Manual screen reader testing is separate.
+
+## First-time reviewer check
+
+For every new page, ask someone unfamiliar with it to explain what the page does, what each unfamiliar field means and what action comes next. Record where they hesitate. Check keyboard access and a narrow screen. For walkthroughs start at /about. Follow PRODUCT.md for accurate data and verification labels on current and historical runs.

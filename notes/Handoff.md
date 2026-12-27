@@ -194,3 +194,12 @@ Next, review both partner workflows and test with a screen reader.
 - openspec.cmd validate local-review-history --strict passed.
 
 Next, compare Card payments and Domestic transfers. Both block for different reasons. Joint review remains open.
+
+### About Merrowgate and reviewer guidance
+
+[History specification](../openspec/changes/local-review-history/specs/review-history/spec.md). Open /about and follow the Card payments example. Check version versus recommendation, then reopen History. Claude is unnecessary for this walkthrough.
+- python -m pytest -q passed 38 tests and 77 subtests.
+- node tests/review.cjs passed including About at 320px, its shortcut, field help, axe and keyboard navigation.
+- openspec.cmd validate local-review-history --strict passed.
+
+Next, have a first-time reviewer explain the decision without coaching.
