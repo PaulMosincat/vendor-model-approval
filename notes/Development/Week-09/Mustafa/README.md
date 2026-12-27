@@ -44,6 +44,13 @@ Keep pages and the API on the same HTTPS origin. Every POST needs a JSON object,
 | POST /auth/verify | code as a string, including leading zeros | Accept a fresh TOTP or one unused recovery code after the password. Rotate to a full session. |
 | GET /auth/profile | Full session cookie | Authenticated username only. |
 | POST /auth/logout | Empty JSON object | Invalidate the current ticket and expire the cookie. |
+| POST /auth/logout-all | Empty JSON object, fully signed in | End every session for the signed-in account, including this browser. Cancel pending sign-ins too. |
+
+### If a reviewer loses a device
+
+A successful recovery code signs out all older browsers and cancels unfinished logins for that account. Only the new recovery session remains. An invalid code leaves existing sessions alone. The server consumes the code, removes old tickets and issues the new ticket in one database transaction.
+
+A signed-in reviewer can also choose to sign out everywhere without spending a recovery code. The server identifies the account from the session and ignores any supplied username. See [OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) on remote session termination. Paul still needs to connect the control to the interface. Signing out does not change a password or replace a lost authenticator.
 
 Register protected routes on the factory app. Place `@app.extensions["merrowgate_require_login"]` immediately below the route decorator. Read the verified identity from `flask.g.username`. Authorize each record separately. A username alone does not establish ownership of old local reviews. Keep those reviews isolated by default.
 
@@ -57,7 +64,7 @@ Register protected routes on the factory app. Place `@app.extensions["merrowgate
 
 ## Test record
 
-Base revision `e0d2cfe` plus this folder on Windows, Python 3.12.14 and Flask 3.1.3. **12 focused tests passed. The full repository suite passed 76 tests and 89 subtests.** The focused tests are included in the total.
+Base revision `00b03a3` plus this folder on Windows, Python 3.12.14 and Flask 3.1.3. **The full repository suite passed 78 tests and 89 subtests**, including 14 authentication cases.
 
 | Expected behavior | Observed |
 | --- | --- |
@@ -67,6 +74,7 @@ Base revision `e0d2cfe` plus this folder on Windows, Python 3.12.14 and Flask 3.
 | A recovery code works once | Two simultaneous requests produced one 200 and one 401. Reuse after restart failed. |
 | Repeated guesses slow down | Account, address and second-factor limits returned 429. Password throttle survived restart and expired on schedule. |
 | Logout and timeouts end access | Copied cookie failed after logout. Idle and absolute deadlines enforced. |
+| Recovery and sign-out everywhere isolate accounts | Both actions canceled older sessions and pending sign-ins across app instances. Another reviewer stayed signed in. Password alone could not trigger global sign-out. |
 | Local transport stays restricted | Test socket bound to 127.0.0.1. HTTP and missing or cross-origin POST headers rejected. Public Windows firewall profile was enabled. No settings changed. |
 
 **Secret scan** · Gitleaks 8.30.1, `gitleaks git --redact=100 --no-banner .` on a full temporary development clone at e0d2cfe. No findings across 68 commits. No credentials or scan dumps saved in this folder.

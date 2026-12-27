@@ -220,6 +220,9 @@ def create_app(database=None, *, clock=time.time):
             db.execute("DELETE FROM tickets WHERE name=? AND phase='enroll'", (name,))
             return rotate(db, name, "full", {"recovery_codes": codes})
 
+    def revoke_all(db, name):
+        db.execute("DELETE FROM tickets WHERE name=?", (name,))
+
     @app.post("/auth/verify")
     def verify():
         with transaction() as db:
@@ -239,6 +242,8 @@ def create_app(database=None, *, clock=time.time):
                 if not row or not valid_hash(row["digest"], code):
                     return deny()
                 db.execute("DELETE FROM recovery WHERE name=? AND slot=?", (name, int(code[0])))
+                # Cancel older sessions and password challenges before issuing a fresh ticket.
+                revoke_all(db, name)
             else:
                 user = db.execute("SELECT * FROM users WHERE name=?", (name,)).fetchone()
                 step = check_totp(user["seed"], name, code, user["last_step"])
@@ -266,10 +271,17 @@ def create_app(database=None, *, clock=time.time):
     def profile():
         return jsonify(username=g.username)
 
-    @app.post("/auth/logout")
-    def logout():
+    @app.post("/auth/logout", defaults={"everywhere": False})
+    @app.post("/auth/logout-all", defaults={"everywhere": True})
+    def logout(everywhere):
         with transaction() as db:
-            db.execute("DELETE FROM tickets WHERE digest=?", (g.token,))
+            if everywhere:
+                active = ticket(db, "full")
+                if not active:
+                    return deny()
+                revoke_all(db, active["name"])
+            else:
+                db.execute("DELETE FROM tickets WHERE digest=?", (g.token,))
         response = jsonify(authenticated=False)
         response.delete_cookie(COOKIE, path="/", secure=True, httponly=True, samesite="Strict")
         return response
