@@ -10,6 +10,7 @@ from pathlib import Path
 from uuid import UUID
 
 import pytest
+import app as desk
 
 from app import CASE, app
 
@@ -132,3 +133,41 @@ def test_failed_save_never_displays_a_completed_review(database, monkeypatch):
     response = app.test_client().post("/preview/card-payments")
     assert response.status_code == 503
     assert "data-run=" not in response.text and 'id="decision"' not in response.text
+
+
+def test_review_pages_keep_browser_protections(database):
+    client = app.test_client()
+    result = client.post("/preview/card-payments")
+    assert result.status_code == 200
+    key = re.search(r'data-run="([^"]+)"', result.text)[1]
+    for page in (result, client.get("/"), client.get("/reviews"),
+                 client.get("/history"), client.get("/history/" + key)):
+        assert page.status_code == 200
+        assert page.cache_control.no_store
+        directives = {part.strip() for part in page.headers["Content-Security-Policy"].split(";")}
+        assert {"default-src 'self'", "frame-ancestors 'none'",
+                "base-uri 'none'", "object-src 'none'"} <= directives
+
+
+@pytest.mark.parametrize("case", ["T03", "T02"])
+def test_private_model_data_stays_out_of_history(database, monkeypatch, caplog, case):
+    original = desk.inputs
+    marker = "SYNTHETIC_PRIVATE_SCORE_8472"
+
+    def marked_inputs(*args):
+        labels, baseline, candidate = original(*args)
+        candidate = {**candidate, "scores": [marker], "raw_error": marker}
+        return labels, baseline, candidate
+
+    monkeypatch.setattr(desk, "inputs", marked_inputs)
+    caplog.set_level("DEBUG")
+    key, html = submit(case)
+    check_page(html, case, key)
+    assert marker not in html
+    client = app.test_client()
+    for path in ("/", "/history", "/history/" + key):
+        page = client.get(path)
+        assert page.status_code == 200 and marker not in page.text
+    with sqlite3.connect(database) as db:
+        assert marker not in " ".join(db.iterdump())
+    assert marker not in caplog.text
