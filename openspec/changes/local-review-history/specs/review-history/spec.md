@@ -22,3 +22,7 @@ The app SHALL store a unique, timestamped summary and show saved recommendations
 #### Scenario: Start a review from the dashboard
 - **WHEN** the reviewer selects a queue shortcut
 - **THEN** the review opens on that case without running it or changing history
+
+#### Scenario: Prioritize the latest saved evidence
+- **WHEN** a reviewer opens the dashboard
+- **THEN** show the latest saved run or the latest matching run in filtered history, with separate simulated verification and recommendation, a reason and next action. Omit counts for failed checks. With no runs, offer a starting case without implying a result.

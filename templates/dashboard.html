@@ -9,16 +9,27 @@
 <main id="desk" class="wrap overview">
 {% block content %}
 <div class="intro"><div><h1>{{'Review history' if archive else 'Review overview'}}</h1>
-<p>{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% if not archive %} · {{queue|length}} available reviews{% endif %}</p></div>
+<p>{% if total %}{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% endif %}{% if not archive %}{% if total %} · {% endif %}{{queue|length}} available reviews{% elif not total %}No saved runs{% endif %}</p></div>
 <a class="start" href="/reviews">{{icon('plus')}} New review</a></div>
+{% if latest %}
+<section class="spotlight {{latest.decision|lower}}" aria-label="Latest saved review">
+<div class="snapshot"><span>Latest {{'matching ' if selected else ''}}review · {{latest.completed[:16]|replace('T',' ')}} UTC</span>
+<a href="/history/{{latest.run_id}}">Open saved review {{icon('next')}}</a></div>
+{% with status=latest.status, info=latest.info, reported=latest.reported, decision=latest.decision, reason=latest.reason %}
+{% include "gates.html" %}
+{% endwith %}
+<p id="next-action"><b>Next action</b> · {{latest.action}}</p>
+</section>
+{% endif %}
 {% if not archive %}
+{% if total %}
 <section class="summary" aria-label="Filter saved runs by recommendation">
 {% for key,label in [('Review','Needs review'),('Block','Blocked'),('Approve','Recommended for approval')] %}
 <a class="{{key|lower}}" href="/history?decision={{key}}">
-<span>{{icon(key)}}{{label}}</span><strong>{{totals.get(key,0)}}</strong>{{icon('next')}}
-<meter aria-label="{{label}} share" min="0" max="{{total or 1}}" value="{{totals.get(key,0)}}"></meter></a>
+<span>{{icon(key)}}{{label}}</span><strong>{{totals.get(key,0)}}</strong>{{icon('next')}}</a>
 {% endfor %}
 </section>
+{% endif %}
 {% else %}
 <div class="filters" role="group" aria-label="Recommendation filter">
 {% for key,title in [('', 'All runs'),('Review','Review'),('Block','Block'),('Approve','Approve')] %}
@@ -26,6 +37,14 @@
 {% endfor %}</div>
 {% endif %}
 <div class="{{'archive' if archive else 'columns'}}">
+{% if not archive and not total %}
+<section class="welcome">
+<small>First comparison</small>
+<h2>No saved reviews yet</h2>
+<p>Start with Card payments to see how a model can pass a version check and still miss the bank’s fraud target.</p>
+<a href="/reviews?case=card-payments">Open Card payments {{icon('next')}}</a>
+</section>
+{% else %}
 <section class="ledger">
 <div class="line"><h2>{{'Saved runs' if archive else 'Recent reviews'}}</h2>
 {% if not archive %}<a href="/history">View all {{icon('next')}}</a>{% endif %}</div>
@@ -47,6 +66,7 @@
 {% if selected %}<a href="/history">Clear filter</a>{% else %}<p>Compare a vendor update with the current model to save your first result.</p><a href="/reviews">Choose a review {{icon('next')}}</a>{% endif %}</div>
 {% endfor %}
 </section>
+{% endif %}
 {% if not archive %}
 <section class="quick"><div class="line"><h2>Review queue</h2><span>{{queue|length}}</span></div>
 {% for slug,item in queue.items() %}{% if loop.index <= 5 %}

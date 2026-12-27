@@ -1,0 +1,16 @@
+<div class="gates">
+<p id="verification" class="{{'approve' if status=='Match' else 'block'}}">{{icon('Approve' if status=='Match' else 'Block')}}<b>Simulated verification · {{'Passed' if status=='Match' else 'Failed'}}</b><span>Requested {{info.requested}} · Reported {{reported or 'Missing'}}</span>{% if status!='Match' %}<span>Metrics withheld</span>{% endif %}</p>
+<svg class="bridge {{'linked' if status=='Match' else 'gap'}}" aria-hidden="true" viewBox="0 0 180 70" fill="none" stroke="currentColor" stroke-width="2">
+{% for transform in ['', 'translate(180 0) scale(-1 1)'] %}
+<g transform="{{transform}}">
+<path d="M2 48Q20 40 33 7Q45 28 72 36M33 6V62M27 62H39M1 49H72M1 53H72"/>
+<path stroke-width="1" d="M11 43v6m7-13v13m7-25v25m16-31v31m8-23v23m8-18v18m8-15v15"/>
+</g>
+{% endfor %}
+{% if status=='Match' %}<path d="M72 36Q90 41 108 36M72 49H108M72 53H108M78 37V49M90 38V49M102 37V49"/>
+{% else %}<path d="M84 37l12 12m0-12L84 49" stroke-width="3"/>{% endif %}
+</svg>
+<div>{{icon(decision)}}<small>Release recommendation</small>
+<h2 id="decision" tabindex="-1" aria-describedby="why verification next-action">{{decision}} · {{info.name}}</h2></div>
+</div>
+<p id="why"><b>Reason</b> · {{reason}}</p>

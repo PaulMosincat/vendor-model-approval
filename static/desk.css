@@ -33,20 +33,28 @@ nav a:focus-visible{outline-color:#75e2cc}
 .start:hover,button:hover{background:#064d52;text-decoration:none}
 .summary,.ledger,.quick,.queue,.setup,.outcome,#rules{background:white;border-radius:14px;border:1px solid var(--line);box-shadow:0 3px 6px #22364d04}
 .summary,.facts{display:grid;grid-template-columns:repeat(3,1fr)}
-.summary{padding:21px 0;margin-bottom:24px}
-.summary a{position:relative;color:var(--ink);padding:0 26px;font-size:14px}
+.summary{padding:14px 0;margin-bottom:24px;grid-template-columns:1fr 1fr 1.4fr}
+.summary a{display:flex;align-items:center;gap:12px;color:var(--ink);padding:0 18px;font-size:14px}
 .summary a+a,.facts div+div{border-left:1px solid var(--line)}
 .summary span .icon,.gates .icon{color:var(--accent)}
 .summary a:hover{text-decoration:none;color:var(--accent)}
-.summary strong{display:block;font-size:39px;line-height:1.2;letter-spacing:-.05em;margin:12px 0}
-.summary a>.icon{position:absolute;right:24px;bottom:32px;color:var(--muted);transform:rotate(-45deg)}
-meter{display:block;width:100%;height:6px;border:0;background:#e8edf2;border-radius:6px}
-meter::-webkit-meter-bar{border:0;background:#e8edf2;height:6px}
-meter::-webkit-meter-optimum-value{background:var(--accent)}
-meter::-moz-meter-bar{background:var(--accent)}
+.summary strong{margin-left:auto;font-size:23px}
+.summary a>.icon{color:var(--muted);transform:rotate(-45deg)}
+.welcome{background:#102944 url('bridge.svg') right -62px bottom -42px/53% auto no-repeat;color:white;border-radius:14px;padding:clamp(24px,3vw,48px)}
+.welcome small{color:#93ead7}
+.welcome h2{font:normal clamp(28px,2.5vw,40px)/1.2 Georgia,serif;margin:16px 0 12px}
+.welcome p{max-width:355px;color:#e2ecf6;font-size:16px}
+.welcome a{display:inline-flex;align-items:center;gap:12px;background:#9cedda;color:#10213f;padding:11px 16px;border-radius:7px;margin-top:26px}
+.spotlight{border:1px solid var(--line);border-radius:14px;background:white;margin-bottom:18px;padding:18px 26px}
+.snapshot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.spotlight #why{margin-top:14px}
+.spotlight #next-action{margin-top:10px}
+.bridge{display:block;width:100%;color:var(--teal);align-self:center}
+.bridge.gap{color:#a12b32}
 .review{--accent:#795000;--soft:#fff3d5}
 .block{--accent:#a12b32;--soft:#ffebed}
 .approve{--accent:#08665a;--soft:#e1f5ee}
+.columns{align-items:start}
 .columns,.layout{display:grid;grid-template-columns:1.6fr minmax(300px,1fr);gap:22px}
 .line{padding:20px 22px;border-bottom:1px solid var(--line)}
 .line a,.quick .all,.empty a{font-size:14px}
@@ -89,11 +97,10 @@ dd{font-size:17px;font-weight:600}
 ol{padding-left:22px}
 li{padding-left:5px;margin-top:14px}
 li::marker{color:var(--teal);font-weight:bold}
-.gates{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.gates>*{position:relative;padding-left:34px}
+.gates{display:grid;grid-template-columns:1fr 16% 1fr;gap:14px;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.gates>:not(svg){position:relative;padding-left:34px}
 .gates .icon{position:absolute;left:0;top:1px;width:24px;height:24px}
-.gates div{border-left:1px solid var(--line);padding-left:50px}
-.gates div .icon{left:16px}
+
 .gates b,.gates h2{color:var(--accent)}
 .gates span{display:block;font-size:14px;margin-top:4px}
 .gates small{letter-spacing:.05em;color:var(--muted)}
@@ -135,13 +142,17 @@ nav .icon,.bar span:first-child .icon{display:none}
 .intro,.line{flex-wrap:wrap}
 .intro{margin:24px 0 18px;gap:16px}
 .summary,.facts,.gates{grid-template-columns:1fr}
-.gates div{border:0;padding-left:34px}.gates div .icon{left:0}
+.gates{gap:10px}
+.bridge{width:46px;margin-left:-11px;transform:rotate(90deg);height:38px}
+.spotlight{padding:16px}
+.welcome{padding-bottom:115px;background-position:right bottom -42px;background-size:180px auto}
+.summary a>.icon{display:none}
 .summary{padding:6px 0}
 .summary a,.facts div{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:6px}
 .summary a+a,.facts div+div{border:0;border-top:1px solid var(--line)}
 .summary strong{font-size:24px;margin:0}
 .summary span{min-height:0}
-.summary a>.icon,meter,.entry>.icon{display:none}
+.entry>.icon{display:none}
 .facts{padding:4px 0}
 .banner{padding:18px;background-size:125px auto;background-position:right bottom}
 .banner h2{font-size:26px}

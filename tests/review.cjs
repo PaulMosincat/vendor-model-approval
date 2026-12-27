@@ -36,6 +36,7 @@ for (const [slug,decision,status,counts] of [
   assert.match(await p.innerText('#why'),/^Reason · .+/)
   assert.match(await p.innerText('#next-action'),/^Next action · .+/)
   assert.equal(await p.locator('table').count(),counts)
+  assert.equal(await p.locator('.bridge.gap').count(),status==='Failed'?1:0)
   await axe()
   if(process.env.WEEK7_EVIDENCE)
     await p.locator('.outcome').screenshot({path:process.env.WEEK7_EVIDENCE+'/'+slug+'.png'})

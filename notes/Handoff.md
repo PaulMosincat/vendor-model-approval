@@ -184,3 +184,13 @@ Mustafa still needs to verify storage boundaries and hand counts. Both partners 
 - Impeccable flagged flat typography. Kept the rendered 34–48px heading, 19px section titles and 15px body after desktop and mobile inspection.
 
 Next, review both partner workflows and test with a screen reader.
+
+### Claude and Impeccable review
+
+[History specification](../openspec/changes/local-review-history/specs/review-history/spec.md). Claude used the uploaded skill on a text brief. The latest matching run now leads the dashboard and filtered history. A connected bridge means only a simulated version match. A broken bridge means failed verification with metrics withheld.
+
+- python -m pytest -q passed 38 tests and 77 subtests.
+- node tests/review.cjs passed in Chrome with disposable SQLite history, including verification graphics, axe, navigation and delayed responses.
+- openspec.cmd validate local-review-history --strict passed.
+
+Next, compare Card payments and Domestic transfers. Both block for different reasons. Joint review remains open.

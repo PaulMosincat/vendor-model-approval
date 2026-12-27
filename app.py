@@ -48,9 +48,15 @@ def no_cache(response):
     return response
 
 
+def render_ledger(data, **context):
+    rows = data["rows"]
+    latest = get_review(rows[0]["id"]) if rows else None
+    return render_template("dashboard.html", latest=latest, **context, **data)
+
+
 @app.get("/")
 def dashboard():
-    return render_template("dashboard.html", queue=REVIEWS, **overview(5))
+    return render_ledger(overview(5), queue=REVIEWS)
 
 
 @app.get("/history")
@@ -61,7 +67,7 @@ def history():
     data = overview(-1)
     if selected:
         data["rows"] = [row for row in data["rows"] if row["decision"] == selected]
-    return render_template("dashboard.html", archive=True, selected=selected, **data)
+    return render_ledger(data, archive=True, selected=selected)
 
 
 @app.get("/history/<run_id>")

@@ -42,3 +42,17 @@ def test_restart_preserves_saved_decision():
                     "key=overview(1)['rows'][0]['id']; "
                     "assert 'missed 4 cases' in c.get('/history/'+key).text"],
                    env=env, check=True)
+
+
+def test_latest_evidence_and_filter_scope():
+    client = app.test_client()
+    assert 'class="summary"' not in client.get("/").text
+    client.post("/preview/debit-card-purchases")
+    client.post("/preview/online-transfers-domestic")
+    latest = client.get("/").text
+    assert 'class="bridge gap"' in latest and "Metrics withheld" in latest
+    assert "Block · Online transfers" in latest and "False alarms" not in latest
+    filtered = client.get("/history?decision=Approve").text
+    assert "Approve · Debit card purchases" in filtered and "Metrics withheld" not in filtered
+    assert "No matching reviews" in client.get("/history?decision=Review").text
+    assert "2 saved runs" in client.get("/").text
