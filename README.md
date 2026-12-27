@@ -1,5 +1,9 @@
 # Vendor Model Approval
 
+**[Open Merrowgate in your browser](https://paulmosincat.github.io/vendor-model-approval/)** · [Go straight to vendor reviews](https://paulmosincat.github.io/vendor-model-approval/reviews.html)
+
+Choose a case and select **Run comparison**. The public demo uses 12 precomputed examples from artificial payments. Verification is simulated. Saved reviews stay in your browser. Use the development branch to run the Python scoring service locally.
+
 [System architecture](notes/Architecture/README.md) · [Plugins and tools](notes/Architecture/README.md#development-tools) · [Free database options](notes/Architecture/Database.md)
 
 **Weeks 1–5 complete · Weeks 6–7 awaiting joint review · Week 8 in progress**
