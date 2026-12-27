@@ -1,11 +1,9 @@
-# Paul · Week 11 · Run the research example
+# Paul · Week 11 · Approval center
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-On a separate branch, attempt the smallest supported upstream encrypted-inference example on synthetic or public inputs.
+Link registered versions to evaluation. Add comparison, bank policy settings and human sign-off with comments.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

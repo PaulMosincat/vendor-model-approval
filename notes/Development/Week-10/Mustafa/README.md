@@ -1,11 +1,9 @@
-# Mustafa · Week 10 · Check accessibility
+# Mustafa · Week 10 · Vendor and model registry
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Check a screen-reader walkthrough and record issues with their scenario and reproduction steps.
+Define roles, enforce record permissions on the server and validate submitted fields.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

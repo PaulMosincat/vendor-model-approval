@@ -1,14 +1,14 @@
-# Week 13 · Fix what review found
+# Week 13 · Platform integration
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | Fix accessibility and usability issues. Integrate real proofs only if Week 12 supports it. |
-| [Mustafa](Mustafa/README.md) | Fix scoring or report issues and rerun the tests. Review audit fields and vendor responsibilities against the pilot checklist below. |
+| [Paul](Paul/README.md) | Connect signup through report retrieval. Fix keyboard, mobile, error and screen reader issues. |
+| [Mustafa](Mustafa/README.md) | Review session, input, CSRF and authorization controls. Recheck repaired defects. |
 
 ## Shared finish check
 
-The core cases work after the fixes. The UI and report identify the verification mode.
+Two test users complete a full review with no manual database edits. Document accessible operation and denied paths.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

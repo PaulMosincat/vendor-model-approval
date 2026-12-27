@@ -1,11 +1,9 @@
-# Paul · Week 08 · Run the complete workflow
+# Paul · Week 8 · Connected workspace
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Connect the screen to the final decision output. Check keyboard operation and error states.
+Build dashboard, review navigation and SQLite history. Handle delayed responses and failed saves.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [x] [Dashboard](../../../../templates/dashboard.html), [storage](../../../../history.py) and [restart test](../../../../tests/test_history.py).
+- [x] A second process reopened the original Block. Unavailable storage returned 503 and no saved decision.
+- [ ] Link partner review.

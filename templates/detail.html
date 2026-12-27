@@ -1,0 +1,6 @@
+{% extends "dashboard.html" %}
+{% block content %}
+<div class="intro"><div><h1>Saved review</h1><p>{{completed[:19]|replace('T',' ')}} UTC · {{info.batch}} · Current model {{info.baseline}}</p></div>
+<a href="/history">Back to history</a></div>
+{% include "result.html" %}
+{% endblock %}

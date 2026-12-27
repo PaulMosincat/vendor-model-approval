@@ -1,16 +1,14 @@
-# Week 10 · Check accessibility
+# Week 10 · Vendor and model registry
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | Test keyboard order, visible focus, contrast, 200% text resize, and narrow-screen reflow. |
-| [Mustafa](Mustafa/README.md) | Check a screen-reader walkthrough and record issues with their scenario and reproduction steps. |
-
-[Expected capability and evidence](../Capabilities.md#week-10--accessibility)
+| [Paul](Paul/README.md) | Build vendor and model forms, version history, search and validated create, read, update and archive APIs. |
+| [Mustafa](Mustafa/README.md) | Define roles, enforce record permissions on the server and validate submitted fields. |
 
 ## Shared finish check
 
-The team has a WCAG 2.2 AA checklist with observed results and an owner for each fix.
+Register two versions. Archive one without losing old reviews. A viewer cannot edit through the UI or API.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

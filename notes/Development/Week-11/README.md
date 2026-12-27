@@ -1,16 +1,14 @@
-# Week 11 · Run the research example
+# Week 11 · Approval center
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | On a separate branch, attempt the smallest supported upstream encrypted-inference example on synthetic or public inputs. |
-| [Mustafa](Mustafa/README.md) | Record the revision, command, machine, result, and any setup blocker. Review dependencies and the client/vendor data boundary. |
-
-[Expected capability and evidence](../Capabilities.md#week-11--research-reproduction)
+| [Paul](Paul/README.md) | Link registered versions to evaluation. Add comparison, bank policy settings and human sign-off with comments. |
+| [Mustafa](Mustafa/README.md) | Enforce separation of duties, session expiry and policy ownership. Record changes as audit events. |
 
 ## Shared finish check
 
-The team has reproducible evidence of a working example or a specific feasibility blocker.
+A submitter cannot approve their own update. A policy change applies only to future runs. Reproduce an escalation.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

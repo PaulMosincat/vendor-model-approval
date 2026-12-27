@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
+<link rel="stylesheet" href="/static/desk.css"></head>
+<body><a href="#desk" class="skip">Skip to content</a>
+{% include "header.html" %}
+<main id="desk" class="wrap overview">
+{% block content %}
+<div class="intro"><div><h1>{{'Review history' if archive else 'Model risk dashboard'}}</h1>
+<p>{{total}} saved {{'run' if total==1 else 'runs'}} · Synthetic data on this device</p></div>
+<a class="start" href="/reviews">Run a review →</a></div>
+{% if not archive %}
+<section class="summary" aria-label="Recommendations">
+{% for key,label in [('Review','Needs review'),('Block','Blocked'),('Approve','Recommended for approval')] %}
+<div><span>{{label}}</span><strong>{{totals.get(key,0)}}</strong></div>
+{% endfor %}
+</section>
+{% endif %}
+<section class="ledger">
+<div class="line"><h2>{{'All runs' if archive else 'Latest reviews'}}</h2>
+{% if not archive %}<a href="/history">View history →</a>{% endif %}</div>
+{% for row in rows %}
+<a class="entry" href="/history/{{row.id}}"><b>{{row.name}}</b>
+<time datetime="{{row.completed}}">{{row.completed[:19]|replace('T',' ')}} UTC</time>
+<span class="tag {{row.decision|lower}}">{{row.decision}}</span></a>
+{% else %}<p>No saved reviews yet. Run a comparison to see your first recommendation here.</p>{% endfor %}
+</section>
+<p>Each comparison creates a saved run. Verification is simulated. Release requires human sign-off.</p>
+{% endblock %}
+</main></body></html>

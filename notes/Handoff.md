@@ -160,3 +160,16 @@ Codex split policy tests and read-only review. Antigravity reported two native S
 - node tests/review.cjs passed against Flask on port 5055, including keyboard, stale response, narrow width and automated axe checks. Manual screen reader review remains open.
 
 Next, both partners review the linked matrix before closing the week.
+
+## Week 8 · Local workspace
+
+[Proposal](../openspec/changes/local-review-history/proposal.md) · [Joint review](Development/Week-08/README.md)
+
+Paul's dashboard, review desk and SQLite history are connected. Each completed request is saved, even if the user switches away. The browser discards stale results. Single-user, synthetic, local only.
+
+- python -m pytest -q passed 37 tests and 77 subtests including a process restart and storage failure.
+- openspec.cmd validate local-review-history --strict passed.
+- node tests/review.cjs passed with temporary SQLite storage on port 5055. Keyboard, delayed responses, failed request, navigation and automated accessibility checks passed.
+- python notes/Development/Week-17/Paul/receipt_lab.py accepted the original and rejected an edited decision and a different key.
+
+Mustafa still needs to verify storage boundaries and hand counts. Both partners must review before closing.

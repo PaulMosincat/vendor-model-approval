@@ -1,11 +1,9 @@
-# Mustafa · Week 11 · Run the research example
+# Mustafa · Week 11 · Approval center
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Record the revision, command, machine, result, and any setup blocker. Review dependencies and the client/vendor data boundary.
+Enforce separation of duties, session expiry and policy ownership. Record changes as audit events.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

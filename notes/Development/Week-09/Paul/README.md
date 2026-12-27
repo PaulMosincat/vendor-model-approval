@@ -1,11 +1,9 @@
-# Paul · Week 09 · Define the report
+# Paul · Week 9 · Accounts and 2FA
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Add a labeled export action and make it reachable by keyboard.
+Build account setup, sign-in, second factor, recovery and profile screens.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

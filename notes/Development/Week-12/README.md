@@ -1,16 +1,14 @@
-# Week 12 · Make the proof decision
+# Week 12 · Analytics and reports
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | If the example runs, check model, batch, and result binding and record inference, proving, verification, and memory measurements. |
-| [Mustafa](Mustafa/README.md) | Review the evidence and check that report fields clearly identify the verification method. |
-
-[Expected capability and evidence](../Capabilities.md#week-12--proof-feasibility-decision)
+| [Paul](Paul/README.md) | Filter stored outcomes by date and model. Export a report with recommendation, decision and explanation. |
+| [Mustafa](Mustafa/README.md) | Check data retention, storage permissions, report access, redaction and backups. |
 
 ## Shared finish check
 
-Decide whether real proof integration is feasible. Keep simulated verification as the demo path if evidence is incomplete.
+Dashboard totals match filtered records. A blocked report omits scores. Restore a backup and compare run IDs.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

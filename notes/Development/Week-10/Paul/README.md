@@ -1,11 +1,9 @@
-# Paul · Week 10 · Check accessibility
+# Paul · Week 10 · Vendor and model registry
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Test keyboard order, visible focus, contrast, 200% text resize, and narrow-screen reflow.
+Build vendor and model forms, version history, search and validated create, read, update and archive APIs.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

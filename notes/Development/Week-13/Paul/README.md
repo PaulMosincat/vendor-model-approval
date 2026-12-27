@@ -1,11 +1,9 @@
-# Paul · Week 13 · Fix what review found
+# Paul · Week 13 · Platform integration
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Fix accessibility and usability issues. Integrate real proofs only if Week 12 supports it.
+Connect signup through report retrieval. Fix keyboard, mobile, error and screen reader issues.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

@@ -1,0 +1,7 @@
+<header><div class="wrap top">
+<strong class="brand"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="white" d="M1 30V2l14 12v16h-5V16L6 13v17Z"/><path fill="#68e1c4" d="M33 30V2L19 14v16h5V16l4-3v17Z"/></svg>Merrowgate</strong>
+<nav aria-label="Primary">
+{% for url,title in [('/', 'Dashboard'),('/reviews','Vendor review'),('/history','History')] %}
+<a href="{{url}}" {% if request.path==url or (url=='/history' and request.endpoint=='detail') %}aria-current="page"{% endif %}>{{title}}</a>
+{% endfor %}</nav><span class="flag">Synthetic data</span>
+</div></header>

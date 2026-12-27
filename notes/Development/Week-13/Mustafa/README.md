@@ -1,11 +1,9 @@
-# Mustafa · Week 13 · Fix what review found
+# Mustafa · Week 13 · Platform integration
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Fix scoring or report issues and rerun the tests. Review audit fields and vendor responsibilities against the pilot checklist below.
+Review session, input, CSRF and authorization controls. Recheck repaired defects.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

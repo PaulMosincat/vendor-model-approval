@@ -1,11 +1,9 @@
-# Mustafa · Week 14 · Test from a fresh clone
+# Mustafa · Week 14 · Deployment rehearsal
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Independently run tests and check exported reports for each scenario.
+Review secrets, HTTPS, database access and rollback. Identify feasible proof libraries and their requirements.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

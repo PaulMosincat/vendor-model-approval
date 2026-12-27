@@ -1,11 +1,9 @@
-# Paul · Week 16 · Package the final demo
+# Paul · Week 16 · Platform release
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Repeat the manual accessibility checks and prepare the final walkthrough.
+Prepare a tagged candidate, setup guide and live demonstration of the full workflow.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

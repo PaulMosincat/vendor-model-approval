@@ -1,14 +1,14 @@
-# Week 15 · Rehearse the presentation
+# Week 15 · User acceptance
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | Walk through the approval and wrong-version cases, then hand off to Mustafa. |
-| [Mustafa](Mustafa/README.md) | Present the verified regression. Explain the missed-fraud limit and show the decision report. |
+| [Paul](Paul/README.md) | Run a reviewer walkthrough. Fix blockers and repeat tasks without coaching. |
+| [Mustafa](Mustafa/README.md) | Validate access matrix, recovery and audit records. Document residual risks. |
 
 ## Shared finish check
 
-A reviewer can explain why a model can pass verification and still be blocked.
+A second reviewer can explain why a matching update was blocked and retrieve its history. Retest each fix.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

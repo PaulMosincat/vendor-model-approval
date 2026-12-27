@@ -1,14 +1,14 @@
-# Week 14 · Test from a fresh clone
+# Week 14 · Deployment rehearsal
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | Follow the launch instructions on a clean checkout and fix missing steps. |
-| [Mustafa](Mustafa/README.md) | Independently run tests and check exported reports for each scenario. |
+| [Paul](Paul/README.md) | Package a reproducible staging build. Measure response time on a fixed synthetic workload. |
+| [Mustafa](Mustafa/README.md) | Review secrets, HTTPS, database access and rollback. Identify feasible proof libraries and their requirements. |
 
 ## Shared finish check
 
-Either teammate can launch the demo and reproduce the same decisions.
+Install on a clean machine, restore history and rehearse rollback. Keep the service local if deployment checks fail.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

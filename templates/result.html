@@ -11,4 +11,5 @@
 {% endfor %}</tbody></table><p>Bank miss limit · {{info.limit}}</p>
 {% else %}<p>Performance · Not evaluated</p>{% endif %}
 <p id="next-action"><b>Next action</b> · {{action}}</p><div class="ref">Run {{run_id}}</div>
+{% if not completed %}<a href="/history/{{run_id}}">View saved review</a>{% endif %}
 </section>

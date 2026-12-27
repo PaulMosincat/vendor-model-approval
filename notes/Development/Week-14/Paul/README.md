@@ -1,11 +1,9 @@
-# Paul · Week 14 · Test from a fresh clone
+# Paul · Week 14 · Deployment rehearsal
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Follow the launch instructions on a clean checkout and fix missing steps.
+Package a reproducible staging build. Measure response time on a fixed synthetic workload.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

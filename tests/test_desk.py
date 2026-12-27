@@ -4,7 +4,7 @@ from app import app, EXAMPLES, REVIEWS
 
 
 def test_setup_only():
-    page = app.test_client().get("/").text
+    page = app.test_client().get("/reviews").text
     assert page.count("<option ") == 12
     assert len({name for name, _ in REVIEWS.values()}) == 12
     assert "data-run=" not in page and "Release recommendation" not in page

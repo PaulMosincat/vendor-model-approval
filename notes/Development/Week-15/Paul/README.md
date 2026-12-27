@@ -1,11 +1,9 @@
-# Paul · Week 15 · Rehearse the presentation
+# Paul · Week 15 · User acceptance
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Walk through the approval and wrong-version cases, then hand off to Mustafa.
+Run a reviewer walkthrough. Fix blockers and repeat tasks without coaching.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

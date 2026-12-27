@@ -1,11 +1,9 @@
-# Mustafa · Week 16 · Package the final demo
+# Mustafa · Week 16 · Platform release
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Collect launch steps, sample reports, test results, and notes on remaining pilot work.
+Deliver a security assessment and demonstrate account recovery and denied access.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

@@ -32,6 +32,9 @@ def check():
 
         compare = runpy.run_path(str(WEEKS / "Week-06/Mustafa/comparison.py"))["run_batch"]
         from app import app
+        import tempfile
+        scratch = tempfile.TemporaryDirectory()
+        app.config["DATABASE"] = scratch.name + "/probe.sqlite3"
         client = app.test_client()
 
         def sample():

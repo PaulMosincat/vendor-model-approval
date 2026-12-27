@@ -13,3 +13,5 @@ Start with the question you need to answer. Follow the source link before changi
 Adapted from [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Keep original evidence in the weekly folders. Add a short sourced answer when a decision changes or a recurring question is resolved. Flag conflicting evidence for both owners. Check links and stale claims at weekly handoff and append the result to the [log](Log.md).
 
 [Week 7 decision matrix](../Development/Week-07/README.md) explains why meeting the limit can still require Review. The baseline determines whether performance declined.
+
+[Week 8](../Development/Week-08/README.md) adds local history. [Weeks 17–20](../Development/CryptoLab.md) separate receipt authentication, encrypted scoring and proof verification.

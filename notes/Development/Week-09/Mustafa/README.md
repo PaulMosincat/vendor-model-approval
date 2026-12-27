@@ -1,11 +1,9 @@
-# Mustafa · Week 09 · Define the report
+# Mustafa · Week 9 · Accounts and 2FA
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Export the batch reference, model versions, verification type and result, threshold, decision, and reason.
+Implement password hashing, authenticator enrollment, recovery codes, throttling and secure session setup.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

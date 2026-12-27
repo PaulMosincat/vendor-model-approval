@@ -1,11 +1,9 @@
-# Paul · Week 12 · Make the proof decision
+# Paul · Week 12 · Analytics and reports
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-If the example runs, check model, batch, and result binding and record inference, proving, verification, and memory measurements.
+Filter stored outcomes by date and model. Export a report with recommendation, decision and explanation.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Mustafa to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

@@ -1,11 +1,9 @@
-# Mustafa · Week 15 · Rehearse the presentation
+# Mustafa · Week 15 · User acceptance
 
-[Shared finish check](../README.md) · [All weeks](../../README.md)
+[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
 
-Present the verified regression. Explain the missed-fraud limit and show the decision report.
+Validate access matrix, recovery and audit records. Document residual risks.
 
-## Progress
-
-- [ ] Link the deliverable or commit here.
-- [ ] Record the check performed and its result.
-- [ ] Ask Paul to review and link the review.
+- [ ] Link the working change and repeatable test.
+- [ ] Record expected and observed results, including a failure case.
+- [ ] Link partner review.

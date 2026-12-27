@@ -1,14 +1,14 @@
-# Week 16 · Package the final demo
+# Week 16 · Platform release
 
 [All weeks](../README.md) · [Handoff](../../Handoff.md)
 
 | Owner | Assignment |
 | --- | --- |
-| [Paul](Paul/README.md) | Repeat the manual accessibility checks and prepare the final walkthrough. |
-| [Mustafa](Mustafa/README.md) | Collect launch steps, sample reports, test results, and notes on remaining pilot work. |
+| [Paul](Paul/README.md) | Prepare a tagged candidate, setup guide and live demonstration of the full workflow. |
+| [Mustafa](Mustafa/README.md) | Deliver a security assessment and demonstrate account recovery and denied access. |
 
 ## Shared finish check
 
-A fresh clone runs locally, all demo checks pass, and the team can show the three scenarios with evidence.
+Both partners reproduce the release from a clean checkout and record a release or hold decision. Keep simulated verification labeled.
 
-Add the joint review or issue link here once both partners agree.
+Joint approval pending. Record test results, remaining risks and the review link here.

@@ -1,5 +1,8 @@
 """Local synthetic review desk. Verification compares names only."""
+import os
+import sqlite3
 import runpy
+from history import save_review, get_review, overview
 import json
 from pathlib import Path
 from uuid import uuid4
@@ -7,6 +10,7 @@ from uuid import uuid4
 from flask import Flask, abort, render_template
 
 app = Flask(__name__)
+app.config["DATABASE"] = os.getenv("MERROWGATE_DB") or Path.home() / ".merrowgate" / "reviews.sqlite3"
 ROOT = Path(__file__).resolve().parent / "notes/Development/Week-04"
 SCORING = runpy.run_path(str(ROOT.parent / "Week-06/Mustafa/comparison.py"))
 EXAMPLES = {}
@@ -45,6 +49,30 @@ def no_cache(response):
 
 
 @app.get("/")
+def dashboard():
+    return render_template("dashboard.html", **overview(5))
+
+
+@app.get("/history")
+def history():
+    return render_template("dashboard.html", archive=True, **overview(-1))
+
+
+@app.get("/history/<run_id>")
+def detail(run_id):
+    record = get_review(run_id)
+    if record is None:
+        abort(404)
+    return render_template("detail.html", **record)
+
+
+@app.errorhandler(sqlite3.Error)
+@app.errorhandler(OSError)
+def unavailable(error):
+    return "Review storage unavailable. Check the local database and retry.", 503
+
+
+@app.get("/reviews")
 def index():
     return render_template("index.html", reviews={k: setup(k) for k in REVIEWS})
 
@@ -126,8 +154,7 @@ def preview(slug):
         action = "Correct the missing or inconsistent evidence and rerun."
     else:
         decision, reason, action = recommend(counts, info["limit"])
-    return render_template(
-        "result.html", info=info, slug=slug, run_id=uuid4(), status=status,
-        reported=reported, decision=decision, reason=reason,
-        action=action, counts=counts,
-    )
+    record = dict(info=info, slug=slug, run_id=str(uuid4()), status=status,
+                  reported=reported, decision=decision, reason=reason, action=action, counts=counts)
+    save_review(**record)
+    return render_template("result.html", **record)

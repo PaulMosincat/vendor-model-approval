@@ -1,4 +1,4 @@
-# Weeks 6–12 · What must work
+# Weeks 6–20 · What must work
 
 [All weeks](README.md) · [Field agreement](Week-04/README.md) · [Current architecture](https://github.com/PaulMosincat/vendor-model-approval/blob/main/notes/Architecture/README.md)
 
@@ -20,46 +20,54 @@ A week closes when the team can repeat the check, link the result and record joi
 - Paul shows the version status, decision, reason and next action separately. Missing evidence means Review without counts. Missing version takes precedence and means Block.
 - Both confirm T01 and T05 approve, T03 blocks, T10 and the T11 flag-all control require review. A rise in false alarms alone must trigger review. Save the decision matrix and UI evidence.
 
-## Week 8 · Connected local MVP
+## Week 8 · Connected workspace
 
-**Open.** [Assignments](Week-08/README.md)
+[Assignments](Week-08/README.md) · Restart Flask. Reopen Approve, Review and both Block paths. Version failures have no metrics. A failed request clears stale data.
 
-- Paul documents one launch command after setup. Change a selection mid-run, delay the older response and simulate a failure. Old data must never replace the current review.
-- Mustafa compares browser results with independent hand counts. Exercise approval, both kinds of block and manual review. Confirm expected-answer fields are unnecessary for scoring.
-- Both repeat the walkthrough on their own machines. Attach launch steps, commands and observed results. Record integration failures separately from optional dependency failures.
+## Week 9 · Accounts and 2FA
 
-## Week 9 · Reports
+[Assignments](Week-09/README.md) · A correct password alone cannot open a protected page. Reject invalid codes and a reused recovery code. Logout ends access.
 
-**Open.** [Assignments](Week-09/README.md)
+## Week 10 · Vendor and model registry
 
-- Paul provides a keyboard-accessible export that only uses the active completed run. Mustafa checks the report against the rendered decision and the Week 4 field agreement.
-- Compare a successful run and both block paths. Confirm identical IDs, versions, method, outcome, bank limit, reason and next action. Skipped comparisons omit counts. Inspect the actual files for raw rows, labels and scores.
-- Save sanitized examples. Decide separately whether reopening a review after restart is needed. A database is optional for export.
+[Assignments](Week-10/README.md) · Register two versions. Archive one without losing old reviews. A viewer cannot edit through the UI or API.
 
-## Week 10 · Accessibility
+## Week 11 · Approval center
 
-**Open.** [Assignments](Week-10/README.md)
+[Assignments](Week-11/README.md) · A submitter cannot approve their own update. A policy change applies only to future runs. Reproduce an escalation.
 
-- Paul checks all outcomes with keyboard only, visible focus, contrast, 200% text size and 320 CSS pixel reflow. Mustafa records the screen reader and browser used, what was announced and where focus landed.
-- Verify that a reviewer can hear the decision and reason, recover from an error and export without a mouse. Record each failure with an owner and retest. Automated scans alone do not establish conformance.
+## Week 12 · Analytics and reports
 
-## Week 11 · Research reproduction
+[Assignments](Week-12/README.md) · Dashboard totals match filtered records. A blocked report omits scores. Restore a backup and compare run IDs.
 
-**Open.** [Assignments](Week-11/README.md)
+## Week 13 · Platform integration
 
-- Paul attempts the smallest supported upstream encrypted-inference example in an isolated branch with public or synthetic data. Mustafa records the source revision, dependencies, machine, commands and observed output.
-- Deliver a repeatable run or a specific reproducible blocker. Document which inputs and keys stay with the client. Image benchmarks do not establish fraud-model performance.
+[Assignments](Week-13/README.md) · Two test users complete a full review with no manual database edits. Document accessible operation and denied paths.
 
-## Week 12 · Proof feasibility decision
+## Week 14 · Deployment rehearsal
 
-**Open.** [Assignments](Week-12/README.md)
+[Assignments](Week-14/README.md) · Install on a clean machine, restore history and rehearse rollback. Keep the service local if deployment checks fail.
 
-- If the example runs, Paul checks that the supported verifier accepts the correct model, batch and result together and rejects inconsistent combinations before decryption. Record inference, proving, verification and peak memory separately.
-- Mustafa checks the evidence and report wording. Jointly record whether to integrate, defer or stop, with reasons and unresolved risks. A documented deferral completes the assessment but does not establish a working proof. Keep Simulated verification visible unless integration is demonstrated.
+## Week 15 · User acceptance
 
-## Evidence to record in each weekly README
+[Assignments](Week-15/README.md) · A second reviewer can explain why a matching update was blocked and retrieve its history. Retest each fix.
 
-- Revision, owner and environment
-- Command or reviewer steps, expected result and observed result
-- Link to test output or sanitized artifact
-- Remaining gap, next owner and joint approval
+## Week 16 · Platform release
+
+[Assignments](Week-16/README.md) · Both partners reproduce the release from a clean checkout and record a release or hold decision. Keep simulated verification labeled.
+
+## Week 17 · Encrypted scoring lab
+
+[Assignments](Week-17/README.md) · Compare each decrypted result with the plain calculation. Record the library version, time and limits. Keep the experiment separate.
+
+## Week 18 · Proof verification lab
+
+[Assignments](Week-18/README.md) · Document accepted and rejected cases and whether a proof is actually supported. If unavailable, defer integration and show the signed receipt exercise separately.
+
+## Week 19 · Scale and isolation
+
+[Assignments](Week-19/README.md) · Report timing, peak memory and errors with batch sizes. Reconcile saved counts and verify that one workspace cannot read another.
+
+## Week 20 · Release candidate and feedback
+
+[Assignments](Week-20/README.md) · Both partners sign off or defer each experimental feature. Publish only reviewed evidence and document next steps.
