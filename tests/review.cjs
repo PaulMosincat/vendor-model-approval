@@ -81,6 +81,12 @@ await axe()
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320)
 await p.click('nav a[href="/founders"]')
 assert.equal(await p.locator('a.profile').count(),2)
+assert.match(await p.innerText('.people'), /QuickSlot Health/)
+assert.match(await p.innerText('.people'), /CGI/)
+for (const width of [375, 768, 1024, 1440, 320]) {
+  await p.setViewportSize({width, height:840})
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+}
 assert.equal(await p.locator('nav a').evaluateAll(nodes=>nodes.every((n,i)=>!i||n.offsetTop>=nodes[i-1].offsetTop)),true)
 await axe()
 assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),320)

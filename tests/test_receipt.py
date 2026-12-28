@@ -36,3 +36,5 @@ def test_founders():
     assert "Paul Mosincat" in page.text and "Mustafa Hasan" in page.text
     assert 'href="https://www.linkedin.com/in/paul-mosincat-iit"' in page.text
     assert 'href="https://www.linkedin.com/in/mustafahasaniit/"' in page.text
+    for fact in ("Illinois Tech", "QuickSlot Health", "CGI", "FORGE"):
+        assert fact in page.text
