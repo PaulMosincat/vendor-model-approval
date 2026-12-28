@@ -13,6 +13,8 @@ out.mkdir(exist_ok=True)
 (out / '.nojekyll').touch()
 for name in ['desk.css','bridge.svg','crossing.svg','mark.svg']:
     shutil.copy(Path('static') / name, out)
+for photo in Path('static').glob('*.jpg'):
+    shutil.copy(photo, out)
 base = '/vendor-model-approval/'
 def links(html):
     return re.sub(r'href="/(about|history|reviews|founders)?(?=[?"])',
