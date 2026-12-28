@@ -266,9 +266,9 @@ nav a.company:before{content:"";position:absolute;left:-10px;height:22px;width:1
 .team-head{background:#102139 url(bridge.svg) right bottom/min(34%,440px) auto no-repeat;color:var(--paper);padding:64px max(6%,(100% - 1040px)/2)}
 .team-head h1{font-size:clamp(34px,4.4vw,56px);text-wrap:balance;max-width:14em}
 .team-head p{margin-top:18px;max-width:52ch;color:#dbe5f1}
-.team{display:grid;grid-template-columns:1fr 1fr;gap:72px;max-width:1040px;margin:auto;padding:56px 24px}
-.founder{display:flex;flex-direction:column;align-items:flex-start}
-.portrait{position:relative;width:100%;aspect-ratio:1;max-width:300px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#e4e5de;color:#102139;font:64px Georgia,serif}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1040px;margin:auto;padding:56px 24px}
+.founder{display:flex;flex-direction:column;align-items:flex-start;background:white;border:1px solid var(--line);border-radius:14px;padding:32px}
+.portrait{position:relative;width:100%;aspect-ratio:1;max-width:260px;align-self:center;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#f1f2ee;color:#102139;font:64px Georgia,serif}
 .portrait:after{content:"";position:absolute;inset:0;background:center 25%/cover no-repeat}
 .portrait.paul:after{background-image:url(paul.jpg)}
 .portrait.mustafa:after{background-image:url(mustafa.jpg)}
@@ -286,7 +286,8 @@ nav a.company:before{content:"";position:absolute;left:-10px;height:22px;width:1
 .people .team-end .try{margin:0;font-size:17px}
 @media(max-width:740px){
 .team-head{padding:40px 6% 200px;background-position:center bottom;background-size:220px auto}
-.team{grid-template-columns:1fr;gap:56px;padding:36px 6%}
+.team{grid-template-columns:1fr;gap:24px;padding:28px 4%}
+.founder{padding:24px}
 .team-end{padding-inline:6%}
 }
 .outcome #next-action{margin-block:14px}
