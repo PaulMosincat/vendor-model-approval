@@ -369,3 +369,43 @@ nav a.company:before{content:"";position:absolute;left:-10px;height:22px;width:1
 .home .entry,.home .quick a{font-size:16px}
 .home time,#review .controls p,#review dt,#review label{font-size:15px}
 .home .snapshot,.home .gates span{font-size:15px}
+
+/* History */
+.history .intro h1{font-size:clamp(36px,4vw,60px)}
+.history .filters{gap:8px;margin:26px 0 32px}
+.history .filters a{border:1px solid #95a6a9;border-radius:4px;min-height:44px;padding:10px 18px}
+.history .filters a[aria-current]{border-color:var(--ink)}
+.logbook{border-top:2px solid var(--ink)}
+.log-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0}
+.log-head h2,.first-run h3{font:normal clamp(30px,3vw,42px) Georgia,serif;letter-spacing:-.035em}
+.log-head p{color:var(--muted);margin-top:6px}
+.log-head label{margin:0;font-size:15px;color:var(--ink)}
+.log-head input{display:block;width:100%;min-width:0;padding:10px 14px;margin-top:4px;border:1px solid #728194;border-radius:4px;font:16px/1.5 'Segoe UI',sans-serif}
+.history .logbook [hidden]{display:none}
+.records .entry{display:grid;grid-template-columns:1.4fr 1fr .65fr auto;gap:16px;padding:22px 14px;border-top:1px solid #b4bec4;font-size:17px}
+.records .entry:hover,.records .entry[aria-current]{background:#e1eee9}
+.records time{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+.records .tag{justify-self:start;font-size:15px}
+.open-run{color:var(--teal)}
+.first-run{background:#102139 url(crossing.svg) right center/auto 120% no-repeat;color:white;padding:clamp(24px,4vw,54px)}
+.first-run p{font-size:18px;margin:18px 0 24px;max-width:min(48%,46ch)}
+.first-run a{display:inline-flex;align-items:center;gap:12px;background:#ffa38c;padding:12px 16px;border-radius:4px;color:var(--ink)}
+.no-results{padding:28px 0;border-top:1px solid #b4bec4}
+.no-results a{display:inline-block;padding:12px 0}
+#saved-detail:not(:empty){margin-bottom:32px}
+#saved-detail .outcome{border-radius:0}
+@media(max-width:960px){
+.records .entry{grid-template-columns:1fr auto;padding:18px 0;gap:10px}
+.records time{grid-row:2;font-size:14px}
+.records .tag,.open-run{justify-self:end}
+.first-run{background-size:54% auto}
+}
+@media(max-width:740px){
+.first-run{background-size:100% auto;background-position:center bottom;padding-bottom:57vw}
+.first-run p{max-width:none}
+.log-head label{width:100%}
+.history .filters{display:grid;grid-template-columns:1fr 1fr}
+.history .filters a{text-align:center;padding-inline:4px}
+.records .entry{font-size:16px}
+.records .tag{font-size:14px}
+}

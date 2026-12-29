@@ -1,9 +1,9 @@
 
 <!doctype html>
-<html lang="en"><head><script defer src="browser.js?v=5"></script><meta charset="utf-8">
+<html lang="en"><head><script defer src="browser.js?v=6"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>History · Merrowgate</title>
-<link rel="stylesheet" href="/vendor-model-approval/desk.css?v=5"></head>
+<link rel="stylesheet" href="/vendor-model-approval/desk.css?v=6"><script defer src="/vendor-model-approval/history.js"></script></head>
 <body><a href="#desk" class="skip">Skip to content</a>
 
 <header>
@@ -24,7 +24,7 @@
 <div class="railfoot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg> Browser demo</div>
 </header>
 <div class="bar" role="region" aria-label="Workspace"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18"/></svg> Model risk <i>/</i> History</span></div>
-<main id="desk" class="wrap overview">
+<main id="desk" class="wrap overview history">
 
 <div class="intro"><div><h1>Review history</h1>
 <p>No saved runs</p></div>
@@ -38,7 +38,6 @@
 </details>
 
 
-
 <div class="filters" role="group" aria-label="Recommendation filter">
 
 <a href="/vendor-model-approval/history.html" aria-current="true">All runs 0</a>
@@ -50,15 +49,25 @@
 <a href="/vendor-model-approval/history.html?decision=Approve" >Approve 0</a>
 </div>
 
+
+
+
 <div class="archive">
 
-<section class="ledger">
-<div class="line"><h2>Saved runs</h2>
+
+<div id="saved-detail"></div>
+<section class="logbook">
+<div class="log-head"><div><h2>Saved reviews</h2><p id="matches" role="status">Newest first · Times in UTC</p></div>
+<label for="lookup" hidden>Find a payment type<input id="lookup" type="search" placeholder="Search payment types"></label></div>
+<div class="records">
+
 </div>
-
-<p class="empty">No matching reviews yet. <a href="/vendor-model-approval/reviews.html">Choose a review</a></p>
-
+<div class="no-results" hidden><h3>No matching reviews</h3><a href="/vendor-model-approval/history.html">Clear filters</a></div>
+<div class="first-run" ><h3>No saved reviews yet</h3>
+<p>Run a comparison to save the decision, the reason behind it and the next step. You can reopen it here without running the model again.</p>
+<a href="/vendor-model-approval/reviews.html?case=card-payments">Start with card payments <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 </section>
+
 
 
 </div>
