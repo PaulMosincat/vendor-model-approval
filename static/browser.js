@@ -20,20 +20,37 @@ function saveExample(slug) {
 function draw() {
   const data = runs();
   const all = document.querySelector('.archive');
-  const welcome = document.querySelector('.welcome');
+  const welcome = document.querySelector('.home .ledger');
   if (!all && !welcome) return;
   const choice = params.get('decision') || '';
   const matches = (row, filter) => !filter || examples[row.slug][1] === filter;
   const rows = data.filter(row=>matches(row,all ? choice : ''));
   const count = document.querySelector('.intro p');
-  count.textContent = data.length+' saved in this browser · 12 available reviews';
+  count.textContent = (data.length ? data.length+' saved in this browser' : 'No saved reviews yet')+' · 12 available reviews';
   document.querySelectorAll('.filters a').forEach(a=>{
     const filter = new URL(a.href).searchParams.get('decision') || '';
     a.textContent = (filter || 'All runs')+' '+data.filter(row=>matches(row,filter)).length;
     if(choice===filter) a.setAttribute('aria-current','true');
     else a.removeAttribute('aria-current');
   });
-  if(!data.length) return;
+  if (!all && data.length) {
+    const latest = data[0];
+    const [,decision,html] = examples[latest.slug];
+    const source = new DOMParser().parseFromString(html, 'text/html');
+    const panel = document.querySelector('.home .welcome, .home .spotlight');
+    panel.className = 'spotlight ' + decision.toLowerCase();
+    panel.innerHTML = '<div class="snapshot"><span>Latest review · '+new Date(latest.time).toISOString().slice(0,16).replace('T',' · ')+' UTC</span><a href="history.html?run='+latest.time+'">Open saved review →</a></div>';
+    for (const part of ['.gates','#why','#next-action','.gate-help']) {
+      panel.append(source.querySelector(part));
+    }
+    const summary = document.querySelector('.summary');
+    summary.hidden = false;
+    for (const link of summary.querySelectorAll('a')) {
+      const filter = new URL(link.href).searchParams.get('decision');
+      link.querySelector('strong').textContent = data.filter(row=>matches(row,filter)).length;
+    }
+  }
+  if (!data.length) return;
   const list = all ? all.querySelector('.ledger') : welcome;
   list.className='ledger';
   list.innerHTML='<div class="line"><h2>'+(all?'Saved runs':'Recent reviews')+'</h2><a href="history.html">All reviews</a></div>';

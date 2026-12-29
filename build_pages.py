@@ -22,7 +22,7 @@ def links(html):
                   ).replace('/static/',base).replace('Local workspace','Browser demo')
 
 def page(name, html):
-    html = links(html).replace('<head>', '<head><script defer src="browser.js"></script>')
+    html = links(html).replace('<head>', '<head><script defer src="browser.js?v=5"></script>')
     (out / (name+'.html')).write_text(html,encoding='utf8')
 
 with tempfile.TemporaryDirectory() as tmp:

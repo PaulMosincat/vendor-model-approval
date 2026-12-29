@@ -3,13 +3,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if request.endpoint=="founders" %}Founders{% elif request.endpoint=="about" %}About{% elif completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
-<link rel="stylesheet" href="/static/desk.css?v=4"></head>
+<link rel="stylesheet" href="/static/desk.css?v=5"></head>
 <body><a href="#desk" class="skip">Skip to content</a>
 {% include "header.html" %}
-<main id="desk" class="wrap overview">
+<main id="desk" class="wrap overview{% if request.endpoint=='dashboard' %} home{% endif %}">
 {% block content %}
-<div class="intro"><div><h1>{{'Review history' if archive else 'Review overview'}}</h1>
-<p>{% if total %}{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% endif %}{% if not archive %}{% if total %} · {% endif %}{{queue|length}} available reviews{% elif not total %}No saved runs{% endif %}</p></div>
+<div class="intro"><div><h1>{{'Review history' if archive else 'Review dashboard'}}</h1>
+<p>{% if total %}{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% endif %}{% if not archive %}{% if total %} · {% else %}No saved reviews yet · {% endif %}{{queue|length}} available reviews{% elif not total %}No saved runs{% endif %}</p></div>
 <a class="start" href="/reviews">{{icon('plus')}} New review</a></div>
 <details class="help">
 <summary>{{'How to read history' if archive else 'How to use this dashboard'}}</summary>
@@ -21,6 +21,13 @@
 {% endif %}
 <a href="/about">Why Merrowgate checks model updates {{icon('next')}}</a>
 </details>
+{% if not archive and not total %}
+<section class="welcome">
+<h2>Would you release the new <br>card payments model?</h2>
+<p>Compare the same payments under both versions. See what the update missed and whether it meets the bank’s limit.</p>
+<a href="/reviews?case=card-payments">Start with card payments {{icon('next')}}</a>
+</section>
+{% endif %}
 {% if latest %}
 <section class="spotlight {{latest.decision|lower}}" aria-label="Latest saved review">
 <div class="snapshot"><span>Latest {{'matching ' if selected else ''}}review · {{latest.completed[:16]|replace('T',' ')}} UTC</span>
@@ -33,14 +40,12 @@
 </section>
 {% endif %}
 {% if not archive %}
-{% if total %}
-<section class="summary" aria-label="Filter saved runs by recommendation">
+<section class="{{'summary' if total else 'summary pending'}}" {% if not total %}hidden{% endif %} aria-label="Filter saved runs by recommendation">
 {% for key,label in [('Review','Needs review'),('Block','Blocked'),('Approve','Recommended for approval')] %}
 <a class="{{key|lower}}" href="/history?decision={{key}}">
 <span>{{icon(key)}}{{label}}</span><strong>{{totals.get(key,0)}}</strong>{{icon('next')}}</a>
 {% endfor %}
 </section>
-{% endif %}
 {% else %}
 <div class="filters" role="group" aria-label="Recommendation filter">
 {% for key,title in [('', 'All runs'),('Review','Review'),('Block','Block'),('Approve','Approve')] %}
@@ -49,10 +54,11 @@
 {% endif %}
 <div class="{{'archive' if archive else 'columns'}}">
 {% if not archive and not total %}
-<section class="welcome">
-<h2>No saved reviews yet</h2>
-<p>Start with Card payments to see how a model can pass a version check and still miss the bank’s fraud target.</p>
-<a href="/reviews?case=card-payments">Open Card payments {{icon('next')}}</a>
+<section class="ledger guide">
+<div class="line"><h2>Reading a decision</h2></div>
+{% for key, explanation in [('Block','The version check failed or the model missed too much fraud.'),('Review','Evidence is incomplete or errors increased within the limit.'),('Approve','The update meets the checks and can go to a person for sign-off.')] %}
+<div class="guide-row {{key|lower}}"><b>{{icon(key)}} {{key}}</b><p>{{explanation}}</p></div>
+{% endfor %}
 </section>
 {% else %}
 <section class="ledger">

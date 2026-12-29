@@ -1,10 +1,11 @@
+{% from "icons.html" import icon %}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model review · Merrowgate</title>
-<link rel="stylesheet" href="/static/desk.css?v=4">
+<link rel="stylesheet" href="/static/desk.css?v=5">
 <script defer src="/static/desk.js"></script>
 </head>
 <body>
@@ -12,11 +13,11 @@
 {% include "header.html" %}
 <main class="wrap" id="review" tabindex="-1">
 <div class="intro"><div><h1>Vendor review</h1>
-<p>Select a case, then run the comparison to save a recommendation.</p></div>
+<p>Choose a payment type and compare the proposed model with the current one.</p></div>
 <a class="policy" href="#rules">View policy ↓</a></div>
 <div class="layout">
 <section class="queue" aria-labelledby="queue-title">
-<div class="line"><h2 id="queue-title">Review queue</h2><span>{{ reviews|length }}</span></div>
+<div class="line"><h2 id="queue-title">Payment types</h2><span>{{ reviews|length }}</span></div>
 <label for="choice">Select a review</label>
 <select id="choice" size="12">
 {% for slug,r in reviews.items() %}<option value="{{slug}}" data-batch="{{r.batch}}" data-baseline="{{r.baseline}}" data-requested="{{r.requested}}" data-limit="{{r.limit if r.limit is not none else 'Missing'}}" {% if slug==active or (loop.first and active not in reviews) %}selected{% endif %}>{{r.name}}</option>{% endfor %}
@@ -24,7 +25,7 @@
 </section>
 <div class="workspace">
 <section class="setup" aria-labelledby="name">
-<div class="banner"><small>Fraud detection</small><h2 id="name"></h2><div>Test batch <span id="batch"></span></div></div>
+<div class="banner"><small>Model comparison</small><h2 id="name"></h2><div>Test batch <span id="batch"></span></div></div>
 <dl class="facts"><div><dt>Current model</dt><dd id="baseline"></dd></div><div><dt>Requested update</dt><dd id="requested"></dd></div><div><dt>Bank miss limit</dt><dd id="limit"></dd></div></dl>
 <div class="controls"><button id="run" type="button">Run comparison <span aria-hidden="true">→</span></button>
 <p>Each run saves a separate result in SQLite on this computer.</p></div>
@@ -34,7 +35,8 @@
 </details>
 </section>
 <p role="status" id="notice"></p><div id="result"></div>
-<section id="rules" tabindex="-1"><h2>Bank policy</h2>
+<div class="standby"><span>{{icon('bank')}} Simulated verification <b>Not run</b></span><span>{{icon('file')}} Recommendation <b>Pending</b></span></div>
+<section id="rules" tabindex="-1"><h2>How the bank decides</h2>
 <ol><li><b>Check the version</b><p>Block a missing or different version. Simulated verification compares names only.</p></li>
 <li><b>Confirm the evidence</b><p>Request review if cases, labels, predictions or the bank limit are missing or inconsistent.</p></li>
 <li><b>Compare performance</b><p>Block above the miss limit. Otherwise, review any rise in misses or false alarms. Approve if neither rises.</p></li></ol>
