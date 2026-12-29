@@ -297,3 +297,75 @@ nav a.company:before{content:"";position:absolute;left:-10px;height:22px;width:1
 .team-end>div:last-child{gap:16px}
 }
 .outcome #next-action{margin-block:14px}
+
+/* Review workspace */
+.summary[hidden],#result:not(:empty)+.standby,#notice:not(:empty)~.standby{display:none}
+.home .intro h1,#review h1{font-size:clamp(36px,4vw,60px)}
+.home .welcome,.workspace .banner{border-radius:0;background:#102139 url(crossing.svg) right center/auto 118% no-repeat;color:#fff}
+.home .welcome{margin-bottom:32px;padding:clamp(26px,3vw,44px)}
+.workspace .banner small{color:#ffa38c;font-size:14px}
+.home .welcome h2{font-size:clamp(32px,3vw,46px);line-height:1.06;letter-spacing:-.035em}
+.home .welcome p{max-width:52ch;font-size:17px}
+.home .welcome a,#review button,.home .start{border-radius:4px;font-size:16px}
+.home .welcome a{background:#ffa38c;color:#102139}
+.home .columns{grid-template-columns:1.25fr 1fr;gap:5%}
+.home :is(.quick,.ledger,.summary),#review :is(.queue,.setup,#rules){border:0;border-top:2px solid var(--ink);background:transparent;box-shadow:none;border-radius:0}
+.home .line,#review .line{padding:16px 0;border-color:#bbc5c8}
+.home .line h2,#review .line h2,#rules h2{font:30px Georgia,serif;letter-spacing:-.035em}
+.home .quick a,.home .entry{padding:15px 4px;border-color:#d0d5d4}
+.home .quick a:hover,.home .entry:hover{background:#e1eee9}
+.guide-row{display:grid;grid-template-columns:128px 1fr;padding:20px 0;border-bottom:1px solid #d0d5d4}
+.guide-row b{color:var(--accent)}
+.guide-row p{max-width:45ch}
+.home .spotlight,.workspace .outcome{border:0;border-radius:0;box-shadow:inset 0 4px var(--accent)}
+.home .summary{margin-bottom:24px}
+.home .summary strong{font:34px Georgia,serif}
+#review .layout{grid-template-columns:300px minmax(0,1fr);gap:4%}
+#review .queue{padding-inline:8px}
+#review .setup{border:0;background:white}
+#review .banner{padding:32px;background-size:auto 175%}
+#review .banner h2{font-size:clamp(30px,3vw,46px);letter-spacing:-.035em;max-width:62%;line-height:1.1;margin:12px 0}
+#review .queue label{margin:14px 0}
+#choice{width:100%;font-size:16px}
+#choice option{border-radius:0;padding:11px 9px}
+#review dd{font:normal 26px Georgia,serif;margin-top:6px}
+#review .facts{padding:24px 10px}
+#review .controls{padding:20px 28px}
+#review .inset{margin:0;padding:0 28px 24px}
+.standby{display:flex;gap:22px;flex-wrap:wrap;padding:18px 0;border-block:1px solid #cdd4d2}
+.standby span{display:flex;align-items:center;gap:8px;flex:1 1 270px;font-size:15px}
+.standby b{margin-left:auto;color:var(--muted)}
+#review #rules{border:0;padding:10px 8px}
+#rules ol{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;counter-reset:rule}
+#rules li{padding:0;border-top:1px solid #95a6a9;counter-increment:rule}
+#rules li:before{content:counter(rule,decimal-leading-zero);display:block;color:var(--teal);font:24px Georgia,serif;margin:10px 0}
+#rules li p{font-size:16px;margin-top:6px}
+@media(max-width:1100px){
+#review .banner{background-position:right center;background-size:52% auto}
+.home .welcome{background-size:56% auto}
+.home .welcome p{max-width:48%}
+}
+@media(max-width:900px){
+#review .layout,.home .columns{grid-template-columns:1fr;gap:24px}
+#review .queue{padding:0 8px}
+#review .queue .line{padding-bottom:8px}
+#review .queue label{margin:8px 0}
+#review .banner{background-position:right center}
+}
+@media(max-width:740px){
+.home .welcome{padding:24px 22px 55vw;background-position:right bottom;background-size:100% auto}
+.home .welcome p{max-width:none}
+.home .welcome h2 br{display:none}
+.home .welcome a{padding:12px}
+#review .banner{padding:20px;background-position:right bottom;background-size:46% auto}
+#review .banner h2{font-size:clamp(23px,6.8vw,29px);max-width:70%;overflow-wrap:anywhere}
+#review .facts{padding:4px}
+#review dd{font-size:21px}
+#review .controls,#review .inset{padding-inline:18px}
+#rules ol{grid-template-columns:1fr;gap:2px}
+.guide-row{grid-template-columns:1fr;gap:6px}
+}
+
+.home .entry,.home .quick a{font-size:16px}
+.home time,#review .controls p,#review dt,#review label{font-size:15px}
+.home .snapshot,.home .gates span{font-size:15px}

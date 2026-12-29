@@ -1,9 +1,9 @@
 
 <!doctype html>
-<html lang="en"><head><script defer src="browser.js"></script><meta charset="utf-8">
+<html lang="en"><head><script defer src="browser.js?v=5"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard · Merrowgate</title>
-<link rel="stylesheet" href="/vendor-model-approval/desk.css?v=4"></head>
+<link rel="stylesheet" href="/vendor-model-approval/desk.css?v=5"></head>
 <body><a href="#desk" class="skip">Skip to content</a>
 
 <header>
@@ -24,10 +24,10 @@
 <div class="railfoot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg> Browser demo</div>
 </header>
 <div class="bar" role="region" aria-label="Workspace"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-6 10 6H2zm4 3v6m6-6v6m6-6v6M3 21h18"/></svg> Model risk <i>/</i> Dashboard</span></div>
-<main id="desk" class="wrap overview">
+<main id="desk" class="wrap overview home">
 
-<div class="intro"><div><h1>Review overview</h1>
-<p>12 available reviews</p></div>
+<div class="intro"><div><h1>Review dashboard</h1>
+<p>No saved reviews yet · 12 available reviews</p></div>
 <a class="start" href="/vendor-model-approval/reviews.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg> New review</a></div>
 <details class="help">
 <summary>How to use this dashboard</summary>
@@ -38,15 +38,38 @@
 <a href="/vendor-model-approval/about.html">Why Merrowgate checks model updates <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
 </details>
 
+<section class="welcome">
+<h2>Would you release the new <br>card payments model?</h2>
+<p>Compare the same payments under both versions. See what the update missed and whether it meets the bank’s limit.</p>
+<a href="/vendor-model-approval/reviews.html?case=card-payments">Start with card payments <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+</section>
 
 
+
+<section class="summary pending" hidden aria-label="Filter saved runs by recommendation">
+
+<a class="review" href="/vendor-model-approval/history.html?decision=Review">
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 7v6m0 3v.1"/></svg>Needs review</span><strong>0</strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+
+<a class="block" href="/vendor-model-approval/history.html?decision=Block">
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M6 6l12 12"/></svg>Blocked</span><strong>0</strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+
+<a class="approve" href="/vendor-model-approval/history.html?decision=Approve">
+<span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M8 12l3 3 5-6"/></svg>Recommended for approval</span><strong>0</strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+
+</section>
 
 <div class="columns">
 
-<section class="welcome">
-<h2>No saved reviews yet</h2>
-<p>Start with Card payments to see how a model can pass a version check and still miss the bank’s fraud target.</p>
-<a href="/vendor-model-approval/reviews.html?case=card-payments">Open Card payments <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+<section class="ledger guide">
+<div class="line"><h2>Reading a decision</h2></div>
+
+<div class="guide-row block"><b><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M6 6l12 12"/></svg> Block</b><p>The version check failed or the model missed too much fraud.</p></div>
+
+<div class="guide-row review"><b><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M12 7v6m0 3v.1"/></svg> Review</b><p>Evidence is incomplete or errors increased within the limit.</p></div>
+
+<div class="guide-row approve"><b><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0 M8 12l3 3 5-6"/></svg> Approve</b><p>The update meets the checks and can go to a person for sign-off.</p></div>
+
 </section>
 
 
