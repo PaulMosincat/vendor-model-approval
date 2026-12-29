@@ -11,7 +11,7 @@ from app import app, REVIEWS
 out = Path(sys.argv[1])
 out.mkdir(exist_ok=True)
 (out / '.nojekyll').touch()
-for name in ['desk.css','bridge.svg','crossing.svg','mark.svg']:
+for name in ['desk.css','history.js','bridge.svg','crossing.svg','mark.svg']:
     shutil.copy(Path('static') / name, out)
 for photo in Path('static').glob('*.jpg'):
     shutil.copy(photo, out)
@@ -22,7 +22,7 @@ def links(html):
                   ).replace('/static/',base).replace('Local workspace','Browser demo')
 
 def page(name, html):
-    html = links(html).replace('<head>', '<head><script defer src="browser.js?v=5"></script>')
+    html = links(html).replace('<head>', '<head><script defer src="browser.js?v=6"></script>')
     (out / (name+'.html')).write_text(html,encoding='utf8')
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -34,7 +34,6 @@ with tempfile.TemporaryDirectory() as tmp:
     page('reviews',c.get('/reviews').text.replace('Each run saves a separate result in SQLite on this computer.', 'These examples use precomputed results from artificial payments. History stays in this browser.'))
     for name,url in [('dashboard','/'),('history','/history')]:
         html=c.get(url).text
-        html=re.sub(r'<div class="empty">.*?</div>','<p class="empty">No matching reviews yet. <a href="/reviews">Choose a review</a></p>',html,flags=re.S)
         page(name,html)
     examples={}
     for slug,(title,_) in REVIEWS.items():

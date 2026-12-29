@@ -3,10 +3,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if request.endpoint=="founders" %}Founders{% elif request.endpoint=="about" %}About{% elif completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
-<link rel="stylesheet" href="/static/desk.css?v=5"></head>
+<link rel="stylesheet" href="/static/desk.css?v=6">{% if archive %}<script defer src="/static/history.js"></script>{% endif %}</head>
 <body><a href="#desk" class="skip">Skip to content</a>
 {% include "header.html" %}
-<main id="desk" class="wrap overview{% if request.endpoint=='dashboard' %} home{% endif %}">
+<main id="desk" class="wrap overview{% if request.endpoint=='dashboard' %} home{% elif archive %} history{% endif %}">
 {% block content %}
 <div class="intro"><div><h1>{{'Review history' if archive else 'Review dashboard'}}</h1>
 <p>{% if total %}{{total}} saved {{'run' if total==1 else 'runs'}} on this device{% endif %}{% if not archive %}{% if total %} · {% else %}No saved reviews yet · {% endif %}{{queue|length}} available reviews{% elif not total %}No saved runs{% endif %}</p></div>
@@ -28,17 +28,6 @@
 <a href="/reviews?case=card-payments">Start with card payments {{icon('next')}}</a>
 </section>
 {% endif %}
-{% if latest %}
-<section class="spotlight {{latest.decision|lower}}" aria-label="Latest saved review">
-<div class="snapshot"><span>Latest {{'matching ' if selected else ''}}review · {{latest.completed[:16]|replace('T',' ')}} UTC</span>
-<a href="/history/{{latest.run_id}}">Open saved review {{icon('next')}}</a></div>
-{% with status=latest.status, info=latest.info, reported=latest.reported, decision=latest.decision, reason=latest.reason %}
-{% include "gates.html" %}
-{% endwith %}
-<p id="next-action"><b>Next action</b> · {{latest.action}}</p>
-{% include "bridge_help.html" %}
-</section>
-{% endif %}
 {% if not archive %}
 <section class="{{'summary' if total else 'summary pending'}}" {% if not total %}hidden{% endif %} aria-label="Filter saved runs by recommendation">
 {% for key,label in [('Review','Needs review'),('Block','Blocked'),('Approve','Recommended for approval')] %}
@@ -52,6 +41,19 @@
 <a href="/history{% if key %}?decision={{key}}{% endif %}" {% if selected==key %}aria-current="true"{% endif %}>{{title}} {{totals.get(key,0) if key else total}}</a>
 {% endfor %}</div>
 {% endif %}
+{% if archive and latest %}<details class="help"><summary>Latest matching decision</summary>{% endif %}
+{% if latest %}
+<section class="spotlight {{latest.decision|lower}}" aria-label="Latest saved review">
+<div class="snapshot"><span>Latest {{'matching ' if selected else ''}}review · {{latest.completed[:16]|replace('T',' ')}} UTC</span>
+<a href="/history/{{latest.run_id}}{% if selected %}?decision={{selected}}{% endif %}">Open saved review {{icon('next')}}</a></div>
+{% with status=latest.status, info=latest.info, reported=latest.reported, decision=latest.decision, reason=latest.reason %}
+{% include "gates.html" %}
+{% endwith %}
+<p id="next-action"><b>Next action</b> · {{latest.action}}</p>
+{% include "bridge_help.html" %}
+</section>
+{% endif %}
+{% if archive and latest %}</details>{% endif %}
 <div class="{{'archive' if archive else 'columns'}}">
 {% if not archive and not total %}
 <section class="ledger guide">
@@ -61,27 +63,34 @@
 {% endfor %}
 </section>
 {% else %}
+{% if archive %}
+<div id="saved-detail"></div>
+<section class="logbook">
+<div class="log-head"><div><h2>Saved reviews</h2><p id="matches" role="status">Newest first · Times in UTC</p></div>
+<label for="lookup" hidden>Find a payment type<input id="lookup" type="search" placeholder="Search payment types"></label></div>
+<div class="records">
+{% for row in rows %}
+<a class="entry" href="/history/{{row.id}}{% if selected %}?decision={{selected}}{% endif %}">
+<b>{{row.name}}</b><time datetime="{{row.completed}}">{{row.completed[:19]|replace('T',' · ')}} UTC</time>
+<span class="tag {{row.decision|lower}}">{{icon(row.decision)}}{{row.decision}}</span>
+<span class="open-run">Open {{icon('next')}}</span></a>
+{% endfor %}
+</div>
+<div class="no-results" {% if rows or not total %}hidden{% endif %}><h3>No matching reviews</h3><a href="/history">Clear filters</a></div>
+<div class="first-run" {% if total %}hidden{% endif %}><h3>No saved reviews yet</h3>
+<p>Run a comparison to save the decision, the reason behind it and the next step. You can reopen it here without running the model again.</p>
+<a href="/reviews?case=card-payments">Start with card payments {{icon('next')}}</a></div>
+</section>
+{% else %}
 <section class="ledger">
-<div class="line"><h2>{{'Saved runs' if archive else 'Recent reviews'}}</h2>
-{% if not archive %}<a href="/history">View all {{icon('next')}}</a>{% endif %}</div>
+<div class="line"><h2>Recent reviews</h2><a href="/history">View all {{icon('next')}}</a></div>
 {% for row in rows %}
 <a class="entry" href="/history/{{row.id}}"><span><b>{{row.name}}</b>
 <time datetime="{{row.completed}}">{{row.completed[:16]|replace('T',' · ')}} UTC</time></span>
 <span class="tag {{row.decision|lower}}">{{icon(row.decision)}}{{row.decision}}</span>{{icon('next')}}</a>
-{% else %}
-<div class="empty"><svg class="papers" viewBox="0 0 158 104" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="78" cy="94" rx="64" ry="5" fill="#edf3f7"/>
-<g stroke="#8aa6b5" stroke-width="1.4"><rect x="39" y="19" width="52" height="69" rx="4" transform="rotate(-15 65 54)" fill="#edf5f9"/>
-<rect x="69" y="20" width="52" height="69" rx="4" transform="rotate(13 95 55)" fill="#daefec"/>
-<rect x="50" y="7" width="59" height="82" rx="4" stroke="#365a74" fill="white"/>
-<path d="M60 19h26m-26 6h17M60 62h37m-37 7h25m-25 7h19" stroke="#98afbe" stroke-width="2.5"/>
-<path d="M60 51l10-10 8 5 15-13" stroke="#08776f" stroke-width="3"/>
-<circle cx="104" cy="64" r="16" fill="#effcf9" stroke="#163b55" stroke-width="4"/>
-<path d="M116 76l14 14" stroke="#163b55" stroke-width="6"/>
-<path d="M97 64l5 5 9-11" stroke="#08776f" stroke-width="3"/></g></svg><h3>{{'No matching reviews' if selected else 'No saved reviews yet'}}</h3>
-{% if selected %}<a href="/history">Clear filter</a>{% else %}<p>Compare a vendor update with the current model to save your first result.</p><a href="/reviews">Choose a review {{icon('next')}}</a>{% endif %}</div>
 {% endfor %}
 </section>
+{% endif %}
 {% endif %}
 {% if not archive %}
 <section class="quick"><div class="line"><h2>Review queue</h2><span>{{queue|length}}</span></div>

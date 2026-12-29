@@ -50,22 +50,42 @@ function draw() {
       link.querySelector('strong').textContent = data.filter(row=>matches(row,filter)).length;
     }
   }
+  if (all) {
+    const records = all.querySelector('.records');
+    records.replaceChildren();
+    all.querySelector('.first-run').hidden = data.length > 0;
+    all.querySelector('.no-results').hidden = !data.length || !!rows.length;
+    const detail = document.getElementById('saved-detail');
+    detail.replaceChildren();
+    for (const row of rows) {
+      const [title,decision,html] = examples[row.slug];
+      const stamp = new Date(row.time).toISOString();
+      const link = document.createElement('a');
+      link.href = 'history.html?run='+row.time+(choice?'&decision='+encodeURIComponent(choice):'');
+      link.className = 'entry';
+      link.innerHTML = '<b>'+title+'</b><time datetime="'+stamp+'">'+stamp.slice(0,19).replace('T',' · ')+' UTC</time><span class="tag '+decision.toLowerCase()+'">'+decision+'</span><span class="open-run">Open →</span>';
+      records.append(link);
+      if (String(row.time) === params.get('run')) {
+        link.setAttribute('aria-current','true');
+        detail.innerHTML = '<div class="snapshot">Saved review · '+stamp.slice(0,19).replace('T',' · ')+' UTC<a href="history.html'+(choice?'?decision='+encodeURIComponent(choice):'')+'">Back to history</a></div>'+html;
+        detail.querySelector('#decision').focus();
+      }
+    }
+    if (params.has('run') && !detail.childElementCount) detail.textContent = 'This review is unavailable in this browser or filter.';
+    return;
+  }
   if (!data.length) return;
-  const list = all ? all.querySelector('.ledger') : welcome;
+  const list = welcome;
   list.className='ledger';
-  list.innerHTML='<div class="line"><h2>'+(all?'Saved runs':'Recent reviews')+'</h2><a href="history.html">All reviews</a></div>';
+  list.innerHTML='<div class="line"><h2>Recent reviews</h2><a href="history.html">All reviews</a></div>';
   if (!rows.length) list.append('No matching reviews.');
-  for (const row of rows.slice(0,all ? rows.length : 5)) {
+  for (const row of rows.slice(0,5)) {
     const [title,decision,html] = examples[row.slug];
     const a=document.createElement('a');
     a.href='history.html?run='+row.time;
     a.className='entry';
     a.innerHTML='<span><b>'+title+'</b><time>'+new Date(row.time).toISOString().slice(0,16).replace('T',' · ')+' UTC</time></span><span class="tag '+decision.toLowerCase()+'">'+decision+'</span>';
     list.append(a);
-    if (all && String(row.time)===params.get('run')) {
-      list.insertAdjacentHTML('afterbegin',html);
-      list.querySelector('#decision').focus();
-    }
   }
 }
-window.addEventListener('pageshow',draw);
+window.addEventListener("pageshow",draw);
