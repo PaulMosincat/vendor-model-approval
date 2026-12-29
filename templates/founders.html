@@ -1,37 +1,30 @@
 {% extends "dashboard.html" %}
 {% block content %}
 <article class="about people">
-<div class="team-head"><div>
-<h1>The people behind Merrowgate</h1>
-<p>We’re two Illinois Tech students building a tool to review fraud detection models. If a bank holds back an update today, can a reviewer show a colleague why tomorrow?</p>
-</div></div>
+<div class="team-head">
+  <div><p class="chapter">Merrowgate &nbsp; / &nbsp; Chicago, Illinois</p>
+  <h1>Meet the <em>founders.</em></h1></div>
+  <p>We’re two Illinois Tech students building Merrowgate to help banks answer a question before a fraud model goes live. What changed, and is it safe to approve?</p>
+</div>
 <div class="team">
 <section class="founder" aria-labelledby="paul">
-<div class="portrait paul" role="img" aria-label="Paul Mosincat">PM</div>
-<h2 id="paul">Paul Mosincat</h2>
-<p class="role">Co-founder, Product and engineering<br><span>Computer Science student, Illinois Tech</span></p>
-<p>Paul builds what reviewers work with: the dashboard, model comparisons and review history. His goal is to make every recommendation traceable to its evidence.</p>
-<h3>Before Merrowgate</h3>
-<ul>
-<li>Built a Python inventory tool that reads barcodes and printed text, tested on 80+ hard drives</li>
-<li>Prototyped telehealth visit review with QuickSlot Health through Northwestern FORGE</li>
-</ul>
-<a class="profile" href="https://www.linkedin.com/in/paul-mosincat-iit" rel="noreferrer">Paul on LinkedIn <span aria-hidden="true">↗</span></a>
+  <div class="portrait"><img src="/static/paul.jpg?v=4" width="1200" height="1600" alt="Paul Mosincat in Chicago"></div>
+  <p class="role">Co-founder · Product and engineering</p>
+  <h2 id="paul">Paul Mosincat</h2>
+  <p>Paul builds the dashboard and review history. His goal is to make it easy for a reviewer to explain why the bank held back an update, even months later.</p>
+  <p>Paul studies computer science at Illinois Tech. He tested a Python inventory tool on more than 80 hard drives and worked with QuickSlot Health through Northwestern FORGE on a prototype for reviewing recorded telehealth visits.</p>
+  <a class="profile" href="https://www.linkedin.com/in/paul-mosincat-iit" rel="noreferrer">Paul on LinkedIn <span aria-hidden="true">↗</span></a>
 </section>
 <section class="founder" aria-labelledby="mustafa">
-<div class="portrait mustafa" role="img" aria-label="Mustafa Hasan">MH</div>
-<h2 id="mustafa">Mustafa Hasan</h2>
-<p class="role">Co-founder, Security and policy<br><span>Applied Cybersecurity and IT student, Illinois Tech</span></p>
-<p>Mustafa stress-tests the rules behind each recommendation: missing evidence, a vendor trying to change the bank’s limit and what a saved review records.</p>
-<h3>Before Merrowgate</h3>
-<ul>
-<li>Worked on an AI governance framework with CGI through Northwestern FORGE</li>
-<li>Has experience in secure APIs, cloud security and network design</li>
-</ul>
-<a class="profile" href="https://www.linkedin.com/in/mustafahasaniit/" rel="noreferrer">Mustafa on LinkedIn <span aria-hidden="true">↗</span></a>
+  <div class="portrait"><img src="/static/mustafa.jpg?v=4" width="1200" height="1600" alt="Mustafa Hasan in Chicago"></div>
+  <p class="role">Co-founder · Security and policy</p>
+  <h2 id="mustafa">Mustafa Hasan</h2>
+  <p>Mustafa tests how Merrowgate handles missing evidence, whether a vendor can override a bank’s limits and which details the app saves after a review.</p>
+  <p>Mustafa studies applied cybersecurity and information technology at Illinois Tech. He worked with CGI through Northwestern FORGE on an AI governance framework and has experience in cloud security, secure APIs and network design.</p>
+  <a class="profile" href="https://www.linkedin.com/in/mustafahasaniit/" rel="noreferrer">Mustafa on LinkedIn <span aria-hidden="true">↗</span></a>
 </section>
 </div>
-<div class="team-end"><p>See the question we care about in a working review.</p>
-<div><a class="try" href="/reviews">Try a review {{icon('next')}}</a><a href="/about">How Merrowgate works</a></div></div>
+<section class="team-end"><div><p class="chapter">Inside Merrowgate</p><h2>Would you approve the update?</h2></div>
+<div><a href="/about">How it works</a><a class="try" href="/reviews">Try a review {{icon('next')}}</a></div></section>
 </article>
 {% endblock %}

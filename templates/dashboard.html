@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if request.endpoint=="founders" %}Founders{% elif request.endpoint=="about" %}About{% elif completed %}Saved review{% elif archive %}History{% else %}Dashboard{% endif %} · Merrowgate</title>
-<link rel="stylesheet" href="/static/desk.css?v=3"></head>
+<link rel="stylesheet" href="/static/desk.css?v=4"></head>
 <body><a href="#desk" class="skip">Skip to content</a>
 {% include "header.html" %}
 <main id="desk" class="wrap overview">
@@ -50,7 +50,6 @@
 <div class="{{'archive' if archive else 'columns'}}">
 {% if not archive and not total %}
 <section class="welcome">
-<small>First comparison</small>
 <h2>No saved reviews yet</h2>
 <p>Start with Card payments to see how a model can pass a version check and still miss the bank’s fraud target.</p>
 <a href="/reviews?case=card-payments">Open Card payments {{icon('next')}}</a>
