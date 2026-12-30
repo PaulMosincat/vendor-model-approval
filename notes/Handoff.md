@@ -1,5 +1,15 @@
 # Handoff
 
+## Week 9 · Account security ready for Paul’s review
+
+[PR #6](https://github.com/PaulMosincat/vendor-model-approval/pull/6) · [Proposal](../openspec/changes/week-09-account-security/proposal.md) · [Walkthrough and evidence](Development/Week-09/Mustafa/Security-settings.md)
+
+Mustafa connected the single-account HTTPS workspace and added recovery code replacement. The Ubuntu demo is live. The public site remains a static demo. A private sign-in succeeded, T03 blocked and T01 approved. Mustafa saved the replacement set privately.
+
+From a clean checkout with the Week 9 dependencies, `python -m pytest -q` passed 87 tests and 89 subtests on Windows. In an isolated Edge session one replacement worked and seven remained. Anonymous replacement returned 401 on Ubuntu. Gitleaks 8.30.1 found no secrets in the proposed changes. OpenSpec CLI unavailable.
+
+Paul should review the account screens, sign-out and receipt restrictions before merge. Keep joint sign-off open and defer shared access until Week 10 permissions are tested.
+
 ## Week 6 · Integration tested, awaiting joint review
 
 [Capabilities](Development/Capabilities.md) · [Test commands and outcomes](Development/Week-06/Paul/README.md) · [OpenSpec](../openspec/changes/vendor-approval-workflow/tasks.md)

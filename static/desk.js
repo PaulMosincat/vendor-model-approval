@@ -29,6 +29,7 @@ el('run').addEventListener('click', async () => {
     const response = await fetch('/preview/' + encodeURIComponent(slug), {
       method: 'POST', signal: AbortSignal.timeout(10000)
     });
+    if (response.redirected || response.status === 401) { location.replace('/login'); return; }
     if (!response.ok) throw Error();
     const html = await response.text();
     if (ticket !== generation || slug !== choice.value) return;

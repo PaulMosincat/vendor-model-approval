@@ -55,7 +55,7 @@ def valid_hash(digest, value):
         return False
 
 
-def create_app(database=None, *, clock=time.time):
+def create_app(database=None, *, clock=time.time, dashboard=None, invite_hash=None):
     session_key = load_key("MERROWGATE_SESSION_KEY")
     seed_key = load_key("MERROWGATE_SEED_KEY")
     if hmac.compare_digest(session_key, seed_key):
@@ -63,7 +63,7 @@ def create_app(database=None, *, clock=time.time):
     box = Fernet(base64.urlsafe_b64encode(seed_key))
     path = Path(database or Path.home() / ".merrowgate" / "accounts.sqlite3")
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    app = Flask(__name__, static_folder=None)
+    app = dashboard or Flask(__name__, static_folder=None)
     app.config.update(MAX_CONTENT_LENGTH=8192, TRUSTED_HOSTS=["localhost", "127.0.0.1"])
     dummy = HASHER.hash(secrets.token_urlsafe(32))
 
@@ -143,7 +143,7 @@ def create_app(database=None, *, clock=time.time):
     def protect():
         if not request.is_secure:
             return jsonify(error="HTTPS required."), 403
-        if request.method == "POST":
+        if request.method == "POST" and request.path.startswith("/auth/"):
             # Same-origin JSON only. Never enable cross-origin access to these routes.
             if (request.headers.get("Origin") != request.host_url.rstrip("/")
                     or not request.is_json or request.headers.get("X-Merrowgate") != "1"):
@@ -184,15 +184,72 @@ def create_app(database=None, *, clock=time.time):
                 return limited
             user = db.execute("SELECT * FROM users WHERE name=?", (name,)).fetchone()
             if enrolling:
+                if dashboard is not None:
+                    from hashlib import sha256
+                    supplied = g.data.get("invite")
+                    if (not invite_hash or not isinstance(supplied, str)
+                            or not hmac.compare_digest(sha256(supplied.encode("utf8","replace")).hexdigest(), invite_hash)
+                            or db.execute("SELECT 1 FROM users").fetchone()):
+                        return deny()
                 if user:
                     return jsonify(error="Account unavailable."), 409
                 seed = pyotp.random_base32()
                 uri = pyotp.TOTP(seed).provisioning_uri(name=name, issuer_name="Merrowgate")
-                return rotate(db, name, "enroll", {"provisioning_uri": uri},
+                payload = {"provisioning_uri": uri}
+                if dashboard is not None:
+                    import segno
+                    payload["qr"] = segno.make_qr(uri).png_data_uri(scale=5)
+                return rotate(db, name, "enroll", payload,
                               HASHER.hash(password), box.encrypt(f"{name}:{seed}".encode()))
             if not valid_hash(user["password_hash"] if user else dummy, password) or not user:
                 return deny()
             return rotate(db, name, "challenge", {"next": "second_factor"})
+
+    def issue_codes(db, name):
+        codes = [f"{i}-{secrets.token_hex(16)}" for i in range(8)]
+        db.executemany("INSERT INTO recovery VALUES (?,?,?)",
+                       [(name, i, HASHER.hash(value)) for i, value in enumerate(codes)])
+        return codes
+
+    @app.get("/auth/security")
+    def security_status():
+        with transaction() as db:
+            active = ticket(db, "full")
+            if not active:
+                return deny()
+            name = active["name"]
+            remaining = db.execute("SELECT COUNT(*) FROM recovery WHERE name=?", (name,)).fetchone()[0]
+            sessions = db.execute("SELECT COUNT(*) FROM tickets WHERE name=? AND phase='full' "
+                                  "AND expires>? AND last_seen>?", (name, g.now, g.now-IDLE)).fetchone()[0]
+            return jsonify(remaining=remaining, sessions=sessions)
+
+    @app.post("/auth/recovery/replace")
+    def replace_recovery():
+        with transaction() as db:
+            active = ticket(db, "full")
+            if not active:
+                return deny()
+            if g.data.get("confirm") is not True:
+                return jsonify(error="Confirm replacement first."), 400
+            name = active["name"]
+            limited = throttle(db, "replace:" + name, ATTEMPTS)
+            if limited:
+                return limited
+            user = db.execute("SELECT * FROM users WHERE name=?", (name,)).fetchone()
+            password, code = g.data.get("password"), g.data.get("code")
+            step = None
+            if (user and isinstance(password, str) and 15 <= len(password) <= 256
+                    and not re.search(r"[\ud800-\udfff]", password) and isinstance(code, str)
+                    and valid_hash(user["password_hash"], password)):
+                step = check_totp(user["seed"], name, code, user["last_step"])
+            if step is None:
+                return jsonify(error="Check your password and use a fresh authenticator code."), 403
+            # One transaction covers every change, including TOTP consumption and session rotation.
+            db.execute("UPDATE users SET last_step=? WHERE name=?", (step, name))
+            db.execute("DELETE FROM recovery WHERE name=?", (name,))
+            codes = issue_codes(db, name)
+            revoke_all(db, name)
+            return rotate(db, name, "full", {"recovery_codes": codes})
 
     @app.post("/auth/confirm")
     def confirm():
@@ -210,13 +267,13 @@ def create_app(database=None, *, clock=time.time):
             step = check_totp(pending["seed"], name, code, -1)
             if step is None:
                 return deny()
+            if dashboard is not None and db.execute("SELECT 1 FROM users").fetchone():
+                return deny()
             created = db.execute("INSERT OR IGNORE INTO users VALUES (?,?,?,?)",
                                  (name, pending["password_hash"], pending["seed"], step))
             if not created.rowcount:
                 return deny()
-            codes = [f"{i}-{secrets.token_hex(16)}" for i in range(8)]
-            db.executemany("INSERT INTO recovery VALUES (?,?,?)",
-                           [(name, i, HASHER.hash(value)) for i, value in enumerate(codes)])
+            codes = issue_codes(db, name)
             db.execute("DELETE FROM tickets WHERE name=? AND phase='enroll'", (name,))
             return rotate(db, name, "full", {"recovery_codes": codes})
 

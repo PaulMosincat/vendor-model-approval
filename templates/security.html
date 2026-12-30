@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security settings · Merrowgate</title>
+<link rel="stylesheet" href="/static/access.css">
+<link rel="stylesheet" href="/static/security.css">
+<script src="/static/security.js" defer></script>
+</head><body><main>
+<div class="logo"><span aria-hidden="true">◩</span> Merrowgate</div>
+<section>
+<div id="settings">
+<small>ACCOUNT SECURITY</small>
+<h1>Security settings</h1>
+<p>Signed in as <strong>{{g.username}}</strong></p>
+<dl><dt>Authenticator</dt><dd>Enabled</dd>
+<dt>Recovery codes left</dt><dd id="remaining">…</dd>
+<dt>Active sessions</dt><dd id="sessions">…</dd></dl>
+<p>Each recovery code works once after your password if you lose access to your phone.</p>
+<button id="begin" aria-controls="replace" disabled>Replace recovery codes</button>
+<form id="replace" hidden method="post" action="/security">
+<h2>Confirm it’s you</h2>
+<p>Have your password manager ready. You’ll see your new codes only once.</p>
+<label for="pw">Merrowgate password</label>
+<input type="password" id="pw" required autocomplete="current-password" maxlength="256">
+<label for="otp">Six-digit authenticator code</label>
+<p id="tip">If you just signed in, wait for the next number on your phone.</p>
+<input id="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="tip" required>
+<label class="check"><input id="agree" type="checkbox" required> I understand that all old codes will stop working and other sessions will be signed out.</label>
+<button id="generate">Generate 8 new codes</button>
+<button id="cancel" type="button" class="light">Cancel</button>
+</form>
+<a href="/account">Sign out here or everywhere</a>
+<a href="/">Return to dashboard</a>
+</div>
+<div id="result" hidden>
+<small>RECOVERY CODES</small><h1 id="title" tabindex="-1">Save your 8 new codes</h1>
+<p>Your old codes are disabled. Your authenticator still works.</p>
+<p>Select the list and copy it into a secure note in your password manager. Save all eight lines. Avoid screenshots.</p>
+<pre id="codes" tabindex="0" aria-label="Eight private recovery codes"></pre>
+<button id="select">Select all codes</button>
+<p>Press Ctrl+C to copy. This list disappears when you leave or after 10 minutes.</p>
+<label class="check"><input type="checkbox" id="saved"> I saved all eight codes securely.</label>
+<button id="finish" disabled>Done</button>
+</div>
+<p id="message" role="alert"></p>
+</section><footer>Private workspace · Synthetic records only</footer></main></body></html>
