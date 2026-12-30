@@ -11,7 +11,7 @@
 
 A correct password alone cannot open a protected page. Reject invalid codes and a reused recovery code. Logout ends access.
 
-[Security settings, walkthrough and observed results](Mustafa/Security-settings.md)
+[PR #6](https://github.com/PaulMosincat/vendor-model-approval/pull/6) · [Security settings, walkthrough and observed results](Mustafa/Security-settings.md)
 
 Joint approval pending. Paul will check the protected flow and both partners will record agreement.
 
