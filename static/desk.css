@@ -409,3 +409,6 @@ nav a.company:before{content:"";position:absolute;left:-10px;height:22px;width:1
 .records .entry{font-size:16px}
 .records .tag{font-size:14px}
 }
+
+.bar .mg-account{font:600 14px system-ui;color:inherit;text-decoration:underline;white-space:nowrap;padding:7px 0}
+.bar.signed-in{height:auto;min-height:52px;flex-wrap:wrap}

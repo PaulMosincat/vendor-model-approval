@@ -11,7 +11,9 @@
 
 A correct password alone cannot open a protected page. Reject invalid codes and a reused recovery code. Logout ends access.
 
-Joint approval pending. Record test results, remaining risks and the review link here.
+[Security settings, walkthrough and observed results](Mustafa/Security-settings.md)
+
+Joint approval pending. Paul will check the protected flow and both partners will record agreement.
 
 ## Security · Secrets and sign-in
 

@@ -8,4 +8,7 @@
 </nav>
 <div class="railfoot">{{icon('db')}} Local workspace</div>
 </header>
-<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About','founders':'Founders'}[request.endpoint] }}</span></div>
+<div class="bar{% if config.WEEK9_AUTH %} signed-in{% endif %}" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About','founders':'Founders'}[request.endpoint] }}</span>{% if config.WEEK9_AUTH %}
+<a class="mg-account" href="/security">Security settings</a>
+<a class="mg-account" href="/account">Sign out</a>{% endif %}</div>
+{% if config.WEEK9_AUTH %}<script src="/static/guard.js" defer></script>{% endif %}

@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{"Sign out" if account else "Sign in"}} · Merrowgate</title>
+<link rel="stylesheet" href="/static/access.css"><script defer src="/static/access.js"></script></head>
+<body><main><div class="logo"><span>◩</span> Merrowgate</div>
+<section><small>MODEL RISK &nbsp; / &nbsp; LOCAL WORKSPACE</small>
+{% if account %}
+<h1>Sign out</h1><p>Signed in as <strong>{{g.username}}</strong>. Choose which sessions to close.</p>
+<button id="logout">Sign out here</button><button class="light" id="logout-all">Sign out everywhere</button>
+<a href="/">Return to dashboard</a>
+{% else %}
+<form id="start" method="post"><h1 id="heading">Sign in</h1>
+<label>Username<input id="user" required minlength="3" maxlength="64" autocomplete="username" autocapitalize="none"></label>
+<label>Password<input id="password" type="password" minlength="15" maxlength="256" required autocomplete="current-password"></label>
+<div id="invitebox" hidden><p>Use a unique password of at least 15 characters. Use the private setup code from the person who configured this workspace.</p>
+<label>Setup code<input id="invite" type="password" autocomplete="off"></label></div>
+<button id="next">Continue</button>
+<button class="light" type="button" id="switch">Set up first account</button></form>
+<form id="factor" method="post" hidden><h1>Verify your identity</h1>
+<div id="setup" hidden><p>Scan this QR code in your authenticator app. Keep it private.</p>
+<img id="qr" alt="Authenticator setup QR code"><details><summary>Enter the key manually</summary><code id="seed"></code></details></div>
+<label id="prompt" for="code">Authenticator or recovery code</label><input id="code" autocomplete="one-time-code" required maxlength="40">
+<button>Verify</button><a href="/login">Start again</a></form>
+<div id="backup" hidden><h1 tabindex="-1">Save your recovery codes</h1><p>Keep these in a password manager. Each works once after your password. Using one signs out older sessions.</p>
+<pre id="codes"></pre><a href="/" id="open">I saved my codes · Open dashboard</a></div>
+{% endif %}
+<p role="alert" id="error"></p></section><footer>Private demo · Synthetic records only</footer></main></body></html>
