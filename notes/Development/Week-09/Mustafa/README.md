@@ -4,7 +4,7 @@
 
 **A correct password opens a five-minute challenge.** The server grants access to the profile only after it accepts an authenticator code or an unused recovery code. Logout removes the server record, so replaying a copied cookie fails.
 
-This is a standalone Flask component for disposable local accounts. The main application and its existing database are unchanged. No legacy history is mounted here. Do not expose the existing dashboard or history as authenticated until Paul connects the guard and adds ownership checks.
+**Original component scope.** This is a standalone Flask component for disposable local accounts. The main application and its existing database are unchanged. No legacy history is mounted here. Do not expose the existing dashboard or history as authenticated until Paul connects the guard and adds ownership checks.
 
 ## Repeat the checks
 

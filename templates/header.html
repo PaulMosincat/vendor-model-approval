@@ -5,7 +5,7 @@
 {% if not config.AUTHENTICATED or private %}
 <nav aria-label="Primary">
 {% for url,title in [('/', 'Dashboard'),('/reviews','Vendor review'),('/history','History'),('/about','About'),('/founders','Founders')] %}
-<a href="{{url}}" {% if title=="About" %}class="company"{% endif %} {% if request.path==url or (url=='/history' and request.endpoint=='detail') %}aria-current="page"{% endif %}>{{icon('file' if title=='Founders' else title)}}{{title}}</a>
+<a href="{{url}}" {% if title=="About" %}class="company"{% endif %} {% if not guide and (request.path==url or (url=='/history' and request.endpoint=='detail')) %}aria-current="page"{% endif %}>{{icon('file' if title=='Founders' else title)}}{{title}}</a>
 {% endfor %}
 {% if config.AUTHENTICATED %}
 <a href="/profile" {% if request.endpoint=='account' %}aria-current="page"{% endif %}>{{icon('Profile')}}Profile</a>
@@ -15,5 +15,6 @@
 {% endif %}
 <div class="railfoot">{{icon('db')}} Local workspace</div>
 </header>
-<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'account':'Profile','security_settings':'Security settings','signup':'Account setup','login':'Sign in','dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About','founders':'Founders'}[request.endpoint] }}</span>
+<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ 'Sign-in guide' if guide else {'account':'Profile','security_settings':'Security settings','signup':'Account setup','login':'Sign in','dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About','founders':'Founders'}[request.endpoint] }}</span>
+{% if config.PUBLIC_GUIDE and not guide %}<a href="signin.html" style="color:inherit;text-decoration:underline">Sign-in guide</a>{% endif %}
 {% if private %}<a href="/account">Sign out</a>{% endif %}</div>

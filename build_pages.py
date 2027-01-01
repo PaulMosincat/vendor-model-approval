@@ -11,7 +11,7 @@ from app import app, REVIEWS
 out = Path(sys.argv[1])
 out.mkdir(exist_ok=True)
 (out / '.nojekyll').touch()
-for name in ['desk.css','history.js','bridge.svg','crossing.svg','mark.svg']:
+for name in ['desk.css','account.css','history.js','bridge.svg','crossing.svg','mark.svg']:
     shutil.copy(Path('static') / name, out)
 for photo in Path('static').glob('*.jpg'):
     shutil.copy(photo, out)
@@ -26,8 +26,12 @@ def page(name, html):
     (out / (name+'.html')).write_text(html,encoding='utf8')
 
 with tempfile.TemporaryDirectory() as tmp:
-    app.config.update(DATABASE=Path(tmp)/'examples.db', TESTING=True)
+    app.config.update(DATABASE=Path(tmp)/'examples.db', TESTING=True, PUBLIC_GUIDE=True)
     c = app.test_client()
+    from flask import render_template
+    with app.test_request_context('/'):
+        guide = render_template('signin_preview.html', guide=True)
+        (out / 'signin.html').write_text(links(guide), encoding='utf8')
     page('founders',c.get('/founders').text)
     page('index',c.get('/about').text)
     page('about',c.get('/about').text)

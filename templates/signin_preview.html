@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in walkthrough · Merrowgate</title>
+<link rel="stylesheet" href="/static/desk.css?v=9">
+<link rel="stylesheet" href="/static/account.css">
+<style>
+#access{max-width:45rem}
+#access h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08}
+#access details{border-top:1px solid #aab6bc;padding:1.15rem 0}
+#access summary{font-size:1.13rem;font-weight:600;cursor:pointer}
+#access p{line-height:1.65}
+#access .notice{border-left:4px solid var(--teal);padding-left:1rem;margin-bottom:2rem;color:var(--ink)}
+#access a{display:inline-block;margin-top:1rem;text-decoration:underline}
+</style>
+</head>
+<body>
+{% include 'header.html' %}
+<main id="access">
+<p class="kicker">Reviewer access · Walkthrough</p>
+<h1>How sign-in works</h1>
+<p class="notice">This public demo cannot create accounts or sign you in. The protected workspace runs locally while we evaluate hosting.</p>
+<details open><summary>1. Set up an invited account</summary>
+<p>In the protected workspace, use your invitation to create a password. Scan the setup code with an authenticator app and enter its six-digit code. Save your eight recovery codes somewhere private.</p></details>
+<details><summary>2. Sign in with a second factor</summary>
+<p>Your password starts a five-minute check. Enter a fresh authenticator code to open the dashboard. An incorrect or previously used code keeps the workspace locked.</p></details>
+<details><summary>3. Recover access without your phone</summary>
+<p>After entering your password, use one unused recovery code. Each works once. Replacing the set in Security settings invalidates the old codes and ends other sessions.</p></details>
+<details><summary>4. Protect your saved reviews</summary>
+<p>In the protected workspace each account has its own history. Sign out to end access to saved links. On this public site, example reviews stay in this browser and have no account protection.</p></details>
+<a href="/">Explore the public dashboard →</a>
+</main>
+</body></html>

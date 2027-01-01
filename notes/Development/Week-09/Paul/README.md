@@ -1,17 +1,13 @@
-# Paul · Week 9 · Accounts and 2FA
+# Paul · Week 9 · Account screens and integration
 
-[Shared finish check](../README.md) · [Workflow](../../Workflow.md)
+[Combined report](../README.md) · [Repeatable walkthrough](../../../../openspec/changes/reviewer-sign-in/walkthrough.md)
 
-Build account setup, sign-in, second factor, recovery and profile screens.
+- [x] Connect setup, sign-in, second factor, profile, security settings and logout to the protected workspace.
+- [x] Verify a reviewer can save a comparison and loses access after logout. Chrome also rejected a reused recovery code.
+- [ ] Complete manual screen-reader and partner review.
 
-- [ ] Link the working change and repeatable test.
-- [ ] Record expected and observed results, including a failure case.
-- [ ] Link partner review.
+The public sign-in guide accepts no credentials. Real sign-in requires the protected Flask service.
 
-## Security · Secrets and sign-in
+[Security checks](../../../Security/README.md) · [Workflow](../../Workflow.md)
 
-[Cybersecurity stack](../../../Security/README.md)
-
-Connect login and recovery screens. Keep old unowned runs inaccessible by default.
-
-**Joint check** · Use disposable accounts. Missing server secrets prevent startup in authenticated mode. Password alone, replayed codes and reused recovery codes fail. Logout invalidates access. Record redacted scan status.
+Keep unowned demo reviews outside the protected workspace. Missing server secrets must prevent authenticated startup. Attach the partner review and redacted scan result before sign-off.

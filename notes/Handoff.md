@@ -1,5 +1,11 @@
 # Handoff
 
+## Week 9 · Protected review workspace
+
+[Combined report](Development/Week-09/README.md) · [Proposal](../openspec/changes/reviewer-sign-in/proposal.md)
+
+Authenticated local review access integrated at 991b617. `python -m pytest -q` passed 89 tests and 89 subtests. `python -m tests.signin_browser` passed. Public Pages offers a credential-free walkthrough only. Hosting deferred. Next run manual screen-reader checks and obtain joint approval.
+
 ## Week 6 · Integration tested, awaiting joint review
 
 [Capabilities](Development/Capabilities.md) · [Test commands and outcomes](Development/Week-06/Paul/README.md) · [OpenSpec](../openspec/changes/vendor-approval-workflow/tasks.md)
