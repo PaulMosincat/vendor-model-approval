@@ -1,0 +1,29 @@
+#access{max-width:34rem;margin:clamp(24px,7vh,80px) auto;padding:0 24px 48px;overflow-wrap:anywhere}
+#access .kicker{font-weight:600;color:var(--teal);margin-bottom:12px;font-size:.9rem}
+#access p{margin-top:16px;color:var(--muted)}
+#access label{display:block;margin-top:22px;font-weight:600}
+#access small{display:block;color:var(--muted);font-size:.9rem}
+#access input,#access button{display:block;width:100%;border:1px solid #748496;border-radius:6px;padding:12px;font:inherit}
+#access input{margin-top:6px;background:white;color:var(--ink)}
+#access button{background:var(--teal);color:white;font-weight:600;margin-top:22px;cursor:pointer}
+#access .secondary{background:transparent;color:var(--teal);margin-top:12px}
+#access button:hover{background:#104c55;color:white}
+#access button:disabled{cursor:wait;opacity:.7}
+#access a,#access summary{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:600;cursor:pointer}
+#access a{display:inline-block;margin-top:20px}
+#access #qr{display:block;max-width:100%;height:auto;margin:16px auto}
+#access li,#access code{font:1rem/2 monospace}
+#access ol{padding-left:2em;margin-top:16px}
+#access #error{color:#992c22;font-weight:600}
+#access :focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+
+#access dl{display:grid;grid-template-columns:1fr auto;gap:12px;background:#e3f5f0;padding:16px;margin-top:18px}
+#access dd{text-align:right;font-weight:700;color:#104a44}
+#access .check{display:flex;gap:10px;font-weight:500}
+#access .check input{width:20px;height:20px;flex-shrink:0;margin:2px 0}
+#access #message{color:#972023}
+#access pre{background:#e3f5f0;padding:8px;white-space:pre-wrap;line-height:2;font-size:clamp(12px,3vw,16px)}
+#access button{white-space:normal}
+#access [hidden]{display:none}
+#access a{display:block}
+@media print{body{display:none}}
