@@ -253,3 +253,82 @@ def test_address_cap_across_names(env):
     for i in range(40):
         assert send(c, "login", username=f"user{i}", password=secrets.token_hex(20)).status_code == 401
     assert send(c, "enroll", **env.credentials).status_code == 429
+
+
+def signed(e):
+    c=e.client
+    send(c,"login",**e.credentials)
+    assert send(c,"verify",code=e.totp.at(e.now)).status_code==200
+    return c
+
+def replace(e, c, **kwargs):
+    data=dict(password=e.credentials["password"], code=e.totp.at(e.now), confirm=True)
+    data.update(kwargs)
+    return send(c,"recovery/replace",**data)
+
+def test_replace_requires_fresh_evidence(enrolled):
+    e=enrolled
+    assert replace(e,e.client).status_code==401
+    c=signed(e)
+    assert replace(e,c).status_code==403
+    e.now+=30
+    assert replace(e,c,confirm=False).status_code==400
+    assert replace(e,c,password="incorrect").status_code==403
+    assert replace(e,c,code=e.codes[0]).status_code==403
+    assert c.post('/auth/recovery/replace',base_url=URL,json={}).status_code==403
+    with sqlite3.connect(e.path) as db:
+        assert auth.valid_hash(db.execute('SELECT digest FROM recovery WHERE slot=0').fetchone()[0],e.codes[0])
+    e.now+=auth.IDLE
+    assert replace(e,c).status_code==401
+
+def test_replace_revoke_replay_restart(enrolled):
+    e=enrolled
+    c=signed(e)
+    old=e.create().test_client()
+    pending=e.app.test_client()
+    e.now+=30
+    for x in (old,pending):
+        send(x,"login",**e.credentials)
+    assert send(old,"verify",code=e.totp.at(e.now)).status_code==200
+    e.now+=30
+    result=replace(e,c)
+    assert result.status_code==200 and result.headers["Cache-Control"]=="no-store"
+    codes=result.json["recovery_codes"]
+    assert len(set(codes))==8 and not set(codes).intersection(e.codes)
+    assert profile(c).status_code==200 and profile(old).status_code==401
+    assert send(pending,"verify",code=codes[0]).status_code==401
+    assert replace(e,c).status_code==403
+    with sqlite3.connect(e.path) as db:
+        rows=db.execute("SELECT slot,digest FROM recovery").fetchall()
+        assert len(rows)==8
+        for i,h in rows:
+            assert h.startswith("$argon2id$") and auth.valid_hash(h,codes[i])
+    e.now+=301
+    x=e.create().test_client()
+    send(x,"login",**e.credentials)
+    assert send(x,"verify",code=e.codes[0]).status_code==401
+    assert send(x,"verify",code=codes[0]).status_code==200
+    assert x.get('/auth/security',base_url=URL).json["remaining"]==7
+    send(x,"login",**e.credentials)
+    assert send(x,"verify",code=codes[0]).status_code==401
+
+def test_replace_throttles(enrolled):
+    e=enrolled
+    c=signed(e)
+    e.now+=30
+    for _ in range(auth.ATTEMPTS):
+        assert replace(e,c,code="bad").status_code==403
+    assert replace(e,c).status_code==429
+
+def test_replace_failure_rolls_back(enrolled):
+    e=enrolled
+    c=signed(e)
+    e.now+=30
+    with sqlite3.connect(e.path) as db:
+        db.execute("CREATE TRIGGER fail BEFORE INSERT ON recovery BEGIN SELECT RAISE(ABORT,'test'); END")
+    assert replace(e,c).status_code==503
+    assert profile(c).status_code==200
+    with sqlite3.connect(e.path) as db:
+        assert db.execute("SELECT count(*) FROM recovery").fetchone()[0]==8
+        db.execute("DROP TRIGGER fail")
+    assert replace(e,c).status_code==200

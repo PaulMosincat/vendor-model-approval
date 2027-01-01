@@ -5,13 +5,16 @@ import json
 from pathlib import Path
 import sqlite3
 
-from flask import current_app
+from flask import current_app, g
 
 
 @contextmanager
 def connection():
-    path = Path(current_app.config["DATABASE"])
-    path.parent.mkdir(exist_ok=True, parents=True)
+    if current_app.config.get("AUTHENTICATED"):
+        path = current_app.config["WORKSPACES"] / (g.workspace + ".sqlite3")
+    else:
+        path = Path(current_app.config["DATABASE"])
+    path.parent.mkdir(mode=0o700, exist_ok=True, parents=True)
     db = sqlite3.connect(path)
     try:
         db.row_factory = sqlite3.Row

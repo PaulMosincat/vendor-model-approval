@@ -27,9 +27,12 @@ el('run').addEventListener('click', async () => {
   el('notice').textContent = 'Checking the selected example…';
   try {
     const response = await fetch('/preview/' + encodeURIComponent(slug), {
-      method: 'POST', signal: AbortSignal.timeout(10000)
+      method: 'POST', headers: {'Content-Type': 'application/json', 'X-Merrowgate': '1'},
+      body: '{}', signal: AbortSignal.timeout(10000)
     });
+    if (response.redirected || response.status === 401) return location.replace('/login');
     if (!response.ok) throw Error();
+    document.dispatchEvent(new Event('review-saved'));
     const html = await response.text();
     if (ticket !== generation || slug !== choice.value) return;
     const doc = new DOMParser().parseFromString(html, 'text/html');

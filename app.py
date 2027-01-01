@@ -1,5 +1,6 @@
 """Local synthetic review desk. Verification compares names only."""
 import os
+import time
 import sqlite3
 import runpy
 from history import save_review, get_review, overview
@@ -7,9 +8,9 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, redirect, render_template, request
 
-app = Flask(__name__)
+app = Flask(__name__, root_path=str(Path(__file__).resolve().parent))
 app.config["DATABASE"] = os.getenv("MERROWGATE_DB") or Path.home() / ".merrowgate" / "reviews.sqlite3"
 ROOT = Path(__file__).resolve().parent / "notes/Development/Week-04"
 SCORING = runpy.run_path(str(ROOT.parent / "Week-06/Mustafa/comparison.py"))
@@ -44,8 +45,60 @@ def setup(slug):
 @app.after_request
 def no_cache(response):
     response.headers["Cache-Control"] = "no-store"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    response.headers["X-Frame-Options"] = "DENY"
+    if app.config["AUTHENTICATED"] and request.path.startswith("/auth/"):
+        return response
+    images = "img-src 'self' data:" if request.endpoint == "signup" else "img-src 'self'"
+    response.headers["Content-Security-Policy"] = (
+        f"default-src 'self'; {images}; form-action 'self'; object-src 'none'; "
+        "base-uri 'none'; frame-ancestors 'none'"
+    )
     return response
+
+
+# A partly configured protected desk must never silently start the public demo.
+auth_settings = ("MERROWGATE_ACCOUNTS", "MERROWGATE_INVITE_HASH",
+                 "MERROWGATE_SESSION_KEY", "MERROWGATE_SEED_KEY")
+mode = os.getenv("MERROWGATE_AUTH", "1" if any(k in os.environ for k in auth_settings) else "0")
+if mode not in ("0", "1"):
+    raise RuntimeError("MERROWGATE_AUTH must be 0 or 1")
+app.config["AUTHENTICATED"] = mode == "1"
+if app.config["AUTHENTICATED"]:
+    accounts = Path(os.getenv("MERROWGATE_ACCOUNTS") or Path.home() / ".merrowgate/accounts.sqlite3")
+    if accounts.resolve() == Path(app.config["DATABASE"]).resolve():
+        raise RuntimeError("Use separate files for accounts and reviews")
+    app.config["WORKSPACES"] = accounts.with_name(accounts.name + ".reviews")
+    service = runpy.run_path(str(ROOT.parent / "Week-09/Mustafa/auth_service.py"))
+    service["create_app"](accounts, dashboard=app, invite_hash=os.getenv("MERROWGATE_INVITE_HASH"),
+                          clock=lambda: time.time())
+
+    @app.before_request
+    def require_reviewer():
+        if request.endpoint in {None, "login", "signup"}:
+            return
+        if request.endpoint == "static" and request.view_args["filename"] in {
+            "desk.css", "account.css", "account.js", "bridge.svg"
+        }:
+            return
+        # Auth API handlers validate their ticket inside the same transaction as each action.
+        if request.endpoint in {"start", "confirm", "verify", "logout", "profile",
+                                "security_status", "replace_recovery"}:
+            return
+        if not app.extensions["merrowgate_authenticate"]():
+            if request.method == "POST" or request.endpoint in {"receipt", "static"}:
+                return {"error": "Sign in required."}, 401
+            return redirect("/login", 303)
+
+    @app.get("/security")
+    def security_settings():
+        return render_template("security.html")
+
+    @app.get("/login")
+    @app.get("/signup", endpoint="signup")
+    @app.get("/account", endpoint="account")
+    @app.get("/profile", endpoint="account")
+    def login():
+        return render_template("account.html", screen=request.endpoint)
 
 
 def render_ledger(data, **context):

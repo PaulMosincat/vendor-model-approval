@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set signup = screen == 'signup' %}
+{% set title = 'Profile' if screen == 'account' else 'Create an account' if signup else 'Sign in' %}
+<title>{{ title }} · Merrowgate</title>
+<link rel="stylesheet" href="/static/desk.css">
+<link rel="stylesheet" href="/static/account.css">
+<script defer src="/static/account.js"></script>
+</head>
+<body>
+{% include 'header.html' %}
+<main id="access">
+<p class="kicker">Local workspace · Synthetic data only</p>
+<h1 tabindex="-1">{{ title }}</h1>
+<noscript>Enable JavaScript to manage your account.</noscript>
+{% if screen == 'account' %}
+<p>Signed in as <strong>{{ g.username }}</strong> with two-factor authentication.</p>
+<a href="/security">Security settings and recovery codes</a>
+<p>Sign out everywhere to end all sessions and cancel pending sign-ins for this account.</p>
+<button type="button" id="logout">Sign out</button>
+<button type="button" class="secondary" id="all">Sign out everywhere</button>
+{% else %}
+<form id="credentials" method="post" data-action="{{ 'enroll' if signup else 'login' }}">
+<p>{{ 'Use a disposable name and a unique test password. Have an authenticator app ready.' if signup else 'Enter your account details, then use an authenticator or recovery code.' }}</p>
+{% if signup %}
+<label for="invite">Setup invitation</label>
+<small id="invite-help">Use the private invitation for the first account on this device.</small>
+<input id="invite" type="password" autocomplete="off" required aria-describedby="invite-help">
+{% endif %}
+<label for="username">Account name</label>
+<small id="rules">3–64 letters (A–Z), digits, dots, underscores or hyphens.</small>
+<input id="username" autocomplete="username" aria-describedby="rules" required maxlength="64" pattern="[A-Za-z0-9_.\-]{3,64}">
+<label for="password">Password</label>
+<small id="length">15–256 characters</small>
+<input id="password" type="password" autocomplete="{{ 'new' if signup else 'current' }}-password" required aria-describedby="length" minlength="15" maxlength="256">
+<button>{{ 'Set up authenticator' if signup else 'Continue' }}</button>
+<a href="{{ '/login' if signup else '/signup' }}">{{ 'Sign in instead' if signup else 'Create an account' }}</a>
+</form>
+<form id="factor" hidden method="post">
+{% if signup %}
+<p>Scan this QR code with your authenticator app. Keep the setup key private.</p>
+<img id="qr" alt="Authenticator QR code">
+<details><summary>Enter a setup key manually</summary><code id="seed"></code></details>
+{% endif %}
+<p id="hint">Enter the latest six digits from your authenticator within five minutes. Wait for a new code if you just used one.</p>
+<label for="code">Authenticator code</label>
+<input id="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required aria-describedby="hint">
+<button>Verify code</button>
+{% if not signup %}<button class="secondary" type="button" id="switch">Use a recovery code</button>{% endif %}
+<a href="{{ request.path }}">Start over</a>
+</form>
+<section hidden id="backup">
+<p>Store these eight recovery codes privately. Each replaces one authenticator code after your password. You won’t see this list again.</p>
+<ol></ol>
+<a href="/reviews">I’ve saved my codes. Open vendor review</a>
+</section>
+{% endif %}
+<p role="alert" id="error"></p>
+</main>
+</body>
+</html>

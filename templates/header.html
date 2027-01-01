@@ -1,11 +1,19 @@
 {% from "icons.html" import icon %}
 <header>
 <div class="brand"><svg width="32" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="white" d="M1 30V2l14 12v16h-5V16L6 13v17Z"/><path fill="#68e1c4" d="M33 30V2L19 14v16h5V16L29 13v17Z"/></svg>Merrowgate</div>
+{% set private = config.AUTHENTICATED and g.username is defined %}
+{% if not config.AUTHENTICATED or private %}
 <nav aria-label="Primary">
 {% for url,title in [('/', 'Dashboard'),('/reviews','Vendor review'),('/history','History'),('/about','About'),('/founders','Founders')] %}
 <a href="{{url}}" {% if title=="About" %}class="company"{% endif %} {% if request.path==url or (url=='/history' and request.endpoint=='detail') %}aria-current="page"{% endif %}>{{icon('file' if title=='Founders' else title)}}{{title}}</a>
 {% endfor %}
+{% if config.AUTHENTICATED %}
+<a href="/profile" {% if request.endpoint=='account' %}aria-current="page"{% endif %}>{{icon('Profile')}}Profile</a>
+<script defer src="/static/guard.js"></script>
+{% endif %}
 </nav>
+{% endif %}
 <div class="railfoot">{{icon('db')}} Local workspace</div>
 </header>
-<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About','founders':'Founders'}[request.endpoint] }}</span></div>
+<div class="bar" role="region" aria-label="Workspace"><span>{{icon('bank')}} Model risk <i>/</i> {{ {'account':'Profile','security_settings':'Security settings','signup':'Account setup','login':'Sign in','dashboard':'Dashboard','history':'History','detail':'Saved review','index':'Vendor review','about':'About','founders':'Founders'}[request.endpoint] }}</span>
+{% if private %}<a href="/account">Sign out</a>{% endif %}</div>

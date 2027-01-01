@@ -1,0 +1,4 @@
+- [x] Connect the service and isolate storage
+- [x] Implement setup, login, challenge, recovery and profile
+- [x] Verify Flask, Chrome, secret scan and strict specs
+- [ ] Obtain Paul and Mustafa’s joint approval
